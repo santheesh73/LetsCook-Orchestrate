@@ -6,7 +6,6 @@ Staging happens in a temp dir; originals (log.txt, the live session JSONL) are n
 from __future__ import annotations
 
 import argparse
-import os
 import sys
 import tempfile
 import zipfile

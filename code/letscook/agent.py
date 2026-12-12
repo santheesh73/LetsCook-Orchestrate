@@ -1,13 +1,19 @@
 """Agent: request -> evidence -> metrics -> gates -> plan -> Row (numbers computed by code only)."""
 from __future__ import annotations
 
+from . import blocks as B
 from . import metrics as M
 from . import planner as P
-from . import blocks as B
 from .claims import build_claims
 from .comparisons import ANALYZED_ASK, PROPOSE_ASK, analyzed, proposed
-from .creative import (COPY_CHANGE_ASK, brief_recommendation, copy_recommendation, peer_recommendation, testable_sentence,
-                       video_recommendation)
+from .creative import (
+    COPY_CHANGE_ASK,
+    brief_recommendation,
+    copy_recommendation,
+    peer_recommendation,
+    testable_sentence,
+    video_recommendation,
+)
 from .db import DB
 from .evidence import Evidence
 from .menu import solve_menu
