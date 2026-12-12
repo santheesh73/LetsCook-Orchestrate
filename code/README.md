@@ -68,6 +68,19 @@ only if `OPENAI_API_KEY` and `OPENAI_MODEL_TEXT` are set; results are cached by 
 usage is logged to `traces/llm_usage.jsonl` (see `evaluation/usage_report.md`). Copy `config.example.env` to
 `.env` for local settings; never commit keys.
 
+## Decisions
+
+- **Uncapped cells.** An eligible (ad, scope) cell with no scope cap and no `ad_limits` row is bounded only by the
+  request budget. This was verified on the data: 58 such cells in 44 scored cases (30 pass the gates, in 22 cases);
+  none has any `ad_limits` row, and their questions treat the budget as the bound (for example "Which creative earns
+  the next $145"). The trace records each one with the reason `no cap recorded; bounded by budget`
+  (`traces/scored.jsonl`, field `cap_notes`). Signed block bookings are different: without a quoted block price a cell
+  cannot be booked.
+- **case_59 ad_102.** The kickoff's +31.75 was wrong. floor(135 x 220 / 1,024.2) = floor(28.998) = 28, so
+  28 x ($6.30 - $0.55) - $135 = +$26.00. The decision (ad_101 at +$46.65) is unchanged.
+- **Row order.** Output never depends on the physical row order of the dataset: tables are loaded in canonical order,
+  every query has a total `ORDER BY`, and every output list is sorted (metamorphic invariant `shuffle_all_tables_reversed`).
+
 ## Known limits
 
 See `SOLUTION.md` ("Deviations and open decisions").

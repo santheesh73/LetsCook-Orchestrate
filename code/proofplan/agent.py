@@ -126,6 +126,8 @@ class Agent:
                 if block_rows and block_rows[-1]["ad"] == c.ad_id and block_rows[-1]["scope"] == c.scope_id:
                     block_rows[-1]["reason"] = cell_info[-1]["reason"]
                 continue
+            if mode != "quoted_block" and c.scope_cap is None and c.limit is None:
+                row.cap_notes.append({"ad": c.ad_id, "scope": c.scope_id, "note": "no cap recorded; bounded by budget"})
             headroom = (limit - st["rate"]) if op == "<=" else (st["rate"] - limit)
             score = {"cost_per_outcome": st["spend"] / st["outcomes"],
                      "net_value": -(net / st["spend"]) if net is not None and st["spend"] else 0,

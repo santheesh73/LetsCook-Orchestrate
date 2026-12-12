@@ -37,6 +37,7 @@ def main() -> int:
             f.write(json.dumps({"case_id": r.case_id, "decision_status": r.decision_status,
                                 "execution_status": r.execution_status,
                                 "decision_reason": r.decision_reason,
+                                "cap_notes": r.cap_notes,
                                 "allocations": r.allocations,
                                 "unallocated": r.unallocated_budget_usd}, ensure_ascii=False) + "\n")
     failed = sum(r.execution_status == "failed" for r in rows)
