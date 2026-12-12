@@ -2,8 +2,8 @@ import json
 import os
 from types import SimpleNamespace
 
-from proofplan import llm
-from proofplan.compiler import compile_contract
+from letscook import llm
+from letscook.compiler import compile_contract
 
 
 class FakeClient:

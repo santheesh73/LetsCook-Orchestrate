@@ -2,9 +2,9 @@ import csv
 
 import pytest
 
-from proofplan.agent import Agent
-from proofplan.creative import ts
-from proofplan.db import DATASET as DS
+from letscook.agent import Agent
+from letscook.creative import ts
+from letscook.db import DATASET as DS
 
 
 @pytest.fixture(scope="module")

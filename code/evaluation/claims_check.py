@@ -1,4 +1,4 @@
-"""Claims checker (independent of proofplan/): every number in a rationale must exist in the row's own data
+"""Claims checker (independent of letscook/): every number in a rationale must exist in the row's own data
 or the request; no causal/significance wording; no status upgrades."""
 from __future__ import annotations
 

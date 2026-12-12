@@ -1,4 +1,4 @@
-"""Independent verifier (no imports from proofplan/). Re-derives facts from raw dataset files."""
+"""Independent verifier (no imports from letscook/). Re-derives facts from raw dataset files."""
 from __future__ import annotations
 
 import json
@@ -13,7 +13,7 @@ CODE = Path(__file__).resolve().parents[1]
 ROOT = next((b for b in (Path(os.environ["DATASET_ROOT"]) if os.environ.get("DATASET_ROOT") else CODE.parent, CODE.parent, CODE, Path.cwd())
              if (b / "dataset" / "marketing_requests.csv").exists()), CODE.parent)
 DS = ROOT / "dataset"
-SCHEMAS = CODE / "proofplan" / "schemas"  # schema files are data, not code
+SCHEMAS = CODE / "letscook" / "schemas"  # schema files are data, not code
 HEADER = ["case_id", "allocations_json", "unallocated_budget_usd", "decision_metrics_json",
           "creative_recommendations_json", "comparisons_json", "evidence_refs_json", "rationale"]
 

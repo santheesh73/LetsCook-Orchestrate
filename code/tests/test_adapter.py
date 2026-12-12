@@ -2,9 +2,9 @@ import csv
 import json
 from pathlib import Path
 
-from proofplan.adapter import classify, normalise, segment
-from proofplan.db import DATASET as DS
-from proofplan.scanner import scan
+from letscook.adapter import classify, normalise, segment
+from letscook.db import DATASET as DS
+from letscook.scanner import scan
 
 
 def cases():
@@ -26,7 +26,7 @@ def test_segment_and_classify():
 
 
 def test_registry_scanner_agreement_on_min_outcomes():
-    reg = json.loads((Path(__file__).resolve().parents[1] / "proofplan" / "templates.json").read_text(encoding="utf-8"))
+    reg = json.loads((Path(__file__).resolve().parents[1] / "letscook" / "templates.json").read_text(encoding="utf-8"))
     tmpl = [t for t, v in reg.items() if v["family"] == "min_confirmed_outcomes"]
     assert tmpl
     for c in cases():

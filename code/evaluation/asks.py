@@ -1,4 +1,4 @@
-"""Ask-coverage check (independent of proofplan/): every ask family detected in the question must be answered by a
+"""Ask-coverage check (independent of letscook/): every ask family detected in the question must be answered by a
 matching field, and nothing is produced for a family the question did not ask for. Own regexes, own logic."""
 from __future__ import annotations
 

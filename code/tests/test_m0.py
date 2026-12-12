@@ -2,9 +2,9 @@ import csv
 
 import pytest
 
-from proofplan.db import DATASET as DS
-from proofplan.fingerprint import run_fingerprint
-from proofplan.types import JSON_COLUMNS, OUTPUT_COLUMNS, validate_cell
+from letscook.db import DATASET as DS
+from letscook.fingerprint import run_fingerprint
+from letscook.types import JSON_COLUMNS, OUTPUT_COLUMNS, validate_cell
 
 
 def rows():

@@ -1,4 +1,4 @@
-# PROOFPLAN: "Are the Campaigns Working?" (HackerRank Orchestrate, December 2026)
+# Let's Cook: "Are the Campaigns Working?" (HackerRank Orchestrate, December 2026)
 
 For each request, recommend which ad variants to fund, in which scope, and how much, using only evidence available
 by `as_of`. Code decides every number; no model is needed to reproduce `output.csv`.
@@ -55,7 +55,7 @@ python3 -m pytest tests                               # unit + golden tests
 
 ## How the evaluator reviews decisions
 
-`evaluation/checks.py` shares no code with `proofplan/`. It re-derives funded cells from raw SQLite reports
+`evaluation/checks.py` shares no code with `letscook/`. It re-derives funded cells from raw SQLite reports
 with its own authority logic and checks the budget identity, eligibility, scope caps, ad limits, citation existence
 and dates, a greedy optimality certificate, comparison and creative claims, and that every number in a rationale
 exists in the row or request. `claims_check.py` rejects causal/significance wording.

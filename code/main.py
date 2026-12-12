@@ -10,8 +10,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from proofplan.agent import Agent  # noqa: E402
-from proofplan.writer import write_csv  # noqa: E402
+from letscook.agent import Agent  # noqa: E402
+from letscook.writer import write_csv  # noqa: E402
 
 CODE = Path(__file__).resolve().parent
 ROOT = next((b for b in (Path(os.environ["DATASET_ROOT"]) if os.environ.get("DATASET_ROOT") else CODE.parent, CODE.parent, CODE, Path.cwd())

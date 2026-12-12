@@ -3,9 +3,9 @@ import json
 
 import pytest
 
-from proofplan.agent import Agent
-from proofplan.db import DATASET as DS
-from proofplan.types import Row
+from letscook.agent import Agent
+from letscook.db import DATASET as DS
+from letscook.types import Row
 
 
 @pytest.fixture(scope="module")
@@ -81,7 +81,7 @@ def test_menu_market_cap_forces_bundle(agent):
 
 
 def _contribution(row, ad):
-    from proofplan.planner import CONTRIB_RE
+    from letscook.planner import CONTRIB_RE
     cell = next(c for c in agent_cells(row) if c.ad_id == ad)
     return float(CONTRIB_RE.search(cell.limit["reason"]).group(1))
 
@@ -96,7 +96,7 @@ _AGENT_CELLS: dict = {}
 def reservation_values(agent, cid):
     import math
 
-    from proofplan.planner import CONTRIB_RE
+    from letscook.planner import CONTRIB_RE
     c = case(cid)
     out = {}
     for cell in agent.ev.cells(c):
@@ -131,7 +131,7 @@ def test_block_projection_case_54(agent):
 
 
 def test_at_most_one_does_not_make_a_block(agent):
-    from proofplan.scanner import scan
+    from letscook.scanner import scan
     for cid in ("case_642", "case_643"):
         assert scan(case(cid))["allocation"]["mode"] == "greedy"
 

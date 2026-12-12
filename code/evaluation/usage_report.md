@@ -14,6 +14,6 @@ Model providers used by the agent: **none**. This run made **0 model calls**: ev
 | estimated total cost | $0.00 |
 | estimated cost per request | $0.00 |
 
-The optional OpenAI compiler (`proofplan/compiler.py`) and vision digests are implemented as an adapter with caching and logging but were not enabled for this run (no API key configured). If enabled, this file is regenerated from `code/traces/llm_usage.jsonl`.
+The optional OpenAI compiler (`letscook/compiler.py`) and vision digests are implemented as an adapter with caching and logging but were not enabled for this run (no API key configured). If enabled, this file is regenerated from `code/traces/llm_usage.jsonl`.
 
 Development of the solution used a coding assistant (Claude Code); that usage is outside this run and is not included here.

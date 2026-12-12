@@ -1,6 +1,6 @@
 # Evaluation report
 
-Input: `output.csv` vs `marketing_requests.csv`. Verifier shares no code with `proofplan/`.
+Input: `output.csv` vs `marketing_requests.csv`. Verifier shares no code with `letscook/`.
 
 Contract checks: PASS
 

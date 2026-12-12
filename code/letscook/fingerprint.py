@@ -1,4 +1,4 @@
-"""Run fingerprint = sha256(dataset files + proofplan/*.py + config + versions)."""
+"""Run fingerprint = sha256(dataset files + letscook/*.py + config + versions)."""
 from __future__ import annotations
 
 import hashlib
@@ -13,8 +13,8 @@ VERSION_KEYS = ("PROMPT_VERSION", "SCHEMA_VERSION", "TEMPLATE_VERSION", "OPENAI_
 
 def _files() -> list[Path]:
     ds = sorted(p for p in (ROOT / "dataset").rglob("*") if p.is_file())
-    code = sorted((CODE / "proofplan").glob("*.py"))
-    extra = sorted((CODE / "proofplan").glob("**/*.json"))
+    code = sorted((CODE / "letscook").glob("*.py"))
+    extra = sorted((CODE / "letscook").glob("**/*.json"))
     return ds + code + extra
 
 

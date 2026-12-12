@@ -4,8 +4,8 @@ import csv
 
 import pytest
 
-from proofplan.agent import Agent
-from proofplan.db import DATASET as DS
+from letscook.agent import Agent
+from letscook.db import DATASET as DS
 
 
 @pytest.fixture(scope="module")
@@ -81,7 +81,7 @@ def test_ge_limit_tie_is_inclusive(agent):
 
 # ---- Fix Round 1 / A3: asks answered specifically --------------------------------------------------
 def test_propose_ask_only_when_a_test_is_requested():
-    from proofplan.comparisons import PROPOSE_ASK as P
+    from letscook.comparisons import PROPOSE_ASK as P
     assert not P.search("Can we use New Balance to set an engagement target for the next creative test? Which spend makes sense?")
     assert not P.search("Can the team apply the proposed creative edit before the next flight?")
     assert not P.search("Can we use Best Buy for the next spend? Suggest one idea from the peer creative.")
@@ -92,7 +92,7 @@ def test_propose_ask_only_when_a_test_is_requested():
 
 
 def test_copy_sentence_focus_ordinal_and_synonyms():
-    from proofplan.creative import pick_sentence
+    from letscook.creative import pick_sentence
     copy = "Try the release-notes workflow in the app. Run the assigned steps and check the result in your practice organization."
     assert pick_sentence(copy, "Draft a controlled test of the sentence about verification.").startswith("Run the assigned steps")
     assert pick_sentence(copy, "Rewrite the first sentence.") == "Try the release-notes workflow in the app."
@@ -101,7 +101,7 @@ def test_copy_sentence_focus_ordinal_and_synonyms():
 
 
 def test_peer_idea_is_taken_from_the_peer_copy():
-    from proofplan.creative import peer_idea
+    from letscook.creative import peer_idea
     copy = "Prices too good to scroll away. Shop your favourite items starting at just Rs.99. Easy returns"
     idea, detail = peer_idea(copy, "Shop now")
     assert detail in copy and "concrete offer" in idea and "Rs.99" in detail
@@ -112,7 +112,7 @@ def test_peer_idea_is_taken_from_the_peer_copy():
 
 
 def test_testable_sentence_names_ad_and_measured_result():
-    from proofplan.creative import testable_sentence
+    from letscook.creative import testable_sentence
     case = {"question": "write a testable sentence", "secondary_metric": "starter_review_test_failure_rate",
             "secondary_operator": "<=", "secondary_limit_pct": "16", "objective": "cost_per_outcome", "success_event": "x_y"}
     recs, _ = testable_sentence(case, "ad_9", "scope_1", {"pv": 3.62, "pstatus": "confirmed", "rate": 5.88, "outcomes": 16,

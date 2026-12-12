@@ -26,7 +26,7 @@ def main() -> int:
     verdicts = [(r["case_id"], *verify_case(raw, cases[r["case_id"]], r)) for r in rows]
     tally = Counter(v for _, v, _ in verdicts)
     lines = ["# Evaluation report", "",
-             f"Input: `{a.csv.name}` vs `{a.requests.name}`. Verifier shares no code with `proofplan/`.", "",
+             f"Input: `{a.csv.name}` vs `{a.requests.name}`. Verifier shares no code with `letscook/`.", "",
              f"Contract checks: {'PASS' if not errs else 'FAIL'}", *[f"- {e}" for e in errs[:20]], "",
              "Ask coverage by family (each detected ask must be answered by a matching field):", "",
              *TALLY.table(), "",

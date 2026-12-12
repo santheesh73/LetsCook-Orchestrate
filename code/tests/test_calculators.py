@@ -1,4 +1,4 @@
-from proofplan import calculators as C
+from letscook import calculators as C
 
 
 def test_max_tolerable_failures():

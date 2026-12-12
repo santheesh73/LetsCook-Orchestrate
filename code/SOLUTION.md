@@ -1,4 +1,4 @@
-# Design notes and decisions
+# Let's Cook: design notes and decisions
 
 ## Deviations and open decisions (verified against the data)
 

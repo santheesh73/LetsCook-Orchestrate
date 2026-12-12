@@ -12,9 +12,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from checks import CODE, ROOT  # noqa: E402
 
 sys.path.insert(0, str(CODE))
-from proofplan.agent import Agent  # noqa: E402
-from proofplan.db import DB  # noqa: E402
-from proofplan.scanner import scan  # noqa: E402
+from letscook.agent import Agent  # noqa: E402
+from letscook.db import DB  # noqa: E402
+from letscook.scanner import scan  # noqa: E402
 
 
 def key(row):
@@ -115,7 +115,7 @@ def shuffle_check() -> tuple[int, int]:
     import sqlite3
     import tempfile
 
-    from proofplan.writer import write_csv
+    from letscook.writer import write_csv
     with tempfile.TemporaryDirectory() as tmp:
         dst = Path(tmp) / "dataset"
         dst.mkdir()

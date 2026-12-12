@@ -1,4 +1,4 @@
-"""Build proofplan/templates.json + a coverage report from the scored and sample requests.
+"""Build letscook/templates.json + a coverage report from the scored and sample requests.
 
 Usage: python3 code/tools/build_templates.py   (needs no API key; the offline LLM drafting pass is optional
 and pending: fragments here are mapped to rule families by regex, then reviewed by a human)."""
@@ -13,8 +13,8 @@ CODE = Path(__file__).resolve().parents[1]
 ROOT = next((b for b in (Path(os.environ["DATASET_ROOT"]) if os.environ.get("DATASET_ROOT") else CODE.parent, CODE.parent, CODE, Path.cwd())
              if (b / "dataset" / "marketing_requests.csv").exists()), CODE.parent)
 sys.path.insert(0, str(CODE))
-from proofplan.adapter import adapt, family_of  # noqa: E402
-from proofplan.db import DB  # noqa: E402
+from letscook.adapter import adapt, family_of  # noqa: E402
+from letscook.db import DB  # noqa: E402
 
 
 def main() -> int:
@@ -42,7 +42,7 @@ def main() -> int:
         fam = family_of(t) or ("open_ask" if ex[t][2] == "ask" else None)
         registry[t] = {"count": n, "kind": ex[t][2], "family": fam, "status": "needs_review" if fam is None else "mapped",
                        "example": ex[t][1][:200]}
-    (CODE / "proofplan/templates.json").write_text(
+    (CODE / "letscook/templates.json").write_text(
         json.dumps(registry, indent=1, ensure_ascii=False, sort_keys=True), encoding="utf-8")
     # coverage on scored requests only, rule/ask clauses
     tot = det = rtot = rdet = recur = 0

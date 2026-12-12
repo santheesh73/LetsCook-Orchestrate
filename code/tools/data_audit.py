@@ -9,8 +9,8 @@ CODE = Path(__file__).resolve().parents[1]
 ROOT = next((b for b in (Path(os.environ["DATASET_ROOT"]) if os.environ.get("DATASET_ROOT") else CODE.parent, CODE.parent, CODE, Path.cwd())
              if (b / "dataset" / "marketing_requests.csv").exists()), CODE.parent)
 sys.path.insert(0, str(CODE))
-from proofplan.agent import Agent  # noqa: E402
-from proofplan.evidence import limit_tier, outcome_tier  # noqa: E402
+from letscook.agent import Agent  # noqa: E402
+from letscook.evidence import limit_tier, outcome_tier  # noqa: E402
 
 
 def main():
