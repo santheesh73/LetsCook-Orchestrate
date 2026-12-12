@@ -62,6 +62,17 @@ with its own authority logic and checks the budget identity, eligibility, scope 
 and dates, a greedy optimality certificate, comparison and creative claims, and that every number in a rationale
 exists in the row or request. `claims_check.py` rejects causal/significance wording.
 
+## Rich rationales (Round 2)
+
+`renderer.render` builds the rationale from claims: the answer first ("Fund ad_16 in Seattle ($81)"), the spend and
+confirmed outcomes behind each funded figure, the best runner-up that fails the limit, what a pending result would
+change, and why money stays unallocated. Places come from `case_scopes`. `wording.refine_rationale` (gpt-6.1-sol) may then
+shorten and smooth that text under binding checks: no new number, every key number kept (allocations, unallocated amount,
+funded figures), every ad ID and place kept, no causal words, no status upgrade. If any check fails the code-rendered text
+is used. Sentences about tests, shared caps, conditional tests, worst cases and block values are always code-rendered and
+appended after the model's text. `tools/warm_wording.py` fills the replay cache in parallel; `tools/richness_gap.py`
+measures the gap to the worked plans (`evaluation/richness_gap_before.md` and `_after.md`).
+
 ## Nondeterminism, cost and reproducibility
 
 `python3 main.py` is deterministic. Models never produce a number: they only (1) described the media once into
@@ -73,8 +84,12 @@ run makes zero paid calls and, with or without a key, gives a byte-identical `ou
 `traces/llm_usage.jsonl`; `evaluation/usage_report.md` totals them (about $2.1 for the whole project at the confirmed standard rates of $2.00 in / $10.00 out per 1M tokens). A hard cap (`LLM_BUDGET_USD`, default $30) stops further calls.
 Copy `config.example.env` to `.env` for local settings; never commit keys.
 
-The AI judge (`evaluation/judge.py`, `ai_eval.md`) is advisory: it failed calibration on every dimension, so the
-deterministic verifier stays primary. Pairwise it preferred the worked plans in 34 of 37 cases (ours 1, tie 2).
+The AI judge (`evaluation/judge.py`, `ai_eval.md`) is decomposed: one yes/no check per call with the facts supplied
+(ask coverage, number binding, status honesty, causal overreach) plus a pairwise usefulness check in both orders. The
+first holistic judge failed calibration and was replaced. Only `causal_overreach` meets the trust thresholds; the other
+checks stay advisory. Pairwise it still prefers the worked plans in 33 of 37 cases (ours 2, tie 2), so the deterministic
+verifier stays primary and judge notes are advisory. Tests and the metamorphic suite run with `LETSCOOK_WORDING=0`, so they
+never call or pay for a model.
 
 ## Decisions
 

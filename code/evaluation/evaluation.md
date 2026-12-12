@@ -522,3 +522,16 @@ Verdicts: PASS 500 | WARN 0 | FAIL 0
 | case_641 | PASS | checks 2-5, 9 passed |
 | case_642 | PASS | checks 2-5, 9 passed |
 | case_643 | PASS | checks 2-5, 9 passed |
+
+## AI judge notes (advisory; deterministic verdicts above stay primary)
+
+Decomposed judge checks on 60 scored cases (see ai_eval.md for calibration; only calibrated checks are trusted).
+
+| case_id | ask_coverage (unanswered asks) | number_binding | status_honesty | causal_overreach |
+|---|---|---|---|---|
+| case_100 | 1 | 0 | 0 | 0 |
+| case_121 | 1 | 0 | 0 | 0 |
+| case_161 | 0 | 0 | 1 | 0 |
+| case_291 | 0 | 1 | 0 | 0 |
+| case_366 | 1 | 0 | 0 | 0 |
+| case_642 | 1 | 0 | 1 | 0 |

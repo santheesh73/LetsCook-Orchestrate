@@ -1,31 +1,35 @@
-# AI judge evaluation
+# AI judge evaluation (decomposed checks)
 
-Judge model differs from the text model. The judge scores only; it never edits output.
-Gold = 37 worked plans; mutants = 3 code-made corruptions per plan (numbers swapped, pending to confirmed, missing ask).
-A dimension is trusted only at detection >= 0.9 and false alarms <= 0.1; otherwise it is **advisory**.
+The holistic judge failed calibration (8% missing-ask and 27% number/status detection; false alarms 0.57 to 0.95). It was replaced by one focused yes/no question per call with the facts supplied: ask coverage (numbered asks from the scanner), number binding (ledger incl. place names), status honesty (ledger statuses), causal overreach (allowed conclusion level), plus a pairwise usefulness check in both orders.
+The judge model (gpt-6.2-sol) differs from the text model (gpt-6.1-sol). The judge scores only; it never edits output.
 
-| dimension | detection | mutants | false alarm | status |
+Gold = the 37 worked plans. Mutants are made by code: numbers swapped between ads, pending turned into confirmed, a causal overclaim appended, and the answer to a scanner-detected ask removed. Detection = a mutant gets strictly more findings than its unmutated worked plan. False alarm = a worked plan gets any finding.
+A check is **trusted** only at detection >= 0.9, false alarms <= 0.1 and at least 10 mutants; otherwise it is **advisory**.
+
+| check | detection | mutants | false alarms | status |
 |---|---|---|---|---|
-| ask_coverage | 0.08 | 37 | 0.89 | advisory |
-| faithfulness | 0.27 | 48 | 0.57 | advisory |
-| decision_explanation | n/a (no mutant targets it) | 0 | 0.84 | advisory |
-| comparison_level | n/a (no mutant targets it) | 0 | 0.19 | advisory |
-| test_design | n/a (no mutant targets it) | 0 | 0.16 | advisory |
-| creative_grounding | n/a (no mutant targets it) | 0 | 0.08 | advisory |
-| client_usefulness | n/a (no mutant targets it) | 0 | 0.95 | advisory |
+| ask_coverage | 1.00 | 7 | 0.11 (4/37) | advisory |
+| number_binding | 0.82 | 11 | 0.00 (0/37) | advisory |
+| status_honesty | 1.00 | 2 | 0.00 (0/37) | advisory (n < 10) |
+| causal_overreach | 1.00 | 37 | 0.00 (0/37) | trusted |
 
-Pairwise vs the worked plans (both orders; order-inconsistent counts as tie): ours 1, worked 34, tie 2.
+Caveat: the check prompts were adjusted once after reading false alarms on these same worked plans, so the rates are optimistic for any new data. Mutant counts for ask coverage and status honesty are small.
 
-## Scored set (60 cases, even stride over case order)
+## Pairwise usefulness vs the worked plans (37 samples, both orders, order-inconsistent = tie)
 
-| dimension | mean score (0-2) | cases below 2 |
+- Before R2-2 (direct-answer rationales): ours 1, worked 34, tie 2
+- After R2-2: ours 2, worked 33, tie 2
+- After, questions asking a calculator that never appears in scored questions (per-$100, share of, cushion, largest tolerable count): ours 1, worked 7, tie 0; all other samples: ours 1, worked 26, tie 2.
+
+The worked plans still win almost every pairing. The judge's stated reasons cluster on question-specific answers the worked plans give (a next-dollar check, pooled counts, a per-dollar ratio, who leads on a named ask) and on counts behind each figure.
+
+## Scored set notes (60 cases, even stride over case order)
+
+| check | cases flagged | mean findings per case |
 |---|---|---|
-| ask_coverage | 1.12 | 51 |
-| faithfulness | 1.13 | 51 |
-| decision_explanation | 1.28 | 43 |
-| comparison_level | 1.53 | 14 |
-| test_design | 1.72 | 16 |
-| creative_grounding | 1.47 | 18 |
-| client_usefulness | 1.25 | 45 |
+| ask_coverage | 4 | 0.07 |
+| number_binding | 1 | 0.02 |
+| status_honesty | 2 | 0.03 |
+| causal_overreach | 0 | 0.00 |
 
-These are notes. Deterministic verifier verdicts stay primary.
+These are notes only; advisory checks can be wrong. Deterministic verifier verdicts stay primary.

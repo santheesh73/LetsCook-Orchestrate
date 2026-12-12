@@ -35,7 +35,8 @@ def usage() -> None:
     paid = sum(1 for c in calls if not c["cached"])
     lines += ["", f"Total cost (upper bound): **${tot:.4f}** of the $100 credit. Paid calls: {paid}. Cached replays: {len(calls) - paid}.",
               f"Average per scored request (500): ${tot / 500:.5f}.", "",
-              "Phases: vision digests (88 assets, one call each), wording of creative reasons (cached), judge calibration and a 60-case scored run.",
+              "Phases: vision digests (88 assets, one call each), creative-reason wording, whole-rationale wording (about 500 drafts, three prompt versions), "
+              "judge calibration (one holistic and two decomposed versions) and 60-case scored runs. Logged calls also include cached replays from tests and reruns.",
               "A rerun with the cache present makes zero paid calls and reproduces `output.csv` byte for byte."]
     (EV / "usage_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -45,25 +46,44 @@ def ai_eval() -> None:
     if not cal_p.exists():
         return
     cal = json.loads(cal_p.read_text(encoding="utf-8"))
-    lines = ["# AI judge evaluation", "", "Judge model differs from the text model. The judge scores only; it never edits output.",
-             "Gold = 37 worked plans; mutants = 3 code-made corruptions per plan (numbers swapped, pending to confirmed, missing ask).",
-             "A dimension is trusted only at detection >= 0.9 and false alarms <= 0.1; otherwise it is **advisory**.", "",
-             "| dimension | detection | mutants | false alarm | status |", "|---|---|---|---|---|"]
+    lines = ["# AI judge evaluation (decomposed checks)", "",
+             "The holistic judge failed calibration (8% missing-ask and 27% number/status detection; false alarms 0.57 to 0.95). It was replaced by one "
+             "focused yes/no question per call with the facts supplied: ask coverage (numbered asks from the scanner), number binding (ledger incl. place "
+             "names), status honesty (ledger statuses), causal overreach (allowed conclusion level), plus a pairwise usefulness check in both orders.",
+             "The judge model (gpt-6.2-sol) differs from the text model (gpt-6.1-sol). The judge scores only; it never edits output.", "",
+             "Gold = the 37 worked plans. Mutants are made by code: numbers swapped between ads, pending turned into confirmed, a causal overclaim "
+             "appended, and the answer to a scanner-detected ask removed. Detection = a mutant gets strictly more findings than its unmutated worked plan. "
+             "False alarm = a worked plan gets any finding.",
+             "A check is **trusted** only at detection >= 0.9, false alarms <= 0.1 and at least 10 mutants; otherwise it is **advisory**.", "",
+             "| check | detection | mutants | false alarms | status |", "|---|---|---|---|---|"]
     for d, v in cal["calibration"].items():
-        det = v["detection"]
-        ok = det is not None and det >= 0.9 and v["false_alarm"] <= 0.1
-        lines.append(f"| {d} | {'n/a (no mutant targets it)' if det is None else f'{det:.2f}'} | {v['n_mutants']} | "
-                     f"{v['false_alarm']:.2f} | {'trusted' if ok else 'advisory'} |")
-    pw = cal["pairwise"]
-    lines += ["", f"Pairwise vs the worked plans (both orders; order-inconsistent counts as tie): ours {pw['ours']}, worked {pw['worked']}, tie {pw['tie']}."]
+        det, fa = v["detection"], v["false_alarm_rate"]
+        ok = det is not None and det >= 0.9 and fa <= 0.1 and v["n"] >= 10
+        why = "" if ok else (" (n < 10)" if v["n"] < 10 and det is not None and det >= 0.9 and fa <= 0.1 else "")
+        lines.append(f"| {d} | {'n/a' if det is None else f'{det:.2f}'} | {v['n']} | {fa:.2f} ({v['false_alarm']}/{v['gold_n']}) | "
+                     f"{'trusted' if ok else 'advisory' + why} |")
+    lines += ["", "Caveat: the check prompts were adjusted once after reading false alarms on these same worked plans, so the rates are optimistic "
+              "for any new data. Mutant counts for ask coverage and status honesty are small."]
+    def fmt(p):
+        return f"ours {p['ours']}, worked {p['worked']}, tie {p['tie']}"
+    pb, pa = cal.get("pairwise_before_r22"), cal["pairwise"]
+    lines += ["", "## Pairwise usefulness vs the worked plans (37 samples, both orders, order-inconsistent = tie)", "",
+              f"- Before R2-2 (direct-answer rationales): {fmt(pb)}" if pb else "", f"- After R2-2: {fmt(pa)}"]
+    if "split" in pa:
+        s = pa["split"]
+        lines.append(f"- After, questions asking a calculator that never appears in scored questions (per-$100, share of, cushion, largest tolerable count): "
+                     f"{fmt(s['calculator_asks'])}; all other samples: {fmt(s['other'])}.")
+    lines += ["", "The worked plans still win almost every pairing. The judge's stated reasons cluster on question-specific answers the worked plans give "
+              "(a next-dollar check, pooled counts, a per-dollar ratio, who leads on a named ask) and on counts behind each figure."]
     if sc_p.exists():
         sc = json.loads(sc_p.read_text(encoding="utf-8"))
-        lines += ["", f"## Scored set ({len(sc)} cases, even stride over case order)", "", "| dimension | mean score (0-2) | cases below 2 |", "|---|---|---|"]
+        lines += ["", f"## Scored set notes ({len(sc)} cases, even stride over case order)", "",
+                  "| check | cases flagged | mean findings per case |", "|---|---|---|"]
         for d in cal["calibration"]:
             v = [r[d] for r in sc.values()]
-            lines.append(f"| {d} | {sum(v) / len(v):.2f} | {sum(1 for x in v if x < 2)} |")
-        lines.append("\nThese are notes. Deterministic verifier verdicts stay primary.")
-    (EV / "ai_eval.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+            lines.append(f"| {d} | {sum(1 for x in v if x > 0)} | {sum(v) / len(v):.2f} |")
+        lines.append("\nThese are notes only; advisory checks can be wrong. Deterministic verifier verdicts stay primary.")
+    (EV / "ai_eval.md").write_text("\n".join(x for x in lines if x is not None) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

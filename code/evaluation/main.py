@@ -33,6 +33,15 @@ def main() -> int:
              f"Verdicts: PASS {tally['PASS']} | WARN {tally['WARN']} | FAIL {tally['FAIL']}", "",
              "| case_id | verdict | reasons |", "|---|---|---|"]
     lines += [f"| {c} | {v} | {'; '.join(n)[:300]} |" for c, v, n in verdicts]
+    jp = Path(__file__).resolve().parent / "judge_scored.json"
+    if jp.exists():  # AI judge notes: advisory, never change a verdict
+        import json as _json
+        js = _json.loads(jp.read_text(encoding="utf-8"))
+        lines += ["", "## AI judge notes (advisory; deterministic verdicts above stay primary)", "",
+                  f"Decomposed judge checks on {len(js)} scored cases (see ai_eval.md for calibration; only calibrated checks are trusted).", "",
+                  "| case_id | ask_coverage (unanswered asks) | number_binding | status_honesty | causal_overreach |", "|---|---|---|---|---|"]
+        lines += [f"| {c} | {r['ask_coverage']} | {r['number_binding']} | {r['status_honesty']} | {r['causal_overreach']} |"
+                  for c, r in sorted(js.items()) if any(r.values())]
     a.report.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"contract_errors={len(errs)} {dict(tally)}")
     return 1 if errs or tally["FAIL"] else 0

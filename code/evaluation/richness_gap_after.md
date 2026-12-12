@@ -2,16 +2,16 @@
 
 ## Rationale
 
-Length (chars) median theirs 171 vs ours 248; mean 177 vs 270. Sentences per rationale: theirs 3.0, ours 3.3.
+Length (chars) median theirs 171 vs ours 363; mean 177 vs 455. Sentences per rationale: theirs 3.0, ours 4.2.
 
 | element | theirs % | ours % | gap (pp) |
 |---|---|---|---|
-| binding_constraint | 41 | 46 | -5 |
-| runner_up_and_why_lost | 38 | 49 | -11 |
+| binding_constraint | 41 | 57 | -16 |
+| runner_up_and_why_lost | 38 | 70 | -32 |
 | pending_and_what_would_change | 24 | 84 | -59 |
 | why_unallocated | 8 | 70 | -62 |
 | direct_answer | 89 | 97 | -8 |
-| test_or_creative_next_step | 24 | 19 | +5 |
+| test_or_creative_next_step | 24 | 22 | +3 |
 
 Boilerplate sentences in our rationales: 0 across 0 of 37 cases (theirs: 0). 'Results still pending...' appears in 0 of ours although 0 of those rows list no pending metric.
 
@@ -63,7 +63,7 @@ Entries: theirs 7, ours 9.
 
 | rank | element | theirs % | ours % | gap |
 |---|---|---|---|---|
-| 1 | test_or_creative_next_step | 24 | 19 | +5 |
+| 1 | test_or_creative_next_step | 24 | 22 | +3 |
 | 2 | proposed:one_varied_element | 100 | 100 | +0 |
 | 3 | proposed:held_fixed | 100 | 100 | +0 |
 | 4 | proposed:decision_rule | 100 | 100 | +0 |
