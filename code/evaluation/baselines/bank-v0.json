@@ -1,0 +1,86 @@
+{
+ "allocations (whole set)": [
+  37,
+  37
+ ],
+ "analyzed arms": [
+  2,
+  2
+ ],
+ "comparison count": [
+  37,
+  37
+ ],
+ "comparison present (status + id)": [
+  9,
+  9
+ ],
+ "creative ad_variant_id": [
+  7,
+  7
+ ],
+ "creative count": [
+  35,
+  37
+ ],
+ "creative element (exact label)": [
+  2,
+  7
+ ],
+ "creative reference (exact)": [
+  4,
+  5
+ ],
+ "decision_rule present": [
+  7,
+  7
+ ],
+ "metric entry present": [
+  270,
+  270
+ ],
+ "metric primary (value, unit, status)": [
+  270,
+  270
+ ],
+ "metric qualifying_outcomes": [
+  266,
+  266
+ ],
+ "metric secondary (value, status, meets_limit)": [
+  270,
+  270
+ ],
+ "metric spend_usd": [
+  266,
+  266
+ ],
+ "no extra metric entries": [
+  37,
+  37
+ ],
+ "one varied element": [
+  8,
+  9
+ ],
+ "test available_for_test_usd": [
+  2,
+  2
+ ],
+ "test estimated_cost_usd": [
+  2,
+  2
+ ],
+ "test fits_budget": [
+  2,
+  2
+ ],
+ "unallocated_budget_usd": [
+  37,
+  37
+ ],
+ "worked-plan citation also cited by us (recall)": [
+  631,
+  752
+ ]
+}

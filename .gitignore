@@ -12,3 +12,4 @@ code/traces/
 log.txt
 output_sample.csv
 .ruff_cache/
+/banked/
