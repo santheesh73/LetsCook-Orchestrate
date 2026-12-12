@@ -131,7 +131,7 @@ class Agent:
                                        "rate": None if st["rate"] is None else M.r2(st["rate"])})
             cell_info.append({"ad": c.ad_id, "scope": c.scope_id, "reason": None, "pv": pv, "pu": pu, "pstatus": ps,
                               "rate": None if st["rate"] is None else M.r2(st["rate"]), "outcomes": st["outcomes"],
-                              "sources": [d.delivery_id for d in c.deliveries]})
+                              "spend": st["spend"], "sources": [d.delivery_id for d in c.deliveries]})
             if reason:
                 cell_info[-1]["reason"] = self._reason_code(reason, st)
                 if block_rows and block_rows[-1]["ad"] == c.ad_id and block_rows[-1]["scope"] == c.scope_id:

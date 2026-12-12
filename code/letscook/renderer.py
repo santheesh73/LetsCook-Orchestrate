@@ -72,7 +72,9 @@ def render(case: dict, row, claims, cell_info: list[dict] | None = None, names: 
         for c in fcells[:2]:
             stat = primary_text(obj, c["pv"], c["pu"]).replace("$" + f"{c['pv']:g}", money(c["pv"]), 1) if obj == "cost_per_outcome" else primary_text(obj, c["pv"], c["pu"])
             rate = f" at a {c['rate']:g}% {metric}" if c["rate"] is not None else ""
-            bits.append(f"{c['ad']} in {_place(names, c['scope'])} has {stat}{rate}")
+            base = (f" ({money(c['spend'])} spend, {c['outcomes']:g} confirmed outcomes)"
+                    if c.get("spend") is not None and c.get("outcomes") is not None and obj != "max_confirmed_outcomes" else "")
+            bits.append(f"{c['ad']} in {_place(names, c['scope'])} has {stat}{base}{rate}")
         out.append("; ".join(bits) + f"; {'both are' if len(bits) > 1 else 'it is'} within the {op} {lim} {metric} limit.")
     else:
         out.append("Nothing is booked: no ad passed the eligibility, confirmed-outcome and secondary-limit checks at the cutoff.")
