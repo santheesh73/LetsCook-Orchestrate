@@ -113,7 +113,7 @@ def reservation_values(agent, cid):
 
 def test_reservation_values_case_59(agent):
     # ad_101 matches the kickoff golden (+46.65). ad_102: 135*220/1024.2 = 28.998 -> floor 28 -> +26.00;
-    # the kickoff quotes +31.75 (would need 29 outcomes, e.g. a ratio rounded to 3 dp). Decision is unchanged.
+    # the kickoff quoted +31.75, which the owner confirmed was wrong (floor(28.998) = 28). Decision is unchanged.
     v = reservation_values(agent, "case_59")
     assert v == {"ad_101": 46.65, "ad_102": 26.0}
     assert max(v, key=v.get) == "ad_101"
@@ -148,3 +148,31 @@ def test_sample_allocations_match_worked_plans(agent):
                 for a in json.loads(e["allocations_json"])}
         assert alloc(r) == want, c["case_id"]
         assert float(e["unallocated_budget_usd"]) == r.unallocated_budget_usd, c["case_id"]
+
+
+def test_block_explanations_case_470_no_booking_is_objective_not_gates(agent):
+    r = agent.solve(case("case_470"))
+    assert r.allocations == [] and r.unallocated_budget_usd == 135
+    assert r.decision_reason == "no_feasible_allocation:objective"
+    assert "both reservations have negative net value: ad_101 −$35.25, ad_102 −$44.00" in r.rationale
+    assert "No ad passed" not in r.rationale
+    m = {x["ad_variant_id"]: x for x in r.decision_metrics}
+    assert (m["ad_101"]["projected_outcomes"], m["ad_101"]["block_price_usd"], m["ad_101"]["block_net_value_usd"]) == (19, 135, -35.25)
+    assert (m["ad_102"]["projected_outcomes"], m["ad_102"]["block_net_value_usd"]) == (14, -44.0)
+    assert m["ad_101"]["primary"]["status"] == "projected"
+
+
+def test_block_explanations_case_59_states_both_reservations_and_winner(agent):
+    r = agent.solve(case("case_59"))
+    assert alloc(r) == {("ad_101", "scope_340"): 135}
+    assert "21 × ($9.20 − $0.55) − $135 = $46.65" in r.rationale
+    assert "28 × ($6.30 − $0.55) − $135 = $26.00" in r.rationale
+    assert "ad-limit_737" in r.rationale and "Booked ad_101" in r.rationale and r.decision_reason == ""
+
+
+def test_block_explanations_case_54_projection_stated(agent):
+    r = agent.solve(case("case_54"))
+    assert alloc(r) == {("ad_41", "scope_336"): 150} and r.unallocated_budget_usd == 10
+    assert "floor(150 × 108 ÷ 1453.08)) projects 11" not in r.rationale  # wording check below
+    assert "its $150 block projects 11 outcomes (floor(150 × 108 ÷ 1453.08))" in r.rationale
+    assert "ad_42 in scope_336: its $71 block projects 7 outcomes" in r.rationale

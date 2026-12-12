@@ -70,6 +70,7 @@ class Row:
     rationale: str = ""
     decision_status: str = "decided"      # decided | unresolved
     execution_status: str = "ok"          # ok | failed (never a business decision)
+    decision_reason: str = ""             # "", no_feasible_allocation:gates | no_feasible_allocation:objective
     claims: list = field(default_factory=list)  # internal ledger, not written to the CSV
 
     def asdict(self) -> dict:

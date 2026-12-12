@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from . import metrics as M
 from . import planner as P
+from . import blocks as B
 from .claims import build_claims
 from .comparisons import ANALYZED_ASK, PROPOSE_ASK, analyzed, proposed
 from .creative import brief_recommendation, copy_recommendation, peer_recommendation, video_recommendation
@@ -61,7 +62,7 @@ class Agent:
         per_ad = contract["financial_terms"]["per_ad_value"]
         fixed_value = float(case["outcome_value_usd"]) if case["outcome_value_usd"] else None
 
-        items, refs, cell_info = [], [], []
+        items, refs, cell_info, block_rows = [], [], [], []
         for c in cells:
             st = M.cell_stats(c)
             unit = per_ad.get(c.ad_id, fixed_value if fixed_value is not None else _contribution(c))
@@ -105,11 +106,24 @@ class Agent:
                 net = st["outcomes"] * (unit - incentive) - st["spend"]
                 if mode != "quoted_block" and net <= 0 and reason is None:
                     reason = "net value not positive"
+            if mode == "quoted_block":
+                bf = B.facts(cap, st["spend"], st["outcomes"], unit, incentive, objective)
+                if bf:
+                    pv_b, pu_b = B.primary_of(objective, bf)
+                    mrow = row.decision_metrics[-1]
+                    mrow["primary"] = {"name": objective, "value": pv_b, "unit": pu_b, "status": "projected"}
+                    mrow.update(bf)
+                    block_rows.append({"ad": c.ad_id, "scope": c.scope_id, "hist_spend": st["spend"],
+                                       "hist_outcomes": st["outcomes"], "facts": bf, "reason": None,
+                                       "limit_id": c.limit["limit_id"] if c.limit else None,
+                                       "rate": None if st["rate"] is None else M.r2(st["rate"])})
             cell_info.append({"ad": c.ad_id, "scope": c.scope_id, "reason": None, "pv": pv, "pu": pu, "pstatus": ps,
                               "rate": None if st["rate"] is None else M.r2(st["rate"]), "outcomes": st["outcomes"],
                               "sources": [d.delivery_id for d in c.deliveries]})
             if reason:
                 cell_info[-1]["reason"] = self._reason_code(reason, st)
+                if block_rows and block_rows[-1]["ad"] == c.ad_id and block_rows[-1]["scope"] == c.scope_id:
+                    block_rows[-1]["reason"] = cell_info[-1]["reason"]
                 continue
             headroom = (limit - st["rate"]) if op == "<=" else (st["rate"] - limit)
             score = {"cost_per_outcome": st["spend"] / st["outcomes"],
@@ -168,10 +182,31 @@ class Agent:
         row.evidence_refs = list({(r["source_id"], r["detail"]): r for r in refs}.values())
         if not hard:
             row.claims = build_claims(case, row, cell_info)
-            row.rationale = render(case, row, row.claims) if cell_info else self._rationale(case, row, plan, mode)
+            if mode == "quoted_block" and block_rows:
+                row.rationale, row.decision_reason = B.render(case, block_rows, [dict(b) for b in block_rows
+                    if any(i["ad"] == b["ad"] and i["scope"] == b["scope"] for i, _ in plan)], row.unallocated_budget_usd, incentive)
+                row.rationale = " ".join([row.rationale] + [t for t in self._extra_sentences(row)])
+            else:
+                row.rationale = render(case, row, row.claims) if cell_info else self._rationale(case, row, plan, mode)
+                if not plan:
+                    row.decision_reason = "no_feasible_allocation:objective" if items else "no_feasible_allocation:gates"
             if tol:
+                if not tol["ok"] and items:
+                    names = ", ".join(f"{i['ad']} in {i['scope']}" for i in items)
+                    row.rationale = row.rationale.replace(
+                        "No ad passed the eligibility, confirmed-outcome and secondary-limit checks at the cutoff.",
+                        f"{names} passes the individual checks, but the cohort's worst case misses the limit, so nothing is booked.")
+                    row.decision_reason = "no_feasible_allocation:gates"
                 row.rationale += " " + tolerance_sentence(tol)
         return row
+
+    @staticmethod
+    def _extra_sentences(row) -> list[str]:
+        out = []
+        for cm in row.comparisons:
+            if cm["status"] == "proposed":
+                out.append(f"The proposed test varies only the {cm['varied'][0]}.")
+        return out
 
     @staticmethod
     def _reason_code(reason: str, st: dict) -> str:

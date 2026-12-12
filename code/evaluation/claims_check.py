@@ -6,7 +6,7 @@ import json
 import re
 
 CAUSAL = re.compile(r"\b(caused|causes|drove|proves?|proven|statistically|significant(?:ly)?|guarantee[sd]?)\b", re.I)
-ID_RE = re.compile(r"\b(?:ad|scope|delivery|case|campaign)_\d+\b|\bab-test_\d+\b|\b(?:arm)_\d+\b|\d{4}-\d{2}-\d{2}")
+ID_RE = re.compile(r"\b[a-z]+(?:-[a-z]+)*_\d+\b|\d{4}-\d{2}-\d{2}")
 
 
 def numbers_in(text: str) -> list[float]:
@@ -19,6 +19,7 @@ def _walk(obj, acc: set):
         return
     if isinstance(obj, (int, float)):
         acc.add(round(float(obj), 4))
+        acc.add(round(abs(float(obj)), 4))
     elif isinstance(obj, str):
         acc.update(round(x, 4) for x in numbers_in(obj))
     elif isinstance(obj, list):
