@@ -209,7 +209,8 @@ def ad_element(ad: dict | None) -> tuple[str, str]:
     return "creative element", ""
 
 
-def proposed(case: dict, base_ad: str | None, allocations: list[dict], budget: float, ad_row: dict | None = None) -> dict:
+def proposed(case: dict, base_ad: str | None, allocations: list[dict], budget: float, ad_row: dict | None = None,
+             terms: dict | None = None) -> dict:
     q = case["question"]
     element = next((name for rx, name in ELEMENTS if re.search(rx, q, re.I)), None)
     seen = ""
@@ -225,7 +226,7 @@ def proposed(case: dict, base_ad: str | None, allocations: list[dict], budget: f
            "varied": [element], "held_fixed": [x for x in DEFAULT_FIXED if element.split()[0] not in x.lower()],
            "decision_rule": (f"Switch if {goal} and {sec} stays {word} {num(float(case['secondary_limit_pct']))}% "
                              f"after both arms settle; otherwise keep the current version.")}
-    price, fee = price_terms(q)
+    price, fee = (terms["price_per_arm"], terms["fee"]) if terms else price_terms(q)  # terms come from the parsed contract
     if price is not None:
         cost = C.test_cost(price, 2, fee)
         avail = C.available_for_test(budget, [a["allocation_usd"] for a in allocations])

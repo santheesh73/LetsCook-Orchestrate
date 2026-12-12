@@ -5,9 +5,9 @@ import os
 import re
 
 from . import blocks as B
+from . import llm, wording
 from . import metrics as M
 from . import planner as P
-from . import wording
 from .claims import build_claims
 from .comparisons import ANALYZED_ASK, ELEMENTS, PROPOSE_ASK, analyzed, proposed
 from .creative import (
@@ -22,8 +22,8 @@ from .db import DB
 from .evidence import Evidence
 from .menu import solve_menu
 from .ordering import canonicalize
+from .parse import parse_case
 from .renderer import render, test_sentences
-from .scanner import scan
 from .tolerance import parse as parse_tolerance
 from .tolerance import sentence as tolerance_sentence
 from .tools import Tools
@@ -31,12 +31,9 @@ from .types import Row
 from .wording import refine
 
 
-def _contribution(cell) -> float | None:
-    if cell.limit:
-        m = P.CONTRIB_RE.search(cell.limit["reason"])
-        if m:
-            return float(m.group(1))
-    return None
+def _contribution(cell, terms: dict) -> float | None:
+    """Signed per-outcome contribution of the limit in force, as parsed (and cross-checked) into the contract."""
+    return terms.get(cell.limit["limit_id"]) if cell.limit else None
 
 
 def _metric_entry(case, c, st, primary, ok, op, limit) -> dict:
@@ -120,16 +117,25 @@ class Agent:
             row.execution_status, row.decision_status = "failed", "unresolved"
             return row
 
+    def _parse(self, case: dict, all_cells: list) -> dict:
+        """PARSE stage: model-first contract, checked by the scanner and ADAPT (parse.py)."""
+        reasons = {c.limit["limit_id"]: c.limit["reason"] for c in all_cells
+                   if case["objective"] == "net_value" and c.eligible and c.limit and "$" in c.limit["reason"]}
+        with llm.context("parse", case["case_id"]):
+            return parse_case(case, self.tools, reasons)
+
     def _solve(self, case: dict) -> Row:
-        contract = scan(case)
+        all_cells = self.ev.cells(case)  # evidence first: the parse reads the limit reasons in force
+        contract = self._parse(case, all_cells)
         budget = float(case["budget_usd"])
         row = Row(case["case_id"], unallocated_budget_usd=P.num(budget))
+        row.parse = {"status": contract["parse_status"], "readings": contract.get("readings", {}), "asks": contract.get("asks_readings", {})}
         hard = [c for c in contract["unresolved_clauses"] if c["severity"] == "hard"]
         if contract["allocation"]["mode"] == "menu":
             res = solve_menu(case, self.ev)
             if res is not None:
                 return self._menu_row(case, row, res, budget)
-        cells = [c for c in self.ev.cells(case) if c.eligible]
+        cells = [c for c in all_cells if c.eligible]
         mode = contract["allocation"]["mode"]
         incentive = float(case["incentive_cost_usd"] or 0)
         items, refs, cell_info, block_rows = self._scan_cells(case, contract, cells, row, budget)
@@ -157,7 +163,7 @@ class Agent:
         items, refs, cell_info, block_rows = [], [], [], []
         for c in cells:
             st = M.cell_stats(c)
-            unit = per_ad.get(c.ad_id, fixed_value if fixed_value is not None else _contribution(c))
+            unit = per_ad.get(c.ad_id, fixed_value if fixed_value is not None else _contribution(c, contract["limit_terms"]["contribution"]))
             pv, pu, ps = M.primary(objective, st, unit, incentive)
             ok = M.meets(st["rate"], op, limit)
             row.decision_metrics.append(_metric_entry(case, c, st, (pv, pu, ps), ok, op, limit))
@@ -236,7 +242,7 @@ class Agent:
             cond_ok, cond_note, cond_ad = self._conditional(cond, cells)
             test_ad = cond_ad or test_ad
         if PROPOSE_ASK.search(case["question"]) and cond_ok:
-            self._propose(case, row, refs, test_ad)
+            self._propose(case, row, refs, test_ad, contract.get("test"))
         if COPY_CHANGE_ASK.search(case["question"]) and not PROPOSE_ASK.search(case["question"]) and cand_ads:
             crec, crefs3 = copy_recommendation(self.ev, cand_ads[0], "copy wording", case["question"])
             row.creative_recommendations += crec
@@ -274,9 +280,9 @@ class Agent:
                f"its settled count is {sum(counts)}, not zero")
         return False, f"No follow-up test is recommended for {cond['ad']}: {why}.", None
 
-    def _propose(self, case, row, refs, test_ad):
+    def _propose(self, case, row, refs, test_ad, terms=None):
         ad_rows = [a for a in [self.tools.ad(test_ad)] if a]
-        prop = proposed(case, test_ad, row.allocations, float(case["budget_usd"]), ad_rows[0] if ad_rows else None)
+        prop = proposed(case, test_ad, row.allocations, float(case["budget_usd"]), ad_rows[0] if ad_rows else None, terms)
         row.comparisons.append(prop)
         generic = not any(re.search(rx_, case["question"], re.I) for rx_, _ in ELEMENTS)
         if generic and ad_rows and ad_rows[0].get("media_path") and prop["varied"][0] in ("opening shot", "image"):

@@ -9,6 +9,7 @@ from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
 
+os.environ["LETSCOOK_PARSE"] = "scanner"  # invariants are tested on the deterministic reading; the model parse is paid and cached
 os.environ["LETSCOOK_WORDING"] = "0"  # invariants test decisions and evidence use; mutated evidence must not trigger paid model calls
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from checks import CODE, ROOT  # noqa: E402

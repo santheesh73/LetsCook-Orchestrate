@@ -65,6 +65,11 @@ class Tools:
         self._log("ad", {"ad_id": ad_id}, rows, "ad_id")
         return rows[0] if rows else None
 
+    def brands(self) -> list[str]:
+        rows = self._q("SELECT DISTINCT brand FROM ads ORDER BY brand")
+        self._log("brands", {}, [], "brand")
+        return [r["brand"] for r in rows if r["brand"]]
+
     def peer_brands(self) -> list[str]:
         rows = self._q("SELECT DISTINCT brand FROM ads WHERE ad_source='peer' ORDER BY brand")
         self._log("peer_brands", {}, [], "brand")
