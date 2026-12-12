@@ -56,6 +56,10 @@ def rows(path: Path) -> dict[str, dict]:
     return {r["case_id"]: r for r in csv.DictReader(open(path, encoding="utf-8", newline=""))}
 
 
+def asks_with_family(req: dict) -> list[tuple[str, str]]:
+    return [("decision", "Say what to fund or book, where, and for how much.")] + [(f, FAMILY_ASK[f]) for f in sorted(asked(req)) if f in FAMILY_ASK]
+
+
 def asks_of(req: dict) -> list[str]:
     """The scanner's asks: one decision ask plus one per detected ask family (asks.asked, the verifier's scanner)."""
     return ["Say what to fund or book, where, and for how much."] + [FAMILY_ASK[f] for f in sorted(asked(req)) if f in FAMILY_ASK]
@@ -86,13 +90,21 @@ def j(system: str, user: str, schema: dict):
     return llm.call_json(system, user, schema, MODEL, version="judge-v3", max_out=900)
 
 
-def ask_check(req: dict, row: dict) -> int:
-    asks = asks_of(req)
+def ask_detail(req: dict, row: dict) -> list[dict]:
+    """Per-ask verdicts: [{family, ask, answered, quote}]."""
+    fa = asks_with_family(req)
+    asks = [a for _, a in fa]
     text = json.dumps({c: row[c] for c in COLS}, ensure_ascii=False)
     r = j("You check whether a marketing allocation row answers each numbered ask from the client. For each ask, answered=true only if the "
           "row's text or JSON states the specific answer (not just that something exists). Quote the supporting words.",
           "Asks:\n" + "\n".join(f"{i + 1}. {a}" for i, a in enumerate(asks)) + f"\n\nRow: {text}", YN)
-    return sum(1 for a in r["answers"] if not a["answered"])  # number of unanswered asks
+    by = {a["n"]: a for a in r["answers"]}
+    return [{"family": fam, "ask": ask, "answered": bool(by.get(i + 1, {}).get("answered")), "quote": by.get(i + 1, {}).get("quote", "")}
+            for i, (fam, ask) in enumerate(fa)]
+
+
+def ask_check(req: dict, row: dict) -> int:
+    return sum(1 for d in ask_detail(req, row) if not d["answered"])  # number of unanswered asks
 
 
 def number_check(row: dict) -> int:

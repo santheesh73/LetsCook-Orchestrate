@@ -54,6 +54,38 @@ def parse_options(question: str, places: list[str]) -> list[Option]:
     return opts
 
 
+def _combo_key(ev, case, comps, by_place, scopes, budget, limit, market_cap):
+    """(orders, -spend) of a feasible set of components, or None if any rule (overlap, budget, scope cap,
+    ad limit, combined rate limit, per-market cap) fails."""
+    if len({(c.ad, c.place) for c in comps}) != len(comps):  # overlapping options
+        return None
+    if sum(c.spend for c in comps) > budget + 1e-9:
+        return None
+    per_scope: dict[str, float] = {}
+    for c in comps:
+        sc = by_place.get(c.place)
+        if sc is None:
+            return None
+        per_scope[sc["scope_id"]] = per_scope.get(sc["scope_id"], 0) + c.spend
+        lim, _ = ev.resolve_limit(sc["scope_id"], c.ad, case["as_of"])
+        if lim and lim["max_spend_usd"] is not None and c.spend > lim["max_spend_usd"] + 1e-9:
+            return None
+    if any(sc["max_spend_usd"] is not None and per_scope.get(sc["scope_id"], 0) > sc["max_spend_usd"] + 1e-9 for sc in scopes):
+        return None
+    inst, un = sum(c.installs for c in comps), sum(c.uninstalls for c in comps)
+    if un / inst * 100 > limit + 1e-9:
+        return None
+    if market_cap is not None:
+        mk: dict[str, list[int]] = {}
+        for c in comps:
+            a = mk.setdefault(c.place, [0, 0])
+            a[0] += c.installs
+            a[1] += c.uninstalls
+        if any(u / i * 100 > market_cap + 1e-9 for i, u in mk.values()):
+            return None
+    return (sum(c.orders for c in comps), -sum(c.spend for c in comps))
+
+
 def solve_menu(case: dict, ev: Evidence):
     """Return (chosen options, allocations{(ad,scope):usd}, metrics rows, refs) or None if unparseable."""
     scopes = [s for s in ev.db.q("SELECT * FROM case_scopes WHERE case_id=? ORDER BY scope_id", case["case_id"]) if s["eligible"]]
@@ -69,39 +101,8 @@ def solve_menu(case: dict, ev: Evidence):
     best, best_key = [], (0, 0.0)
     for k in range(1, len(opts) + 1):
         for combo in itertools.combinations(opts, k):
-            comps = [c for o in combo for c in o.components]
-            if len({(c.ad, c.place) for c in comps}) != len(comps):  # overlapping options
-                continue
-            if sum(c.spend for c in comps) > budget + 1e-9:
-                continue
-            per_scope: dict[str, float] = {}
-            ok = True
-            for c in comps:
-                sc = by_place.get(c.place)
-                if sc is None:
-                    ok = False
-                    break
-                per_scope[sc["scope_id"]] = per_scope.get(sc["scope_id"], 0) + c.spend
-                lim, _ = ev.resolve_limit(sc["scope_id"], c.ad, case["as_of"])
-                if lim and lim["max_spend_usd"] is not None and c.spend > lim["max_spend_usd"] + 1e-9:
-                    ok = False
-                    break
-            if not ok or any(sc["max_spend_usd"] is not None and per_scope.get(sc["scope_id"], 0) > sc["max_spend_usd"] + 1e-9
-                             for sc in scopes):
-                continue
-            inst, un = sum(c.installs for c in comps), sum(c.uninstalls for c in comps)
-            if un / inst * 100 > limit + 1e-9:
-                continue
-            if market_cap is not None:
-                mk: dict[str, list[int]] = {}
-                for c in comps:
-                    a = mk.setdefault(c.place, [0, 0])
-                    a[0] += c.installs
-                    a[1] += c.uninstalls
-                if any(u / i * 100 > market_cap + 1e-9 for i, u in mk.values()):
-                    continue
-            key = (sum(c.orders for c in comps), -sum(c.spend for c in comps))
-            if key > best_key:
+            key = _combo_key(ev, case, [c for o in combo for c in o.components], by_place, scopes, budget, limit, market_cap)
+            if key is not None and key > best_key:
                 best, best_key = list(combo), key
     allocs: dict[tuple[str, str], float] = {}
     metrics, refs = [], []

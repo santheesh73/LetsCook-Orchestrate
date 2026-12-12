@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 
 from . import calculators as C
+from . import digests
 from . import metrics as M
 from .evidence import Evidence
 from .planner import num
@@ -187,16 +188,39 @@ def price_terms(question: str) -> tuple[float | None, float]:
     return price, fee
 
 
-def proposed(case: dict, base_ad: str | None, allocations: list[dict], budget: float) -> dict:
+def _clip(text: str, n: int) -> str:
+    text = " ".join(text.split()).rstrip(".")
+    return text if len(text) <= n else text[:n].rsplit(" ", 1)[0].rstrip(",;:") + "..."
+
+
+def ad_element(ad: dict | None) -> tuple[str, str]:
+    """Element a test on this ad would vary, from the ad record and its vision digest: (label, what the current one shows).
+    Labels use the worked proposals' vocabulary (opening shot, image, copy wording). Falls back to ("creative element", "")."""
+    path = (ad or {}).get("media_path") or ""
+    if path.endswith(".mp4"):
+        seen = digests.frame_detail(path, 0)
+        return "opening shot", (_clip(seen.split(". ")[0], 80) if seen else "")
+    if path.endswith(".jpg"):
+        d = digests.load().get(path) or {}
+        return "image", (_clip(d["objects"][0], 70) if d.get("objects") else "")
+    if (ad or {}).get("ad_copy"):
+        return "copy wording", _clip(ad["ad_copy"].split(". ")[0], 80)
+    return "creative element", ""
+
+
+def proposed(case: dict, base_ad: str | None, allocations: list[dict], budget: float, ad_row: dict | None = None) -> dict:
     q = case["question"]
-    element = next((name for rx, name in ELEMENTS if re.search(rx, q, re.I)), "creative element")
+    element = next((name for rx, name in ELEMENTS if re.search(rx, q, re.I)), None)
+    seen = ""
+    if element is None:
+        element, seen = ad_element(ad_row)
     sec = case["secondary_metric"].replace("_", " ")
     word = "at or below" if case["secondary_operator"] == "<=" else "at or above"
     goal = {"cost_per_outcome": "cost per qualifying outcome falls", "net_value": "net value per dollar rises",
             "max_confirmed_outcomes": "confirmed outcomes rise"}[case["objective"]]
     ad = base_ad or "the current ad"
     out = {"status": "proposed", "comparison_id": None,
-           "arms": [f"Current {ad} {element}", f"{ad} with the edited {element}"],
+           "arms": [f"Current {ad} {element}" + (f" ({seen})" if seen else ""), f"{ad} with a revised {element}" if seen else f"{ad} with the edited {element}"],
            "varied": [element], "held_fixed": [x for x in DEFAULT_FIXED if element.split()[0] not in x.lower()],
            "decision_rule": (f"Switch if {goal} and {sec} stays {word} {num(float(case['secondary_limit_pct']))}% "
                              f"after both arms settle; otherwise keep the current version.")}

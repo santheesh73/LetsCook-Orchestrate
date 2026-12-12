@@ -51,14 +51,8 @@ def asked(case: dict) -> set[str]:
     return out
 
 
-def check(case: dict, rec: dict, raw) -> tuple[set[str], set[str], list[str]]:
-    """Returns (families asked, families covered, errors)."""
-    fam = asked(case)
-    errs: list[str] = []
-    covered: set[str] = set()
-    cmps = json.loads(rec["comparisons_json"])
-    crs = json.loads(rec["creative_recommendations_json"])
-    proposed = [c for c in cmps if c.get("status") == "proposed"]
+def _check_propose(case, rec, raw, fam, cmps, crs, proposed, covered, errs) -> None:
+    """Proposed test asked <-> present, exactly one with a decision rule."""
     cond_q = COND.search(case["question"]) is not None  # a conditional test is judged by its own rule below
     if "propose_test" in fam and cond_q:
         covered.add("propose_test")
@@ -69,6 +63,10 @@ def check(case: dict, rec: dict, raw) -> tuple[set[str], set[str], list[str]]:
             errs.append(f"ask coverage: a proposed test was asked for but {len(proposed)} proposed comparisons with a decision_rule were found")
     elif proposed and not cond_q:
         errs.append("ask coverage: a proposed test was not asked for")
+
+
+def _check_peer(case, rec, raw, fam, cmps, crs, proposed, covered, errs) -> None:
+    """Peer idea names the peer ad, an exact copy detail and a verdict."""
     peers = [c for c in crs if c.get("element") == "peer-inspired idea"]
     if "peer" in fam:
         ok = False
@@ -84,6 +82,10 @@ def check(case: dict, rec: dict, raw) -> tuple[set[str], set[str], list[str]]:
             errs.append("ask coverage: peer ask needs one entry naming the peer ad, an exact copy detail and a comparability verdict")
     elif peers:
         errs.append("ask coverage: a peer idea was not asked for")
+
+
+def _check_testable(case, rec, raw, fam, cmps, crs, proposed, covered, errs) -> None:
+    """Testable sentence names the funded ad and a measured number."""
     ts = [c for c in crs if c.get("element") == "testable sentence"]
     if "testable_sentence" in fam:
         funded = {a["ad_variant_id"] for a in json.loads(rec["allocations_json"])}
@@ -95,6 +97,10 @@ def check(case: dict, rec: dict, raw) -> tuple[set[str], set[str], list[str]]:
             errs.append("ask coverage: a testable sentence naming the funded ad and its measured result is missing")
     elif ts:
         errs.append("ask coverage: a testable sentence was not asked for")
+
+
+def _check_brief(case, rec, raw, fam, cmps, crs, proposed, covered, errs) -> None:
+    """Creative brief present iff asked."""
     briefs = [c for c in crs if c.get("element") == "new creative brief"]
     if "creative_brief" in fam:
         if briefs:
@@ -103,6 +109,10 @@ def check(case: dict, rec: dict, raw) -> tuple[set[str], set[str], list[str]]:
             errs.append("ask coverage: creative brief missing")
     elif briefs:
         errs.append("ask coverage: a creative brief was not asked for")
+
+
+def _check_block(case, rec, raw, fam, cmps, crs, proposed, covered, errs) -> None:
+    """Block bookings state every projected outcome."""
     if "block_values" in fam:
         ms = json.loads(rec["decision_metrics_json"])
         blk = [m for m in ms if "projected_outcomes" in m]
@@ -111,11 +121,19 @@ def check(case: dict, rec: dict, raw) -> tuple[set[str], set[str], list[str]]:
             covered.add("block_values")
         else:
             errs.append("ask coverage: block bookings must state every block's projected outcomes in decision_metrics and rationale")
+
+
+def _check_worst(case, rec, raw, fam, cmps, crs, proposed, covered, errs) -> None:
+    """Worst-case ask answered in the rationale."""
     if "worst_case" in fam:
         if "worst-case" in rec["rationale"]:
             covered.add("worst_case")
         else:
             errs.append("ask coverage: worst-case ask not answered in the rationale")
+
+
+def _check_conditional(case, rec, raw, fam, cmps, crs, proposed, covered, errs) -> None:
+    """Conditional follow-up test only when the ad is settled at zero."""
     mc = COND.search(case["question"])
     if mc:
         ad = mc.group(1)
@@ -134,6 +152,10 @@ def check(case: dict, rec: dict, raw) -> tuple[set[str], set[str], list[str]]:
             errs.append(f"ask coverage: {ad} is not settled at zero, so no follow-up test may be recommended")
         else:
             covered.add("conditional_test")
+
+
+def _check_copy(case, rec, raw, fam, cmps, crs, proposed, covered, errs) -> None:
+    """Copy-change ask, named copy sentence and exact-substring citations."""
     if "copy_change" in fam:
         if any(c.get("element") in ("primary copy", "CTA label") for c in crs):
             covered.add("copy_change")
@@ -159,6 +181,19 @@ def check(case: dict, rec: dict, raw) -> tuple[set[str], set[str], list[str]]:
             ad = raw.q("ads", "SELECT * FROM ads WHERE ad_id=?", c["source_id"])
             if not ad or (c.get("reference") or "") not in ((ad[0]["ad_copy"] or "") + "\n" + (ad[0]["cta"] or "")):
                 errs.append("creative citation is not an exact substring of the ad's copy or CTA")
+
+
+def check(case: dict, rec: dict, raw) -> tuple[set[str], set[str], list[str]]:
+    """Returns (families asked, families covered, errors)."""
+    fam = asked(case)
+    errs: list[str] = []
+    covered: set[str] = set()
+    cmps = json.loads(rec["comparisons_json"])
+    crs = json.loads(rec["creative_recommendations_json"])
+    proposed = [c for c in cmps if c.get("status") == "proposed"]
+    for part in (_check_propose, _check_peer, _check_testable, _check_brief, _check_block, _check_worst,
+                 _check_conditional, _check_copy):
+        part(case, rec, raw, fam, cmps, crs, proposed, covered, errs)
     return fam, covered, errs
 
 
