@@ -51,6 +51,12 @@ def asked(case: dict) -> set[str]:
     return out
 
 
+def _is_copy(c: dict) -> bool:
+    """A copy citation: primary copy, a named sentence of the copy, or the CTA label."""
+    e = c.get("element") or ""
+    return e in ("primary copy", "CTA label") or e.endswith("sentence of the copy")
+
+
 def _check_propose(case, rec, raw, fam, cmps, crs, proposed, covered, errs) -> None:
     """Proposed test asked <-> present, exactly one with a decision rule."""
     cond_q = COND.search(case["question"]) is not None  # a conditional test is judged by its own rule below
@@ -157,14 +163,14 @@ def _check_conditional(case, rec, raw, fam, cmps, crs, proposed, covered, errs) 
 def _check_copy(case, rec, raw, fam, cmps, crs, proposed, covered, errs) -> None:
     """Copy-change ask, named copy sentence and exact-substring citations."""
     if "copy_change" in fam:
-        if any(c.get("element") in ("primary copy", "CTA label") for c in crs):
+        if any(_is_copy(c) for c in crs):
             covered.add("copy_change")
         else:
             errs.append("ask coverage: a wording change was asked for but no copy recommendation citing the ad's line exists")
     om = ORD.search(case["question"])
     if om and "copy_sentence" in fam:
         # only applies when a copy recommendation cites an ad's copy
-        recs = [c for c in crs if c.get("element") == "primary copy"]
+        recs = [c for c in crs if _is_copy(c) and c.get("element") != "CTA label"]
         if not recs:
             covered.add("copy_sentence")
         else:
@@ -177,7 +183,7 @@ def _check_copy(case, rec, raw, fam, cmps, crs, proposed, covered, errs) -> None
                 errs.append("ask coverage: the cited copy is not the sentence the question names")
     # every copy citation must be an exact substring of the ad's copy or CTA
     for c in crs:
-        if c.get("element") in ("primary copy", "CTA label") and c.get("source_id", "").startswith("ad_"):
+        if _is_copy(c) and c.get("source_id", "").startswith("ad_"):
             ad = raw.q("ads", "SELECT * FROM ads WHERE ad_id=?", c["source_id"])
             if not ad or (c.get("reference") or "") not in ((ad[0]["ad_copy"] or "") + "\n" + (ad[0]["cta"] or "")):
                 errs.append("creative citation is not an exact substring of the ad's copy or CTA")
