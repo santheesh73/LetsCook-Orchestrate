@@ -6,7 +6,7 @@ from __future__ import annotations
 import os
 import re
 
-from . import llm
+from . import flags, llm
 
 MODEL = os.environ.get("OPENAI_MODEL_TEXT", "gpt-6.1-sol")
 SCHEMA = {"type": "object", "additionalProperties": False, "required": ["reason"], "properties": {"reason": {"type": "string"}}}
@@ -34,7 +34,8 @@ def valid(draft: str, out: str) -> bool:
 def refine(draft: str) -> str:
     try:
         out = llm.call_json(SYSTEM, f"Draft: {draft}", SCHEMA, MODEL, version=os.environ.get("PROMPT_VERSION", "v1"), max_out=300)["reason"].strip()
-    except Exception:  # noqa: BLE001 - any model/key/budget failure keeps the deterministic template
+    except Exception as exc:  # noqa: BLE001 - a failed call fails closed to the code template and flags the row
+        flags.add(llm.current()[1], llm.current()[0] or "write", f"{type(exc).__name__}: {exc}")
         return draft
     return out if valid(draft, out) else draft
 
@@ -73,6 +74,7 @@ def valid_rationale(draft: str, out: str, must_numbers, must_tokens) -> bool:
 def refine_rationale(draft: str, must_numbers=(), must_tokens=()) -> str:
     try:
         out = llm.call_json(RATIONALE_SYSTEM, f"Draft: {draft}", SCHEMA, MODEL, version="rat-v3", max_out=300)["reason"].strip()
-    except Exception:  # noqa: BLE001 - any model/key/budget failure keeps the code-rendered text
+    except Exception as exc:  # noqa: BLE001 - a failed call fails closed to the code-rendered text and flags the row
+        flags.add(llm.current()[1], llm.current()[0] or "write", f"{type(exc).__name__}: {exc}")
         return draft
     return out if valid_rationale(draft, out, must_numbers, must_tokens) else draft
