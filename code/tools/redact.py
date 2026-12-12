@@ -9,6 +9,7 @@ plus common token prefixes (ghp_, github_pat_, AKIA, AIza, xox*-)."""
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import sys
 import zipfile
@@ -39,6 +40,8 @@ def redact_text(text: str, handles: set[str] | frozenset[str] = frozenset()) -> 
     out = EMAIL.sub("[redacted-email]", text)
     for h in sorted(handles, key=len, reverse=True):
         out = re.sub(rf"(?<![A-Za-z0-9]){re.escape(h)}(?![A-Za-z0-9])", "[redacted-email]", out)
+    for lit in filter(None, os.environ.get("REDACT_LITERALS", "").split(",")):  # fragments of revoked keys seen in earlier commands
+        out = out.replace(lit, "[redacted-key]")
     return KEY.sub("[redacted-key]", out)
 
 
