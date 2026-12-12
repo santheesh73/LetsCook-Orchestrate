@@ -9,7 +9,7 @@ from . import metrics as M
 from . import planner as P
 from . import wording
 from .claims import build_claims
-from .comparisons import ANALYZED_ASK, PROPOSE_ASK, analyzed, proposed
+from .comparisons import ANALYZED_ASK, ELEMENTS, PROPOSE_ASK, analyzed, proposed
 from .creative import (
     COPY_CHANGE_ASK,
     brief_recommendation,
@@ -201,9 +201,13 @@ class Agent:
                            f"its settled count is {sum(counts)}, not zero")
                     cond_note = f"No follow-up test is recommended for {cond['ad']}: {why}."
             if PROPOSE_ASK.search(case["question"]) and cond_ok:
-                prop = proposed(case, test_ad, row.allocations, budget)
+                ad_rows = self.ev.db.q("SELECT * FROM ads WHERE ad_id=?", test_ad) if test_ad else []
+                prop = proposed(case, test_ad, row.allocations, budget, ad_rows[0] if ad_rows else None)
                 row.comparisons.append(prop)
-                crec, crefs2 = copy_recommendation(self.ev, test_ad, prop["varied"][0], case["question"])
+                generic = not any(re.search(rx_, case["question"], re.I) for rx_, _ in ELEMENTS)
+                if generic and ad_rows and ad_rows[0].get("media_path") and prop["varied"][0] in ("opening shot", "image"):
+                    refs.append({"source_id": test_ad, "detail": f"Creative asset {ad_rows[0]['media_path']}."})
+                crec, crefs2 = copy_recommendation(self.ev, test_ad, "creative element" if generic else prop["varied"][0], case["question"])
                 row.creative_recommendations += crec
                 refs += crefs2
             if COPY_CHANGE_ASK.search(case["question"]) and not PROPOSE_ASK.search(case["question"]) and cand_ads:
