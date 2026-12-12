@@ -1,0 +1,25 @@
+# STATUS (retrofit, 2026-12-12)
+
+Phase: build done, test-fix measured, self-score done. Waiting for the participant's go-ahead on the 3 fixes. No push, no submit.
+
+## Measured (MEASURED)
+- preflight on output.csv: 0 FAIL, 1 UNKNOWN (no enums in contract). 500 rows, header exact.
+- Two runs of `main.py`: identical, md5 11ee79dc707f3bb9c0fc1c97c224a1a6 (cached wording; cold-run noise floor UNKNOWN, would cost about $1).
+- Worked plans 37/37, 37/37, 270/270. Verifier 500 PASS. ruff clean. check_log with contract: 0 FAIL.
+- Ask coverage on all 500 rows (code/evaluation/ask_coverage_before.md): 34 of 675 asks flagged (5.0%), $9.38 total judge+wording spend so far. Hand-check of 10 flagged: 0 real misses, 10 false alarms (details in log.txt).
+- code_shape: 1 FAIL (5 functions over 60 lines). coupling_scan: 38 literals equal dataset values, all spec enums (objective names).
+
+## Self-score (ESTIMATE, practice figures only)
+| Signal | Weight | Pass/total (est.) | UNKNOWN | Weakest evidence |
+|---|---|---|---|---|
+| Code ZIP | 30 | about 17/28 | 3 | no model-driven tool loop; 5 long functions (code_shape); agent.py:57 _solve 214 lines |
+| Output CSV | 30 | about 5/7 | 1 | 111 proposed tests have generic arms; sample accuracy 37/37 but wording differs from worked plans (pairwise 2 win, 33 loss, 2 tie) |
+| Chat transcript | 10 | about 4/5 | 0 | tool= value mixed (Claude Code vs Claude Code (cloud session)); timestamps approximate |
+| Interview | 30 | 0/5 | 5 | no CONSTANTS.md, no mock run, no interview-notes |
+
+Weakest: Interview (30 weight, not started). Estimate: about 17+22+8+0 = 47-55 of 100 before interview prep.
+
+## 3 fixes, in order (not started)
+1. Interview prep (+largest): CONSTANTS.md with provenance, one real row walkthrough (case_470), two limitations, mock run. About 1 h, gate: interview_drill.py 0 missing.
+2. Generic test arms (111 rows): name the funded ad's actual varied element from its creative (headline, CTA, image) in code from ads data. No allocation change. About 1.5 h, gate: verifier + ask coverage + 37/37 intact.
+3. Code shape: split the 5 functions over 60 lines (agent.py _solve first) with no behaviour change. About 1 h, gate: byte-identical output.csv md5.
