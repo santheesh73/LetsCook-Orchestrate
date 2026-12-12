@@ -1,0 +1,73 @@
+# PROOFPLAN: "Are the Campaigns Working?" (HackerRank Orchestrate, December 2026)
+
+For each request, recommend which ad variants to fund, in which scope, and how much, using only evidence available
+by `as_of`. Code decides every number; no model is needed to reproduce `output.csv`.
+
+## Setup
+
+```bash
+python3 -m pip install -r requirements.txt      # jsonschema, pytest, ruff, pillow; openai only if you enable it
+```
+
+Python 3.11+. Optional `ffmpeg` (only for the not-yet-enabled vision step). No API key is needed.
+
+## Reproduce `output.csv` (one command)
+
+Run from this solution folder (the unzipped `code.zip`, or `code/` in the repository). The supplied `dataset/` folder
+must sit next to the solution folder, or set `DATASET_ROOT` to the folder that contains `dataset/`:
+
+```bash
+python3 main.py                     # writes output.csv next to dataset/ (500 rows); --sample runs the 37 worked requests
+```
+
+Inside the repository checkout the same command is `python3 code/main.py`. Inputs in `dataset/` are never modified.
+Scored traces (one JSON line per case) go to `traces/scored.jsonl`.
+
+## Run the evaluator
+
+```bash
+python3 evaluation/main.py                            # one verdict per case_id -> evaluation/evaluation.md
+python3 evaluation/metamorphic.py                     # evidence mutation invariants -> evaluation/metamorphic.md
+python3 evaluation/mutants.py                         # verifier detection calibration -> evaluation/mutants.md
+python3 tools/compare_samples.py output_sample.csv    # after `main.py --sample`: field diff vs worked plans
+python3 -m pytest tests                               # unit + golden tests
+```
+
+## How it works
+
+1. **Evidence** (`evidence.py`): cutoff-aware. Outcome reports are chosen by authority (dashboard exports and
+   placeholders excluded; signed/final/reconciled beat plain snapshots; latest within tier). Ad limits are chosen
+   by tier and effective/reported dates; next-window and unapproved rows are ignored. Pending stays pending.
+2. **Metrics and gates** (`metrics.py`, `agent.py`): cost per outcome, net value or confirmed outcomes per
+   (ad, scope); secondary rate compared unrounded and inclusive at the limit. A cell is funded only if eligible,
+   not $0-limited, confirmed, within the limit and (when requested) above the minimum outcomes.
+3. **Planner** (`planner.py`, `menu.py`): greedy by unit cost for linear objectives (caps are laminar, so greedy is
+   optimal); exhaustive enumeration for signed block bookings and for booking menus defined in the question.
+4. **Comparisons** (`comparisons.py`): completed A/B tests available by `as_of` are pooled per arm, both metrics and
+   the limit check are reported, and the evidence level (descriptive / supported / isolated) is stated. Proposed
+   tests vary one element, list what is held fixed, state the switch rule, and include cost, available budget,
+   fit and shortfall when the request gives prices. `unallocated_budget_usd` never includes test costs.
+5. **Creative** (`creative.py`): video openings are chosen from segment CTA clicks per 100 playbacks with exact
+   timestamps; copy, image, peer and brief entries cite the exact line or asset. What a shot visually shows is not
+   claimed (vision digests are not enabled).
+6. **Claims and writer** (`claims.py`, `renderer.py`, `writer.py`): the rationale is rendered from computed claims;
+   JSON cells are schema-validated, compact, UTF-8, LF.
+
+## How the evaluator reviews decisions
+
+`evaluation/checks.py` shares no code with `proofplan/`. It re-derives funded cells from raw SQLite reports
+with its own authority logic and checks the budget identity, eligibility, scope caps, ad limits, citation existence
+and dates, a greedy optimality certificate, comparison and creative claims, and that every number in a rationale
+exists in the row or request. `claims_check.py` rejects causal/significance wording.
+
+## Nondeterminism, cost and reproducibility
+
+The default run makes **no model calls**: it is deterministic and byte-identical across runs. Cost: $0.
+The optional OpenAI compiler (`compiler.py`, `llm.py`) is only used for clauses the regex scanner cannot parse and
+only if `OPENAI_API_KEY` and `OPENAI_MODEL_TEXT` are set; results are cached by content hash in `cache/` and
+usage is logged to `traces/llm_usage.jsonl` (see `evaluation/usage_report.md`). Copy `config.example.env` to
+`.env` for local settings; never commit keys.
+
+## Known limits
+
+See `SOLUTION.md` ("Deviations and open decisions").

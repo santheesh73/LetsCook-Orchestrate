@@ -1,0 +1,197 @@
+"""Comparison Module: analyzed A/B findings (numbers by code) and proposed tests (cost via calculators)."""
+from __future__ import annotations
+
+import re
+
+from . import calculators as C
+from . import metrics as M
+from .evidence import Evidence
+from .planner import num
+
+ANALYZED_ASK = re.compile(r"completed|finished|already ran|a/b|comparison|\barms?\b|test (?:showed|result)|experiment|"
+                          r"\b(?:version|translation|translated|language)\b", re.I)
+TEST_WORD = re.compile(r"\b(test|tests|experiment|a/b|follow-up|rerun|controlled)\b", re.I)
+PROPOSE_VERB = re.compile(r"\b(propose|specify|draft|sketch|design|recommend|suggest|write|state|describe|plan|next|"
+                          r"follow-up|isolate|rerun|switch|would run|you'd|what to|tell)\b", re.I)
+
+
+class _Propose:
+    @staticmethod
+    def search(q: str) -> bool:
+        q = re.sub(r"test[- ]mode|test(?:s|ing)? whether|test-?drive|test drive|starter tests?|unit tests?", "", q, flags=re.I)
+        return bool(TEST_WORD.search(q) and PROPOSE_VERB.search(q))
+
+
+PROPOSE_ASK = _Propose()
+ELEMENTS = [(r"opening|timestamp|first (?:second|shot)|hook", "opening shot"),
+            (r"sentence|copy|headline|caption|line|wording|message", "copy wording"),
+            (r"\bcta\b|button|call to action", "CTA label"),
+            (r"image|photo|still|thumbnail|artwork", "image"),
+            (r"language|spanish|english|translat", "language"),
+            (r"video", "video")]
+DEFAULT_FIXED = ["audience", "placement", "offer", "CTA", "spend per arm"]
+
+
+def ab_tests_for(ev: Evidence, case: dict) -> dict[str, list[dict]]:
+    rows = ev.db.q(
+        "SELECT a.* FROM ab_tests a JOIN delivery_report d ON d.delivery_id=a.delivery_id "
+        "JOIN case_scopes s ON s.scope_id=d.scope_id WHERE s.case_id=? AND a.reported_on<=? "
+        "ORDER BY a.comparison_id, a.arm_id", case["case_id"], case["as_of"])
+    out: dict[str, list[dict]] = {}
+    for r in rows:
+        out.setdefault(r["comparison_id"], []).append(r)
+    return out
+
+
+def _arm_stats(ev: Evidence, case: dict, rows: list[dict]):
+    spend = 0.0
+    outs, num_, den, pending, refs = 0, 0, 0, [], []
+    for r in rows:
+        d = ev.db.q("SELECT * FROM delivery_report WHERE delivery_id=?", r["delivery_id"])[0]
+        cnt, osrc, ost, _ = ev.resolve_outcome(d["delivery_id"], case["success_event"], case["as_of"])
+        n, de, ssrc, sst = ev.resolve_secondary(d["delivery_id"], case["secondary_metric"], case["as_of"])
+        spend += d["spend_usd"]
+        refs += [x for x in (d["delivery_id"], osrc, ssrc) if x]
+        if ost != "confirmed":
+            pending.append(f"outcomes for {d['delivery_id']}")
+        else:
+            outs += cnt
+        if sst != "confirmed":
+            pending.append(f"{case['secondary_metric']} for {d['delivery_id']}")
+        else:
+            num_ += n
+            den += de
+    pend_out = any(p.startswith("outcomes") for p in pending)
+    pend_sec = any(not p.startswith("outcomes") for p in pending)
+    rate = None if pend_sec or not den else num_ / den * 100
+    return {"spend": spend, "outcomes": None if pend_out else outs, "rate": rate, "num": num_, "den": den,
+            "pending": pending, "refs": refs, "deliveries": [r["delivery_id"] for r in rows]}
+
+
+SCRIPTS = [("Telugu", 0x0C00, 0x0C7F), ("Devanagari", 0x0900, 0x097F), ("Tamil", 0x0B80, 0x0BFF),
+           ("Bengali", 0x0980, 0x09FF), ("Arabic", 0x0600, 0x06FF), ("CJK", 0x4E00, 0x9FFF), ("Cyrillic", 0x0400, 0x04FF)]
+LANG_SCRIPT = {"te": "Telugu", "hi": "Devanagari", "mr": "Devanagari", "ta": "Tamil", "bn": "Bengali", "ar": "Arabic",
+               "zh": "CJK", "ja": "CJK", "ko": "CJK", "ru": "Cyrillic"}
+
+
+def script_of(text: str) -> str:
+    counts: dict[str, int] = {}
+    for ch in text or "":
+        for name, lo, hi in SCRIPTS:
+            if lo <= ord(ch) <= hi:
+                counts[name] = counts.get(name, 0) + 1
+    return max(counts, key=counts.get) if counts else "Latin"
+
+
+def _lang_info(ev: Evidence, arms: dict[str, list[dict]]) -> dict | None:
+    """Catalog copy script per arm and the audience language setting of its scope."""
+    info = {}
+    for arm, rs in arms.items():
+        d = ev.db.q("SELECT d.ad_id, s.language FROM delivery_report d JOIN case_scopes s ON s.scope_id=d.scope_id "
+                    "WHERE d.delivery_id=?", rs[0]["delivery_id"])[0]
+        copy = (ev.db.q("SELECT ad_copy FROM ads WHERE ad_id=?", d["ad_id"]) or [{"ad_copy": ""}])[0]["ad_copy"]
+        info[arm] = {"script": script_of(copy), "scope_lang": d["language"] or ""}
+    if len({v["script"] for v in info.values()}) < 2:
+        return None
+    return info
+
+
+def _fixed_list(text: str) -> list[str]:
+    m = re.search(r"shared ([^.]+)\.", text)
+    if not m:
+        return []
+    return [p.strip() for p in re.split(r",\s*(?:and\s+)?|\s+and\s+", m.group(1)) if p.strip()]
+
+
+def _varied(rows: list[dict]) -> list[str]:
+    text = rows[-1]["changed_element"]
+    sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if re.search(r"\bchanged\b|\bdiffers?\b|\breplaced\b", s)]
+    return [re.sub(r"^(The |Arm B contains the change\.? )", "", s).rstrip(".") for s in sents[-1:]] or ["creative element"]
+
+
+def analyzed(ev: Evidence, case: dict) -> tuple[list[dict], list[dict]]:
+    objective, op, lim = case["objective"], case["secondary_operator"], float(case["secondary_limit_pct"])
+    out, refs = [], []
+    for cid, rows in ab_tests_for(ev, case).items():
+        arms: dict[str, list[dict]] = {}
+        for r in rows:
+            arms.setdefault(r["arm_id"], []).append(r)
+        if len(arms) < 2:
+            continue
+        parts, pooled = [], []
+        for arm, rs in arms.items():
+            st = _arm_stats(ev, case, rs)
+            refs += [{"source_id": s, "detail": f"{cid} {arm} record."} for s in dict.fromkeys(st["refs"])]
+            if st["outcomes"] is None:
+                prim = "outcomes pending"
+            elif objective == "cost_per_outcome":
+                prim = f"${num(M.r2(st['spend'] / st['outcomes']))} per outcome" if st["outcomes"] else "no confirmed outcomes"
+            elif objective == "max_confirmed_outcomes":
+                prim = f"{st['outcomes']} confirmed outcomes"
+            else:
+                prim = f"{st['outcomes']} confirmed outcomes"
+            if st["rate"] is None:
+                sec = f"{case['secondary_metric'].replace('_', ' ')} pending"
+            else:
+                ok = M.meets(st["rate"], op, lim)
+                sec = (f"{num(M.r2(st['rate']))}% {case['secondary_metric'].replace('_', ' ')} "
+                       f"({'met' if ok else 'missed'} the {num(lim)}% limit; {st['num']}/{st['den']})")
+            parts.append(f"{arm}: ${num(M.r2(st['spend']))} spend, {prim}, {sec}")
+            pooled.append(st)
+        lang = _lang_info(ev, arms)
+        text = " ".join(rows[0]["assignment_method"].split()).lower()
+        randomized = "random" in text
+        one_change = len(_varied(rows)) == 1 and " and " not in _varied(rows)[0] and "both" not in _varied(rows)[0].lower()
+        varied = _varied(rows)
+        extra = ""
+        if lang:
+            names = {a: ("English/Latin-script" if v["script"] == "Latin" else v["script"]) for a, v in lang.items()}
+            varied = ["ad copy language (" + " vs ".join(f"{a}: {n}" for a, n in names.items()) + ")"]
+            one_change = True
+            mismatch = [a for a, v in lang.items() if v["script"] != "Latin"
+                        and LANG_SCRIPT.get(v["scope_lang"][:2].lower()) != v["script"]]
+            if mismatch:
+                one_change = False
+                extra = (f" The {lang[mismatch[0]]['script']}-script copy was shown to an audience whose language setting is "
+                         f"{lang[mismatch[0]]['scope_lang']}, so the result cannot be credited to the translation alone.")
+            else:
+                extra = " Copy language matches the audience language setting in the scope."
+        settled = all(not s["pending"] for s in pooled)
+        level = ("isolated attribution" if randomized and settled and one_change else
+                 "supported comparison" if randomized and settled else "descriptive")
+        out.append({"status": "analyzed", "comparison_id": cid, "arms": list(arms), "varied": varied,
+                    "held_fixed": _fixed_list(rows[0]["held_fixed"]) or ["audience", "placement"],
+                    "finding": "; ".join(parts) + f". Evidence level: {level}.{extra}"})
+    return out, refs
+
+
+def price_terms(question: str) -> tuple[float | None, float]:
+    m = re.search(r"\$(\d[\d,]*(?:\.\d+)?)(?: of media)?[ -]per[ -]arm|\$(\d[\d,]*(?:\.\d+)?) (?:of media )?(?:for|per) each arm", question)
+    price = float((m.group(1) or m.group(2)).replace(",", "")) if m else None
+    f = re.search(r"one-time \$(\d[\d,]*(?:\.\d+)?)|\$(\d[\d,]*(?:\.\d+)?) (?:one-time|setup) fee", question)
+    fee = float((f.group(1) or f.group(2)).replace(",", "")) if f else 0.0
+    return price, fee
+
+
+def proposed(case: dict, base_ad: str | None, allocations: list[dict], budget: float) -> dict:
+    q = case["question"]
+    element = next((name for rx, name in ELEMENTS if re.search(rx, q, re.I)), "creative element")
+    sec = case["secondary_metric"].replace("_", " ")
+    word = "at or below" if case["secondary_operator"] == "<=" else "at or above"
+    goal = {"cost_per_outcome": "cost per qualifying outcome falls", "net_value": "net value per dollar rises",
+            "max_confirmed_outcomes": "confirmed outcomes rise"}[case["objective"]]
+    ad = base_ad or "the current ad"
+    out = {"status": "proposed", "comparison_id": None,
+           "arms": [f"Current {ad} {element}", f"{ad} with the edited {element}"],
+           "varied": [element], "held_fixed": [x for x in DEFAULT_FIXED if element.split()[0] not in x.lower()],
+           "decision_rule": (f"Switch if {goal} and {sec} stays {word} {num(float(case['secondary_limit_pct']))}% "
+                             f"after both arms settle; otherwise keep the current version.")}
+    price, fee = price_terms(q)
+    if price is not None:
+        cost = C.test_cost(price, 2, fee)
+        avail = C.available_for_test(budget, [a["allocation_usd"] for a in allocations])
+        out.update({"estimated_cost_usd": num(cost), "available_for_test_usd": num(avail),
+                    "fits_budget": C.fits_budget(cost, avail)})
+        if not out["fits_budget"]:
+            out["shortfall_usd"] = num(C.shortfall(cost, avail))
+    return out

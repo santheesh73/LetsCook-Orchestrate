@@ -1,0 +1,38 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "required": [
+   "ad_variant_id",
+   "element",
+   "proposed_change"
+  ],
+  "properties": {
+   "ad_variant_id": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "element": {
+    "type": "string"
+   },
+   "proposed_change": {
+    "type": "string"
+   },
+   "reference": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "reason": {
+    "type": "string"
+   },
+   "source_id": {
+    "type": "string"
+   }
+  }
+ }
+}

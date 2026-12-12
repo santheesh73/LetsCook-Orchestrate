@@ -1,0 +1,76 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "required": [
+   "status",
+   "comparison_id",
+   "arms",
+   "varied",
+   "held_fixed"
+  ],
+  "properties": {
+   "status": {
+    "enum": [
+     "analyzed",
+     "proposed"
+    ]
+   },
+   "comparison_id": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "arms": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "varied": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "held_fixed": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "finding": {
+    "type": "string"
+   },
+   "decision_rule": {
+    "type": "string"
+   },
+   "estimated_cost_usd": {
+    "type": [
+     "number",
+     "null"
+    ]
+   },
+   "available_for_test_usd": {
+    "type": [
+     "number",
+     "null"
+    ]
+   },
+   "fits_budget": {
+    "type": "boolean"
+   },
+   "fits_deadline": {
+    "type": "boolean"
+   },
+   "shortfall_usd": {
+    "type": [
+     "number",
+     "null"
+    ]
+   }
+  }
+ }
+}

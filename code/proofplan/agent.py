@@ -1,0 +1,205 @@
+"""Agent: request -> evidence -> metrics -> gates -> plan -> Row (numbers computed by code only)."""
+from __future__ import annotations
+
+from . import metrics as M
+from . import planner as P
+from .claims import build_claims
+from .comparisons import ANALYZED_ASK, PROPOSE_ASK, analyzed, proposed
+from .creative import brief_recommendation, copy_recommendation, peer_recommendation, video_recommendation
+from .db import DB
+from .evidence import Evidence
+from .menu import solve_menu
+from .renderer import render
+from .scanner import scan
+from .tolerance import parse as parse_tolerance
+from .tolerance import sentence as tolerance_sentence
+from .types import Row
+
+
+def _contribution(cell) -> float | None:
+    if cell.limit:
+        m = P.CONTRIB_RE.search(cell.limit["reason"])
+        if m:
+            return float(m.group(1))
+    return None
+
+
+class Agent:
+    def __init__(self, db: DB | None = None):
+        self.db = db or DB()
+        self.ev = Evidence(self.db)
+
+    def solve(self, case: dict) -> Row:
+        try:
+            return self._solve(case)
+        except Exception as exc:  # technical failure, never a business decision
+            row = Row(case["case_id"], unallocated_budget_usd=P.num(float(case["budget_usd"])),
+                      rationale=f"Execution failed: {type(exc).__name__}.")
+            row.execution_status, row.decision_status = "failed", "unresolved"
+            return row
+
+    def _solve(self, case: dict) -> Row:
+        contract = scan(case)
+        budget = float(case["budget_usd"])
+        objective = case["objective"]
+        op, limit = case["secondary_operator"], float(case["secondary_limit_pct"])
+        incentive = float(case["incentive_cost_usd"] or 0)
+        row = Row(case["case_id"], unallocated_budget_usd=P.num(budget))
+        hard = [c for c in contract["unresolved_clauses"] if c["severity"] == "hard"]
+
+        if contract["allocation"]["mode"] == "menu":
+            res = solve_menu(case, self.ev)
+            if res is not None:
+                return self._menu_row(case, row, res, budget)
+        cells = [c for c in self.ev.cells(case) if c.eligible]
+        mode = contract["allocation"]["mode"]
+        min_out = next((c["value"] for c in contract["constraints"]
+                        if c["type"] == "min_confirmed_outcomes"), None)
+        per_ad = contract["financial_terms"]["per_ad_value"]
+        fixed_value = float(case["outcome_value_usd"]) if case["outcome_value_usd"] else None
+
+        items, refs, cell_info = [], [], []
+        for c in cells:
+            st = M.cell_stats(c)
+            unit = per_ad.get(c.ad_id, fixed_value if fixed_value is not None else _contribution(c))
+            pv, pu, ps = M.primary(objective, st, unit, incentive)
+            ok = M.meets(st["rate"], op, limit)
+            row.decision_metrics.append({
+                "ad_variant_id": c.ad_id, "scope": {"scope_id": c.scope_id},
+                "spend_usd": P.num(st["spend"]), "qualifying_outcomes": st["outcomes"],
+                "primary": {"name": objective, "value": pv, "unit": pu, "status": ps},
+                "secondary": {"name": case["secondary_metric"],
+                              "value": None if st["rate"] is None else M.r2(st["rate"]),
+                              "unit": "percent", "status": st["sec_status"], "operator": op,
+                              "limit": limit, "meets_limit": ok}})
+            for d in c.deliveries:
+                refs.append({"source_id": d.delivery_id, "detail":
+                             f"{c.ad_id} in {c.scope_id} spent ${P.num(d.spend)} by {case['as_of']}."})
+                if d.outcome_source:
+                    refs.append({"source_id": d.outcome_source, "detail":
+                                 f"{d.delivery_id} reported {d.outcome} {case['success_event']}."})
+                if d.sec_source:
+                    refs.append({"source_id": d.sec_source, "detail":
+                                 f"{d.delivery_id} {case['secondary_metric']} {d.sec_num}/{d.sec_den} ({d.sec_status})."})
+            if c.limit:
+                refs.append({"source_id": c.limit["limit_id"], "detail":
+                             f"Limit for {c.ad_id} in {c.scope_id}: ${P.num(c.limit['max_spend_usd'] or 0)}."})
+            # gates (first failure is the reason)
+            reason = None
+            cap = P.cap_of(c, budget, mode == "quoted_block")
+            if c.limit and c.limit["max_spend_usd"] == 0:
+                reason = "ad limit is $0"
+            elif st["outcomes"] is None or not st["outcomes"]:
+                reason = "primary not confirmed or zero"
+            elif ok is not True:
+                reason = "secondary limit not met or pending"
+            elif min_out is not None and st["outcomes"] < min_out:
+                reason = "below minimum confirmed outcomes"
+            elif cap <= 0:
+                reason = "no spend cap"
+            net = None
+            if objective == "net_value" and unit is not None and st["outcomes"]:
+                net = st["outcomes"] * (unit - incentive) - st["spend"]
+                if mode != "quoted_block" and net <= 0 and reason is None:
+                    reason = "net value not positive"
+            cell_info.append({"ad": c.ad_id, "scope": c.scope_id, "reason": None, "pv": pv, "pu": pu, "pstatus": ps,
+                              "rate": None if st["rate"] is None else M.r2(st["rate"]), "outcomes": st["outcomes"],
+                              "sources": [d.delivery_id for d in c.deliveries]})
+            if reason:
+                cell_info[-1]["reason"] = self._reason_code(reason, st)
+                continue
+            headroom = (limit - st["rate"]) if op == "<=" else (st["rate"] - limit)
+            score = {"cost_per_outcome": st["spend"] / st["outcomes"],
+                     "net_value": -(net / st["spend"]) if net is not None and st["spend"] else 0,
+                     "max_confirmed_outcomes": -(st["outcomes"] / st["spend"])}[objective]
+            it = {"ad": c.ad_id, "scope": c.scope_id, "cap": cap, "score": score,
+                  "headroom": headroom, "outcomes": st["outcomes"], "spend": st["spend"],
+                  "price": cap, "contribution": unit, "cell": c}
+            it["proj"] = P.block_projection(cap, st["spend"], st["outcomes"])
+            items.append(it)
+
+        caps = {}
+        for c in cells:
+            if c.scope_cap is not None:
+                caps[c.scope_id] = c.scope_cap
+        plan: list[tuple[dict, float]] = []
+        if hard:
+            row.decision_status = "unresolved"
+            row.rationale = ("No allocation: " + hard[0]["span"] + " cannot be evaluated reliably; "
+                             "the full budget is left unallocated.")
+        elif mode == "quoted_block":
+            best = P.quoted_block(items, budget, contract["allocation"]["max_bookings"], objective,
+                                  incentive, caps)
+            plan = [(i, i["price"]) for i in best]
+        else:
+            plan = P.greedy(items, dict(caps), budget)
+
+        row.allocations = [{"ad_variant_id": i["ad"], "scope": {"scope_id": i["scope"]},
+                            "allocation_usd": P.num(a)} for i, a in plan]
+        row.unallocated_budget_usd = P.num(budget - sum(a for _, a in plan))
+        if not hard:
+            funded_ads = [a["ad_variant_id"] for a in row.allocations]
+            cand_ads = funded_ads + [c.ad_id for c in cells if c.ad_id not in funded_ads]
+            if ANALYZED_ASK.search(case["question"]):
+                comps, crefs = analyzed(self.ev, case)
+                row.comparisons += comps
+                refs += crefs
+            if PROPOSE_ASK.search(case["question"]):
+                prop = proposed(case, cand_ads[0] if cand_ads else None, row.allocations, budget)
+                row.comparisons.append(prop)
+                crec, crefs2 = copy_recommendation(self.ev, cand_ads[0] if cand_ads else None, prop["varied"][0], case["question"])
+                row.creative_recommendations += crec
+                refs += crefs2
+            for fn in (lambda: peer_recommendation(self.ev, case),
+                       lambda: brief_recommendation(self.ev, case, cand_ads[0] if cand_ads else None)):
+                r_, rr_ = fn()
+                row.creative_recommendations += r_
+                refs += rr_
+            recs, vrefs = video_recommendation(self.ev, case, cand_ads)
+            row.creative_recommendations += recs
+            refs += vrefs
+        tol = parse_tolerance(case) if not hard else None
+        if tol and not tol["ok"]:  # worst case misses the limit: do not spend
+            plan, row.allocations = [], []
+            row.unallocated_budget_usd = P.num(budget)
+        row.evidence_refs = list({(r["source_id"], r["detail"]): r for r in refs}.values())
+        if not hard:
+            row.claims = build_claims(case, row, cell_info)
+            row.rationale = render(case, row, row.claims) if cell_info else self._rationale(case, row, plan, mode)
+            if tol:
+                row.rationale += " " + tolerance_sentence(tol)
+        return row
+
+    @staticmethod
+    def _reason_code(reason: str, st: dict) -> str:
+        if reason == "ad limit is $0":
+            return "limit_zero"
+        if reason == "primary not confirmed or zero":
+            return "primary_pending" if st["outcomes"] is None else "primary_zero"
+        if reason == "secondary limit not met or pending":
+            return {"pending": "secondary_pending", "unavailable": "secondary_unavailable"}.get(st["sec_status"], "secondary_fail")
+        return {"below minimum confirmed outcomes": "min_outcomes", "net value not positive": "net_not_positive",
+                "no spend cap": "no_cap"}.get(reason, "no_cap")
+
+    @staticmethod
+    def _menu_row(case, row, res, budget) -> Row:
+        best, allocs, metrics, refs, orders = res
+        row.allocations = [{"ad_variant_id": a, "scope": {"scope_id": s}, "allocation_usd": P.num(v)}
+                           for (a, s), v in sorted(allocs.items())]
+        row.unallocated_budget_usd = P.num(budget - sum(allocs.values()))
+        row.decision_metrics, row.evidence_refs = metrics, refs
+        names = " + ".join(o.name for o in best) or "none"
+        row.rationale = (f"Booked {names} for {orders} projected {case['success_event']} outcomes; combined "
+                         f"{case['secondary_metric']} stays within the {case['secondary_limit_pct']}% limit. "
+                         f"${row.unallocated_budget_usd} is left unallocated. Counts are the plan's own projections.")
+        return row
+
+    @staticmethod
+    def _rationale(case, row, plan, mode) -> str:
+        if not plan:
+            return (f"No ad passed the eligibility, confirmed-outcome and {case['secondary_metric']} "
+                    f"checks by {case['as_of']}, so the full ${row.unallocated_budget_usd} stays unallocated.")
+        funded = "; ".join(f"{i['ad']} in {i['scope']} ${P.num(a)}" for i, a in plan)
+        return (f"Funded {funded} for {case['objective']} within the {case['secondary_metric']} "
+                f"{case['secondary_operator']} {case['secondary_limit_pct']}% limit using evidence "
+                f"available by {case['as_of']}; ${row.unallocated_budget_usd} is left unallocated.")

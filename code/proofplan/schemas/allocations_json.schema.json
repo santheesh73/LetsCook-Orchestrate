@@ -1,0 +1,33 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "required": [
+   "ad_variant_id",
+   "scope",
+   "allocation_usd"
+  ],
+  "properties": {
+   "ad_variant_id": {
+    "type": "string"
+   },
+   "scope": {
+    "type": "object",
+    "required": [
+     "scope_id"
+    ],
+    "properties": {
+     "scope_id": {
+      "type": "string"
+     }
+    }
+   },
+   "allocation_usd": {
+    "type": "number",
+    "minimum": 0
+   }
+  },
+  "additionalProperties": false
+ }
+}
