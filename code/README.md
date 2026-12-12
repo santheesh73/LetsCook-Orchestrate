@@ -9,7 +9,7 @@ by `as_of`. Code decides every number; no model is needed to reproduce `output.c
 python3 -m pip install -r requirements.txt      # jsonschema, pytest, ruff, pillow; openai only if you enable it
 ```
 
-Python 3.11+. Optional `ffmpeg` (only for the not-yet-enabled vision step). No API key is needed.
+Python 3.11+. `ffmpeg` and an OpenAI key are needed only to rebuild vision digests; reproducing `output.csv` needs neither.
 
 ## Reproduce `output.csv` (one command)
 
@@ -49,7 +49,9 @@ python3 -m pytest tests                               # unit + golden tests
    fit and shortfall when the request gives prices. `unallocated_budget_usd` never includes test costs.
 5. **Creative** (`creative.py`): video openings are chosen from segment CTA clicks per 100 playbacks with exact
    timestamps; copy, image, peer and brief entries cite the exact line or asset. What a shot visually shows is not
-   claimed (vision digests are not enabled).
+   claimed beyond `letscook/digests.json`, built once from the 88 media files (`tools/build_digests.py`, vision model,
+   one call per asset, cached by SHA-256). Video claims quote the digest frame at the segment start; the verifier
+   checks the quote against the digest.
 6. **Claims and writer** (`claims.py`, `renderer.py`, `writer.py`): the rationale is rendered from computed claims;
    JSON cells are schema-validated, compact, UTF-8, LF.
 
@@ -62,11 +64,18 @@ exists in the row or request. `claims_check.py` rejects causal/significance word
 
 ## Nondeterminism, cost and reproducibility
 
-The default run makes **no model calls**: it is deterministic and byte-identical across runs. Cost: $0.
-The optional OpenAI compiler (`compiler.py`, `llm.py`) is only used for clauses the regex scanner cannot parse and
-only if `OPENAI_API_KEY` and `OPENAI_MODEL_TEXT` are set; results are cached by content hash in `cache/` and
-usage is logged to `traces/llm_usage.jsonl` (see `evaluation/usage_report.md`). Copy `config.example.env` to
-`.env` for local settings; never commit keys.
+`python3 main.py` is deterministic. Models never produce a number: they only (1) described the media once into
+`letscook/digests.json` and (2) reword the statistics sentence of creative reasons, and every rewording passes binding
+checks (no new numbers, IDs and quotes kept, no causal words, no status upgrade) or falls back to the code template.
+The models used (`OPENAI_MODEL_TEXT` = gpt-6.1-sol, `OPENAI_MODEL_VISION_JUDGE` = gpt-6.2-sol) reject temperature 0,
+so exact replay comes from the content-addressed cache in `cache/` (shipped in `code.zip`): with the cache present a
+run makes zero paid calls and, with or without a key, gives a byte-identical `output.csv`. Every call is logged to
+`traces/llm_usage.jsonl`; `evaluation/usage_report.md` totals them (about $9.3 for the whole project at pessimistic
+placeholder prices; real prices were not confirmed). A hard cap (`LLM_BUDGET_USD`, default $30) stops further calls.
+Copy `config.example.env` to `.env` for local settings; never commit keys.
+
+The AI judge (`evaluation/judge.py`, `ai_eval.md`) is advisory: it failed calibration on every dimension, so the
+deterministic verifier stays primary. Pairwise it preferred the worked plans in 34 of 37 cases (ours 1, tie 2).
 
 ## Decisions
 

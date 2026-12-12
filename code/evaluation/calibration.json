@@ -1,0 +1,44 @@
+{
+ "calibration": {
+  "ask_coverage": {
+   "detection": 0.08108108108108109,
+   "n_mutants": 37,
+   "false_alarm": 0.8918918918918919
+  },
+  "faithfulness": {
+   "detection": 0.2708333333333333,
+   "n_mutants": 48,
+   "false_alarm": 0.5675675675675675
+  },
+  "decision_explanation": {
+   "detection": null,
+   "n_mutants": 0,
+   "false_alarm": 0.8378378378378378
+  },
+  "comparison_level": {
+   "detection": null,
+   "n_mutants": 0,
+   "false_alarm": 0.1891891891891892
+  },
+  "test_design": {
+   "detection": null,
+   "n_mutants": 0,
+   "false_alarm": 0.16216216216216217
+  },
+  "creative_grounding": {
+   "detection": null,
+   "n_mutants": 0,
+   "false_alarm": 0.08108108108108109
+  },
+  "client_usefulness": {
+   "detection": null,
+   "n_mutants": 0,
+   "false_alarm": 0.9459459459459459
+  }
+ },
+ "pairwise": {
+  "ours": 1,
+  "worked": 34,
+  "tie": 2
+ }
+}

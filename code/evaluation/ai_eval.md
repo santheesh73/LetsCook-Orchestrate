@@ -1,18 +1,31 @@
-# AI evaluation status
+# AI judge evaluation
 
-**The LLM judge was not run.** No `OPENAI_API_KEY` was available in the build environment, so there is no
-calibrated model judge, no pairwise comparison and no model-written text in `output.csv`.
+Judge model differs from the text model. The judge scores only; it never edits output.
+Gold = 37 worked plans; mutants = 3 code-made corruptions per plan (numbers swapped, pending to confirmed, missing ask).
+A dimension is trusted only at detection >= 0.9 and false alarms <= 0.1; otherwise it is **advisory**.
 
-What was run instead (all deterministic, no model calls):
+| dimension | detection | mutants | false alarm | status |
+|---|---|---|---|---|
+| ask_coverage | 0.08 | 37 | 0.89 | advisory |
+| faithfulness | 0.27 | 48 | 0.57 | advisory |
+| decision_explanation | n/a (no mutant targets it) | 0 | 0.84 | advisory |
+| comparison_level | n/a (no mutant targets it) | 0 | 0.19 | advisory |
+| test_design | n/a (no mutant targets it) | 0 | 0.16 | advisory |
+| creative_grounding | n/a (no mutant targets it) | 0 | 0.08 | advisory |
+| client_usefulness | n/a (no mutant targets it) | 0 | 0.95 | advisory |
 
-- `evaluation.md`: one verdict per scored case from an independent verifier (budget identity, eligibility, caps,
-  ad limits, funded cells re-derived from raw reports, citation dates, greedy optimality certificate, comparison
-  and creative checks, claims check on every number in the rationale).
-- `mutants.md`: the verifier was calibrated by corrupting good rows with code. Nine corruption types were
-  detected 100% of the time with 0 false alarms on 500 clean rows.
-- `metamorphic.md`: six invariants (late reports, dashboard exports, other-campaign noise, ineligible scope, tightened cap,
-  raised budget) held on a 125-case sample.
+Pairwise vs the worked plans (both orders; order-inconsistent counts as tie): ours 1, worked 34, tie 2.
 
-Not covered by any of these: quality of creative reasoning (what a shot or image actually shows), tone, and
-whether a proposed test is the *best* test. Those need the vision digests and judge described in the design
-(`SOLUTION.md`) and remain future work.
+## Scored set (60 cases, even stride over case order)
+
+| dimension | mean score (0-2) | cases below 2 |
+|---|---|---|
+| ask_coverage | 1.12 | 51 |
+| faithfulness | 1.13 | 51 |
+| decision_explanation | 1.28 | 43 |
+| comparison_level | 1.53 | 14 |
+| test_design | 1.72 | 16 |
+| creative_grounding | 1.47 | 18 |
+| client_usefulness | 1.25 | 45 |
+
+These are notes. Deterministic verifier verdicts stay primary.
