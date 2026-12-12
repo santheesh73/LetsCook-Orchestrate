@@ -3,11 +3,13 @@ This tests the agent, so it imports it; the verifier checks (checks.py) stay ind
 from __future__ import annotations
 
 import csv
+import os
 import sys
 from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
 
+os.environ["LETSCOOK_WORDING"] = "0"  # invariants test decisions and evidence use; mutated evidence must not trigger paid model calls
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from checks import CODE, ROOT  # noqa: E402
 

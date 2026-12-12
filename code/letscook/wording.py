@@ -37,3 +37,42 @@ def refine(draft: str) -> str:
     except Exception:  # noqa: BLE001 - any model/key/budget failure keeps the deterministic template
         return draft
     return out if valid(draft, out) else draft
+
+
+RATIONALE_SYSTEM = (
+    "You rewrite a marketing allocation rationale for a client in the style of a sharp analyst note: the answer first, then "
+    "the one or two facts that justify it. Use at most three short sentences and about 250 characters. Plain words, no "
+    "jargon like 'scope'. For funded placements keep the ad ID, the place, the dollar amount and the cost or value figure; "
+    "you may drop their secondary-metric percentages and the limit wording. Keep the ad that fails the limit with its "
+    "percentage and the limit, and keep any pending ad with what clearing would change. Keep the unallocated amount if "
+    "stated. Copy every number exactly as written. Add no number, fact or reason that is not in the draft. Do not claim a "
+    "cause. Do not call pending evidence confirmed or settled. Output JSON.")
+MONEY = re.compile(r"\$\d[\d,]*(?:\.\d+)?")
+
+
+def _norm(nums) -> set[str]:
+    return {f"{float(x.replace(',', '')):g}" for x in nums}
+
+
+def valid_rationale(draft: str, out: str, must_numbers, must_tokens) -> bool:
+    if not out or "\n" in out or len(out) > min(380, len(draft)):
+        return False
+    if _norm(NUM.findall(out)) - _norm(NUM.findall(draft)):  # no new numbers
+        return False
+    if any(f"{float(n):g}" not in _norm(NUM.findall(out)) for n in must_numbers):  # key facts kept
+        return False
+    if any(t not in out for t in must_tokens):
+        return False
+    if any(t not in out for t in KEEP.findall(draft) if t.startswith(("“", '"'))):
+        return False
+    if CAUSAL.search(out) and not CAUSAL.search(draft):
+        return False
+    return not (STATUS.search(out) and not STATUS.search(draft))
+
+
+def refine_rationale(draft: str, must_numbers=(), must_tokens=()) -> str:
+    try:
+        out = llm.call_json(RATIONALE_SYSTEM, f"Draft: {draft}", SCHEMA, MODEL, version="rat-v2", max_out=300)["reason"].strip()
+    except Exception:  # noqa: BLE001 - any model/key/budget failure keeps the code-rendered text
+        return draft
+    return out if valid_rationale(draft, out, must_numbers, must_tokens) else draft

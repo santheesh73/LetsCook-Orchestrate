@@ -20,12 +20,15 @@ EXPLICIT_TEST_ASK = re.compile(r"design (?:a|an|the) (?:\w+ )?(?:comparison|test
                                r"draft (?:a|the) (?:\w+ )?test|sketch (?:a|the) (?:\w+ )?test", re.I)
 
 
+TESTABLE_SWITCH = re.compile(r"testable (?:sentence|claim|statement)[^?]{0,260}\bswitch(?:ing)?\b", re.I)
+
+
 class _Propose:
     """A proposed test is only produced when the question asks for one: in one sentence, a test noun plus a drafting
     verb or a cost/affordability check. 'Next flight', 'passes the tests' and starter tests do not count."""
     @staticmethod
     def search(q: str) -> bool:
-        if EXPLICIT_TEST_ASK.search(q):
+        if EXPLICIT_TEST_ASK.search(q) or TESTABLE_SWITCH.search(q):
             return True
         q = re.sub(r"test[- ]mode|test(?:s|ing)? whether|test-?drive|test drive|starter tests?|unit tests?|"
                    r"(?:passes|pass|passed|passing) the tests?|if (?:we|the team|you) (?:test|run)\b[^.?!]*", "", q, flags=re.I)

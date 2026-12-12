@@ -13,6 +13,7 @@ NOT_TEST = re.compile(r"test[- ]mode|test(?:s|ing)? whether|test-?drive|test dri
                       r"(?:passes|pass|passed|passing) the tests?", re.I)
 EXPLICIT = re.compile(r"design (?:a|an|the) (?:\w+ )?(?:comparison|test|experiment)|what (?:a/b )?test\b|"
                       r"(?:next|follow-up) test need|part of the design|specify the (?:comparison|test)", re.I)
+SWITCH = re.compile(r"testable (?:sentence|claim|statement)[^?]{0,260}\bswitch(?:ing)?\b", re.I)  # a stated switch rule asks for a test
 PEER = re.compile(r"\bpeer\b|competitor|similar compan", re.I)
 TESTABLE = re.compile(r"testable (?:sentence|claim|statement)|claim we can (?:make|test)", re.I)
 BRIEF = re.compile(r"\bbrief for (?:one|a|an|the)?\s*(?:new|next)\b|new (?:still-image |video |creative )", re.I)
@@ -29,7 +30,7 @@ def asked(case: dict) -> set[str]:
     q = case["question"]
     out: set[str] = set()
     stripped = re.sub(r"best buy", "", NOT_TEST.sub("", q), flags=re.I)
-    if EXPLICIT.search(q) or any(TEST_NOUN.search(s) and TEST_ASK.search(s) for s in re.split(r"(?<=[.?!])\s+", stripped)):
+    if EXPLICIT.search(q) or SWITCH.search(q) or any(TEST_NOUN.search(s) and TEST_ASK.search(s) for s in re.split(r"(?<=[.?!])\s+", stripped)):
         out.add("propose_test")
     if PEER.search(q):
         out.add("peer")

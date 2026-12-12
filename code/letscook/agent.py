@@ -2,10 +2,12 @@
 from __future__ import annotations
 
 import os
+import re
 
 from . import blocks as B
 from . import metrics as M
 from . import planner as P
+from . import wording
 from .claims import build_claims
 from .comparisons import ANALYZED_ASK, PROPOSE_ASK, analyzed, proposed
 from .creative import (
@@ -20,7 +22,7 @@ from .db import DB
 from .evidence import Evidence
 from .menu import solve_menu
 from .ordering import canonicalize
-from .renderer import render
+from .renderer import render, test_sentences
 from .scanner import scan
 from .tolerance import parse as parse_tolerance
 from .tolerance import sentence as tolerance_sentence
@@ -181,7 +183,8 @@ class Agent:
             cond = next((c for c in contract["constraints"] if c["type"] == "conditional_test"), None)
             cond_note = None
             cond_ok = True
-            test_ad = cand_ads[0] if cand_ads else None
+            lead = max(row.allocations, key=lambda a: a["allocation_usd"])["ad_variant_id"] if row.allocations else None  # test the creative carrying the most spend
+            test_ad = lead or (cand_ads[0] if cand_ads else None)
             if cond:
                 # "recommend a follow-up test for ad_X only if its current cohort has a settled count of zero":
                 # settled means every delivery has a confirmed count; pending is not zero.
@@ -237,7 +240,17 @@ class Agent:
                     if any(i["ad"] == b["ad"] and i["scope"] == b["scope"] for i, _ in plan)], row.unallocated_budget_usd, incentive)
                 row.rationale = " ".join([row.rationale] + [t for t in self._extra_sentences(row)])
             else:
-                row.rationale = render(case, row, row.claims) if cell_info else self._rationale(case, row, plan, mode)
+                names = self._names(case)
+                use_llm = bool(cell_info) and os.environ.get("LETSCOOK_WORDING", "1") == "1"
+                row.rationale = (render(case, row, row.claims, cell_info, names, with_tests=not use_llm) if cell_info
+                                 else self._rationale(case, row, plan, mode))
+                if use_llm:
+                    fcells = [c for c in cell_info if (c["ad"], c["scope"]) in {(a["ad_variant_id"], a["scope"]["scope_id"]) for a in row.allocations}]
+                    must_n = [a["allocation_usd"] for a in row.allocations] + [c["pv"] for c in fcells if c["pv"] is not None] \
+                        + ([float(row.unallocated_budget_usd)] if float(row.unallocated_budget_usd) > 0 and row.allocations else [])
+                    must_t = re.findall(r"\bad_\d+\b", row.rationale) + [names.get(a["scope"]["scope_id"], "") for a in row.allocations]
+                    row.rationale = wording.refine_rationale(row.rationale, must_n, sorted({t for t in must_t if t}))
+                    row.rationale = " ".join([row.rationale] + test_sentences(row))  # test sentences stay code-rendered
                 if not plan:
                     row.decision_reason = "no_feasible_allocation:objective" if items else "no_feasible_allocation:gates"
             for g in shared_groups:
@@ -255,6 +268,10 @@ class Agent:
                     row.decision_reason = "no_feasible_allocation:gates"
                 row.rationale += " " + tolerance_sentence(tol)
         return row
+
+    def _names(self, case) -> dict:
+        return {s['scope_id']: (s.get('region') or s.get('country') or s['scope_id'])
+                for s in self.db.q('SELECT scope_id, region, country FROM case_scopes WHERE case_id=? ORDER BY scope_id', case['case_id'])}
 
     @staticmethod
     def _extra_sentences(row) -> list[str]:
