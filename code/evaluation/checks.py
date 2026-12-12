@@ -83,21 +83,8 @@ def _num(x):
     return float(x)
 
 
-def verify_case(raw: Raw, case: dict, rec: dict) -> tuple[str, list[str]]:
-    notes, fails = [], []
-    as_of, budget = case["as_of"], _num(case["budget_usd"])
-    try:
-        allocs = json.loads(rec["allocations_json"])
-        metrics = json.loads(rec["decision_metrics_json"])
-    except ValueError as exc:
-        return "FAIL", [f"unparseable JSON: {exc}"]
-    total = sum(a["allocation_usd"] for a in allocs)
-    # 2 budget identity
-    if abs(budget - total - _num(rec["unallocated_budget_usd"])) > 1e-6:
-        fails.append("budget identity broken")
-    if total > budget + 1e-6:
-        fails.append("allocations exceed budget")
-    # 3 eligibility, caps, limits
+def _check_eligibility(raw, case, allocs, as_of, fails):
+    """Funded scopes eligible, within ad limits, campaign ads, within scope caps; returns (scopes, per_scope)."""
     scopes = {s["scope_id"]: s for s in raw.q("case_scopes", "SELECT * FROM case_scopes WHERE case_id=? ORDER BY scope_id", case["case_id"])}
     per_scope: dict[str, float] = {}
     for a in allocs:
@@ -119,6 +106,10 @@ def verify_case(raw: Raw, case: dict, rec: dict) -> tuple[str, list[str]]:
         cap = scopes[sid]["max_spend_usd"]
         if cap is not None and v > cap + 1e-6:
             fails.append(f"{sid}: scope cap {cap} exceeded ({v})")
+    return scopes, per_scope
+
+def _check_rederive(raw, case, allocs, as_of, fails):
+    """Funded cells re-derived from raw reports must pass the secondary limit; shared caps respected."""
     # 4 funded cells re-derived from raw reports and passing the limit
     op, lim_pct = case["secondary_operator"], _num(case["secondary_limit_pct"])
     for a in allocs:
@@ -154,6 +145,10 @@ def verify_case(raw: Raw, case: dict, rec: dict) -> tuple[str, list[str]]:
         used = sum(a["allocation_usd"] for a in allocs if a["ad_variant_id"] in ads_)
         if used > cap_ + 1e-6:
             fails.append(f"shared cap ${cap_:g} over {sorted(ads_)} exceeded: ${used:g} allocated")
+
+
+def _check_optimality(raw, case, rec, allocs, metrics, as_of, budget, scopes, per_scope, fails):
+    """Greedy modes: no unfunded passing cell with room while budget is unallocated."""
     # 6 optimality certificate (greedy modes): no unfunded passing cell with room while budget is unallocated
     indivisible = any((raw.limit(a["scope"]["scope_id"], a["ad_variant_id"], as_of) or {}).get("reason", "")
                       .lower().find("indivisible") >= 0 or "full $" in (raw.limit(a["scope"]["scope_id"],
@@ -184,6 +179,10 @@ def verify_case(raw: Raw, case: dict, rec: dict) -> tuple[str, list[str]]:
             if room > 1e-6 and scope_room > 1e-6:
                 fails.append(f"{k[0]}/{k[1]}: passing cell has ${min(room, scope_room):g} residual room but budget is unallocated")
                 break
+
+
+def _check_citations(raw, rec, as_of, fails, notes):
+    """Cited records exist and are dated on or before as_of."""
     # 5 citations exist and are dated on or before as_of
     ids = {"delivery": ("delivery_report", "delivery_id", "delivery_date"),
            "outcome-report": ("outcome_reports", "report_id", "reported_on"),
@@ -204,6 +203,10 @@ def verify_case(raw: Raw, case: dict, rec: dict) -> tuple[str, list[str]]:
             fails.append(f"citation {sid} not found")
         elif datecol and r[0]["d"] > as_of:
             fails.append(f"citation {sid} dated {r[0]['d']} after as_of")
+
+
+def _check_comparisons(raw, case, rec, as_of, budget, total, fails):
+    """Analyzed comparisons exist and are not future; proposed tests have consistent cost arithmetic."""
     # 7/8 comparisons and creative claims recomputed from raw records
     ab_ids = {r["comparison_id"]: r["reported_on"] for r in raw.q(
         "ab_tests", "SELECT comparison_id, MAX(reported_on) reported_on FROM ab_tests GROUP BY comparison_id ORDER BY comparison_id")}
@@ -231,6 +234,10 @@ def verify_case(raw: Raw, case: dict, rec: dict) -> tuple[str, list[str]]:
                         fails.append("available_for_test_usd != budget - rollout allocations")
                     if cmp_["fits_budget"] != (cmp_["estimated_cost_usd"] <= cmp_["available_for_test_usd"] + 1e-9):
                         fails.append("fits_budget inconsistent")
+
+
+def _check_creative(raw, rec, as_of, fails):
+    """Creative citations match video segments, the digest, or exact ad text."""
     for cr in json.loads(rec["creative_recommendations_json"]):
         sid = cr.get("source_id")
         if sid and sid.startswith("video-segment_"):
@@ -265,6 +272,29 @@ def verify_case(raw: Raw, case: dict, rec: dict) -> tuple[str, list[str]]:
                     fails.append(f"image detail for {sid} is not in the digest of {ref}")
             elif ref and ref not in ((ad[0]["ad_copy"] or "") + " " + (ad[0]["cta"] or "") + " " + (ad[0]["media_path"] or "")):
                 fails.append(f"creative reference is not text of {sid}")
+
+
+def verify_case(raw: Raw, case: dict, rec: dict) -> tuple[str, list[str]]:
+    notes, fails = [], []
+    as_of, budget = case["as_of"], _num(case["budget_usd"])
+    try:
+        allocs = json.loads(rec["allocations_json"])
+        metrics = json.loads(rec["decision_metrics_json"])
+    except ValueError as exc:
+        return "FAIL", [f"unparseable JSON: {exc}"]
+    total = sum(a["allocation_usd"] for a in allocs)
+    # 2 budget identity
+    if abs(budget - total - _num(rec["unallocated_budget_usd"])) > 1e-6:
+        fails.append("budget identity broken")
+    if total > budget + 1e-6:
+        fails.append("allocations exceed budget")
+    # 3 eligibility, caps, limits
+    scopes, per_scope = _check_eligibility(raw, case, allocs, as_of, fails)
+    _check_rederive(raw, case, allocs, as_of, fails)
+    _check_optimality(raw, case, rec, allocs, metrics, as_of, budget, scopes, per_scope, fails)
+    _check_citations(raw, rec, as_of, fails, notes)
+    _check_comparisons(raw, case, rec, as_of, budget, total, fails)
+    _check_creative(raw, rec, as_of, fails)
     from asks import check as ask_check
     fam, cov, ask_errs = ask_check(case, rec, raw)
     TALLY.add(case["case_id"], fam, cov, ask_errs)
@@ -281,6 +311,8 @@ def verify_case(raw: Raw, case: dict, rec: dict) -> tuple[str, list[str]]:
     if fails:
         return "FAIL", fails
     return ("WARN", notes) if notes else ("PASS", ["checks 2-5, 9 passed"])
+
+
 
 
 def contract_checks(rows: list[dict], header: list[str], cases: list[dict]) -> list[str]:

@@ -23,3 +23,7 @@ Weakest: Interview (practice weight 30, not started). Practice estimate, not off
 1. Interview prep (+largest): CONSTANTS.md with provenance, one real row walkthrough (case_470), two limitations, mock run. About 1 h, gate: interview_drill.py 0 missing.
 2. Generic test arms (111 rows): name the funded ad's actual varied element from its creative (headline, CTA, image) in code from ads data. No allocation change. About 1.5 h, gate: verifier + ask coverage + 37/37 intact.
 3. Code shape: split the 5 functions over 60 lines (agent.py _solve first) with no behaviour change. About 1 h, gate: byte-identical output.csv md5.
+
+## Fix log
+- Fix 1 done (docs/INTERVIEW_PREP.md). Fix 2 done (ad-grounded test element, 53 rows). Fix 3 done (no function over 60 lines; code_shape 0 FAIL; output byte-identical to fix 2).
+- Practice estimates only; not official.

@@ -44,17 +44,13 @@ def finding_features(c: dict) -> dict[str, bool]:
             "what_changed_named": bool(c.get("varied")), "conclusion_level": bool(re.search(r"evidence level|isolated|supported|descriptive|attribut", f, re.I)) or c.get("status") == "proposed"}
 
 
-def main() -> int:
-    gold, ours = rows(ROOT / "dataset" / "sample_output.csv"), rows(ROOT / "output_sample.csv")
-    ids = sorted(gold)
-    out = ["# Richness gap: worked plans vs ours (37 sample cases)", ""]
-    # 1 rationale
+def _rationale_section(gold, ours, ids, out, gaps) -> None:
+    """Rationale length, element coverage and boilerplate."""
     tl, ol = [len(gold[c]["rationale"]) for c in ids], [len(ours[c]["rationale"]) for c in ids]
     ts, os_ = [len(SENT.split(gold[c]["rationale"])) for c in ids], [len(SENT.split(ours[c]["rationale"])) for c in ids]
     out += ["## Rationale", "", f"Length (chars) median theirs {statistics.median(tl):.0f} vs ours {statistics.median(ol):.0f}; "
             f"mean {statistics.mean(tl):.0f} vs {statistics.mean(ol):.0f}. Sentences per rationale: theirs {statistics.mean(ts):.1f}, ours {statistics.mean(os_):.1f}.", "",
             "| element | theirs % | ours % | gap (pp) |", "|---|---|---|---|"]
-    gaps = []
     for k in ELEMENTS:
         t = sum(elements(gold[c]["rationale"])[k] for c in ids) / len(ids) * 100
         o = sum(elements(ours[c]["rationale"])[k] for c in ids) / len(ids) * 100
@@ -70,7 +66,10 @@ def main() -> int:
     first_dir_t = sum(bool(ELEMENTS['direct_answer'].search(SENT.split(gold[c]['rationale'])[0])) for c in ids) / len(ids) * 100
     first_dir_o = sum(bool(ELEMENTS['direct_answer'].search(SENT.split(ours[c]['rationale'])[0])) for c in ids) / len(ids) * 100
     out += [f"First sentence is a direct decision/answer: theirs {first_dir_t:.0f}% vs ours {first_dir_o:.0f}%.", ""]
-    # 2 comparisons
+
+
+def _comparisons_section(gold, ours, ids, out, gaps) -> None:
+    """Analyzed-finding and proposed-test feature coverage."""
     out += ["## Comparisons", ""]
     cnt_t = sum(len(json.loads(gold[c]["comparisons_json"])) for c in ids)
     cnt_o = sum(len(json.loads(ours[c]["comparisons_json"])) for c in ids)
@@ -95,7 +94,10 @@ def main() -> int:
         out.append(f"| {k} | {t:.0f} | {o:.0f} |")
         gaps.append((t - o, "proposed:" + k, t, o))
     out.append(f"\nProposed tests: theirs {len(pr_t)}, ours {len(pr_o)}.")
-    # 3 creative
+
+
+def _creative_section(gold, ours, ids, out, gaps) -> None:
+    """Creative recommendation field coverage."""
     out += ["", "## Creative recommendations", ""]
     cr_t = [x for c in ids for x in json.loads(gold[c]["creative_recommendations_json"])]
     cr_o = [x for c in ids for x in json.loads(ours[c]["creative_recommendations_json"])]
@@ -108,7 +110,10 @@ def main() -> int:
     t = sum(bool(metric_rx.search(x.get("reason") or "")) for x in cr_t) / max(1, len(cr_t)) * 100
     o = sum(bool(metric_rx.search(x.get("reason") or "")) for x in cr_o) / max(1, len(cr_o)) * 100
     out += [f"| reason ties to a measured number | {t:.0f} | {o:.0f} |"]
-    # 4 evidence refs
+
+
+def _refs_section(gold, ours, ids, out, gaps) -> None:
+    """Evidence-ref richness."""
     out += ["", "## Evidence refs", ""]
     ev_t = [x for c in ids for x in json.loads(gold[c]["evidence_refs_json"])]
     ev_o = [x for c in ids for x in json.loads(ours[c]["evidence_refs_json"])]
@@ -120,6 +125,15 @@ def main() -> int:
             f"| details naming what the fact shows (a verb or result word) % | "
             f"{sum(bool(re.search(r'produced|reported|spent|missed|passed|limit|cost|delivered|failed', x['detail'], re.I)) for x in ev_t) / len(ev_t) * 100:.0f} | "
             f"{sum(bool(re.search(r'produced|reported|spent|missed|passed|limit|cost|delivered|failed', x['detail'], re.I)) for x in ev_o) / len(ev_o) * 100:.0f} |"]
+
+
+def main() -> int:
+    gold, ours = rows(ROOT / "dataset" / "sample_output.csv"), rows(ROOT / "output_sample.csv")
+    ids = sorted(gold)
+    out = ["# Richness gap: worked plans vs ours (37 sample cases)", ""]
+    gaps: list = []
+    for section in (_rationale_section, _comparisons_section, _creative_section, _refs_section):
+        section(gold, ours, ids, out, gaps)
     top = sorted(gaps, reverse=True)[:5]
     out += ["", "## Top 5 gaps (theirs minus ours, percentage points)", "", "| rank | element | theirs % | ours % | gap |", "|---|---|---|---|---|"]
     out += [f"| {i + 1} | {k} | {t:.0f} | {o:.0f} | {g:+.0f} |" for i, (g, k, t, o) in enumerate(top)]
@@ -128,6 +142,8 @@ def main() -> int:
         Path(sys.argv[sys.argv.index("--write") + 1]).write_text(text, encoding="utf-8")
     print(text)
     return 0
+
+
 
 
 if __name__ == "__main__":
