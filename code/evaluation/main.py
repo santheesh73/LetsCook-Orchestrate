@@ -7,7 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from checks import ROOT, Raw, contract_checks, verify_case  # noqa: E402
+from checks import ROOT, TALLY, Raw, contract_checks, verify_case  # noqa: E402
 
 
 def main() -> int:
@@ -28,6 +28,8 @@ def main() -> int:
     lines = ["# Evaluation report", "",
              f"Input: `{a.csv.name}` vs `{a.requests.name}`. Verifier shares no code with `proofplan/`.", "",
              f"Contract checks: {'PASS' if not errs else 'FAIL'}", *[f"- {e}" for e in errs[:20]], "",
+             "Ask coverage by family (each detected ask must be answered by a matching field):", "",
+             *TALLY.table(), "",
              f"Verdicts: PASS {tally['PASS']} | WARN {tally['WARN']} | FAIL {tally['FAIL']}", "",
              "| case_id | verdict | reasons |", "|---|---|---|"]
     lines += [f"| {c} | {v} | {'; '.join(n)[:300]} |" for c, v, n in verdicts]

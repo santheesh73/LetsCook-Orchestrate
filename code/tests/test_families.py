@@ -77,3 +77,46 @@ def test_ge_limit_tie_is_inclusive(agent):
     m = next(x for x in r.decision_metrics if x["secondary"]["value"] == 80.0)
     assert c["secondary_operator"] == ">=" and m["secondary"]["meets_limit"] is True
     assert (m["ad_variant_id"], m["scope"]["scope_id"]) in {(a["ad_variant_id"], a["scope"]["scope_id"]) for a in r.allocations}
+
+
+# ---- Fix Round 1 / A3: asks answered specifically --------------------------------------------------
+def test_propose_ask_only_when_a_test_is_requested():
+    from proofplan.comparisons import PROPOSE_ASK as P
+    assert not P.search("Can we use New Balance to set an engagement target for the next creative test? Which spend makes sense?")
+    assert not P.search("Can the team apply the proposed creative edit before the next flight?")
+    assert not P.search("Can we use Best Buy for the next spend? Suggest one idea from the peer creative.")
+    assert not P.search("Suggest one wording change if we test this placement later.")
+    assert P.search("Draft a controlled test of the sentence about verification.")
+    assert P.search("Tell us whether the balance can buy the model-check opening test.")
+    assert P.search("What A/B test would show whether leading with compatibility helps?")
+
+
+def test_copy_sentence_focus_ordinal_and_synonyms():
+    from proofplan.creative import pick_sentence
+    copy = "Try the release-notes workflow in the app. Run the assigned steps and check the result in your practice organization."
+    assert pick_sentence(copy, "Draft a controlled test of the sentence about verification.").startswith("Run the assigned steps")
+    assert pick_sentence(copy, "Rewrite the first sentence.") == "Try the release-notes workflow in the app."
+    assert pick_sentence(copy, "sketch the two-arm verification-message test").startswith("Run the assigned steps")
+    assert pick_sentence(copy, "anything").strip() in copy  # always an exact substring
+
+
+def test_peer_idea_is_taken_from_the_peer_copy():
+    from proofplan.creative import peer_idea
+    copy = "Prices too good to scroll away. Shop your favourite items starting at just Rs.99. Easy returns"
+    idea, detail = peer_idea(copy, "Shop now")
+    assert detail in copy and "concrete offer" in idea and "Rs.99" in detail
+    idea2, detail2 = peer_idea("The world's clearest open-ear earbuds for calls.", "Shop now")
+    assert detail2 in "The world's clearest open-ear earbuds for calls." and "product claim" in idea2
+    idea3, detail3 = peer_idea("Plain words here", "Shop now")
+    assert detail3 == "Plain words here" or detail3 == "Shop now"
+
+
+def test_testable_sentence_names_ad_and_measured_result():
+    from proofplan.creative import testable_sentence
+    case = {"question": "write a testable sentence", "secondary_metric": "starter_review_test_failure_rate",
+            "secondary_operator": "<=", "secondary_limit_pct": "16", "objective": "cost_per_outcome", "success_event": "x_y"}
+    recs, _ = testable_sentence(case, "ad_9", "scope_1", {"pv": 3.62, "pstatus": "confirmed", "rate": 5.88, "outcomes": 16,
+                                                           "sources": ["delivery_1"]}, 71)
+    s = recs[0]["proposed_change"]
+    assert "ad_9" in s and "$3.62" in s and "5.88%" in s and recs[0]["source_id"] == "delivery_1"
+    assert testable_sentence(dict(case, question="no ask"), "ad_9", "scope_1", {"pv": 1, "pstatus": "confirmed"}, 1) == ([], [])

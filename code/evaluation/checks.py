@@ -24,6 +24,11 @@ def con(name):
     return c
 
 
+from asks import Tally  # noqa: E402
+
+TALLY = Tally()
+
+
 class Raw:
     def __init__(self):
         self.c = {n: con(n) for n in ["ads", "case_scopes", "delivery_report", "outcome_reports",
@@ -230,6 +235,10 @@ def verify_case(raw: Raw, case: dict, rec: dict) -> tuple[str, list[str]]:
                 fails.append(f"creative source {sid} not found")
             elif ref and ref not in ((ad[0]["ad_copy"] or "") + " " + (ad[0]["cta"] or "") + " " + (ad[0]["media_path"] or "")):
                 fails.append(f"creative reference is not text of {sid}")
+    from asks import check as ask_check
+    fam, cov, ask_errs = ask_check(case, rec, raw)
+    TALLY.add(case["case_id"], fam, cov, ask_errs)
+    fails += ask_errs
     from claims_check import check_row
     fails += check_row(case, rec)
     # 9 execution vs decision

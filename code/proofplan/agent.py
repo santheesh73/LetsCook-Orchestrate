@@ -6,7 +6,8 @@ from . import planner as P
 from . import blocks as B
 from .claims import build_claims
 from .comparisons import ANALYZED_ASK, PROPOSE_ASK, analyzed, proposed
-from .creative import brief_recommendation, copy_recommendation, peer_recommendation, video_recommendation
+from .creative import (COPY_CHANGE_ASK, brief_recommendation, copy_recommendation, peer_recommendation, testable_sentence,
+                       video_recommendation)
 from .db import DB
 from .evidence import Evidence
 from .menu import solve_menu
@@ -167,11 +168,22 @@ class Agent:
                 crec, crefs2 = copy_recommendation(self.ev, cand_ads[0] if cand_ads else None, prop["varied"][0], case["question"])
                 row.creative_recommendations += crec
                 refs += crefs2
+            if COPY_CHANGE_ASK.search(case["question"]) and not PROPOSE_ASK.search(case["question"]) and cand_ads:
+                crec, crefs3 = copy_recommendation(self.ev, cand_ads[0], "copy wording", case["question"])
+                row.creative_recommendations += crec
+                refs += crefs3
             for fn in (lambda: peer_recommendation(self.ev, case),
                        lambda: brief_recommendation(self.ev, case, cand_ads[0] if cand_ads else None)):
                 r_, rr_ = fn()
                 row.creative_recommendations += r_
                 refs += rr_
+            if plan:
+                top = plan[0][0]
+                ci = next((c for c in cell_info if c["ad"] == top["ad"] and c["scope"] == top["scope"]), None)
+                if ci:
+                    r_, rr_ = testable_sentence(case, top["ad"], top["scope"], ci, plan[0][1])
+                    row.creative_recommendations += r_
+                    refs += rr_
             recs, vrefs = video_recommendation(self.ev, case, cand_ads)
             row.creative_recommendations += recs
             refs += vrefs

@@ -1,0 +1,156 @@
+"""Ask-coverage check (independent of proofplan/): every ask family detected in the question must be answered by a
+matching field, and nothing is produced for a family the question did not ask for. Own regexes, own logic."""
+from __future__ import annotations
+
+import json
+import re
+from collections import Counter, defaultdict
+
+TEST_NOUN = re.compile(r"\b(?:test|experiment|a/b|comparison|follow-up)\b", re.I)
+TEST_ASK = re.compile(r"\b(?:propose|specify|draft|sketch|design|describe|plan|recommend|write|afford|buy|shortfall|"
+                      r"room remains?|what (?:a/b )?test|part of the design|rerun|isolate)\b", re.I)
+NOT_TEST = re.compile(r"test[- ]mode|test(?:s|ing)? whether|test-?drive|test drive|starter tests?|unit tests?|"
+                      r"(?:passes|pass|passed|passing) the tests?", re.I)
+EXPLICIT = re.compile(r"design (?:a|an|the) (?:\w+ )?(?:comparison|test|experiment)|what (?:a/b )?test\b|"
+                      r"(?:next|follow-up) test need|part of the design|specify the (?:comparison|test)", re.I)
+PEER = re.compile(r"\bpeer\b|competitor|similar compan", re.I)
+TESTABLE = re.compile(r"testable (?:sentence|claim|statement)|claim we can (?:make|test)", re.I)
+BRIEF = re.compile(r"\bbrief for (?:one|a|an|the)?\s*(?:new|next)\b|new (?:still-image |video |creative )", re.I)
+BLOCK = re.compile(r"complete block|no partial block|full-budget alternative|reservation price|indivisible|partial placement", re.I)
+WORST = re.compile(r"worst-case", re.I)
+ORD = re.compile(r"\b(first|second|third|last)\s+(?:sentence|line)\b", re.I)
+
+COPYCHG = re.compile(r"\b(?:wording|copy|headline|sentence|line|caption)\s+(?:change|edit|tweak|fix)\b|\b(?:rewrite|reword)\b", re.I)
+FAMILIES = ["copy_change", "propose_test", "peer", "testable_sentence", "creative_brief", "block_values", "worst_case", "copy_sentence"]
+
+
+def asked(case: dict) -> set[str]:
+    q = case["question"]
+    out: set[str] = set()
+    stripped = re.sub(r"best buy", "", NOT_TEST.sub("", q), flags=re.I)
+    if EXPLICIT.search(q) or any(TEST_NOUN.search(s) and TEST_ASK.search(s) for s in re.split(r"(?<=[.?!])\s+", stripped)):
+        out.add("propose_test")
+    if PEER.search(q):
+        out.add("peer")
+    if TESTABLE.search(q):
+        out.add("testable_sentence")
+    if BRIEF.search(q):
+        out.add("creative_brief")
+    if BLOCK.search(q):
+        out.add("block_values")
+    if WORST.search(q):
+        out.add("worst_case")
+    if ORD.search(q):
+        out.add("copy_sentence")
+    if COPYCHG.search(q):
+        out.add("copy_change")
+    return out
+
+
+def check(case: dict, rec: dict, raw) -> tuple[set[str], set[str], list[str]]:
+    """Returns (families asked, families covered, errors)."""
+    fam = asked(case)
+    errs: list[str] = []
+    covered: set[str] = set()
+    cmps = json.loads(rec["comparisons_json"])
+    crs = json.loads(rec["creative_recommendations_json"])
+    proposed = [c for c in cmps if c.get("status") == "proposed"]
+    if "propose_test" in fam:
+        if len(proposed) == 1 and proposed[0].get("decision_rule"):
+            covered.add("propose_test")
+        else:
+            errs.append(f"ask coverage: a proposed test was asked for but {len(proposed)} proposed comparisons with a decision_rule were found")
+    elif proposed:
+        errs.append("ask coverage: a proposed test was not asked for")
+    peers = [c for c in crs if c.get("element") == "peer-inspired idea"]
+    if "peer" in fam:
+        ok = False
+        if len(peers) == 1:
+            p = peers[0]
+            ad = raw.q("ads", "SELECT * FROM ads WHERE ad_id=?", p.get("source_id", ""))
+            ok = bool(ad) and ad[0]["ad_source"] == "peer" and (p.get("reference") or "") in ((ad[0]["ad_copy"] or "") + "\n" + (ad[0]["cta"] or "")) \
+                and bool(p.get("reference")) and re.search(r"\bcomparable\b|not comparable", p.get("reason", "")) is not None \
+                and p.get("source_id", "") in p.get("reason", "")
+        if ok:
+            covered.add("peer")
+        else:
+            errs.append("ask coverage: peer ask needs one entry naming the peer ad, an exact copy detail and a comparability verdict")
+    elif peers:
+        errs.append("ask coverage: a peer idea was not asked for")
+    ts = [c for c in crs if c.get("element") == "testable sentence"]
+    if "testable_sentence" in fam:
+        funded = {a["ad_variant_id"] for a in json.loads(rec["allocations_json"])}
+        if len(ts) == 1 and ts[0]["ad_variant_id"] in funded and re.search(r"\d", ts[0]["proposed_change"]) and ts[0].get("source_id"):
+            covered.add("testable_sentence")
+        elif not funded:
+            covered.add("testable_sentence")  # nothing confirmed to state
+        else:
+            errs.append("ask coverage: a testable sentence naming the funded ad and its measured result is missing")
+    elif ts:
+        errs.append("ask coverage: a testable sentence was not asked for")
+    briefs = [c for c in crs if c.get("element") == "new creative brief"]
+    if "creative_brief" in fam:
+        if briefs:
+            covered.add("creative_brief")
+        else:
+            errs.append("ask coverage: creative brief missing")
+    elif briefs:
+        errs.append("ask coverage: a creative brief was not asked for")
+    if "block_values" in fam:
+        ms = json.loads(rec["decision_metrics_json"])
+        blk = [m for m in ms if "projected_outcomes" in m]
+        if blk and all(re.search(rf"{re.escape(m['ad_variant_id'])} in {re.escape(m['scope']['scope_id'])}: its \$[\d.]+ block projects "
+                                  rf"{m['projected_outcomes']} outcomes", rec["rationale"]) for m in blk):
+            covered.add("block_values")
+        else:
+            errs.append("ask coverage: block bookings must state every block's projected outcomes in decision_metrics and rationale")
+    if "worst_case" in fam:
+        if "worst-case" in rec["rationale"]:
+            covered.add("worst_case")
+        else:
+            errs.append("ask coverage: worst-case ask not answered in the rationale")
+    if "copy_change" in fam:
+        if any(c.get("element") in ("primary copy", "CTA label") for c in crs):
+            covered.add("copy_change")
+        else:
+            errs.append("ask coverage: a wording change was asked for but no copy recommendation citing the ad's line exists")
+    om = ORD.search(case["question"])
+    if om and "copy_sentence" in fam:
+        # only applies when a copy recommendation cites an ad's copy
+        recs = [c for c in crs if c.get("element") == "primary copy"]
+        if not recs:
+            covered.add("copy_sentence")
+        else:
+            ad = raw.q("ads", "SELECT * FROM ads WHERE ad_id=?", recs[0].get("source_id", ""))
+            sents = [x for x in re.split(r"(?<=[.!?])\s+", (ad[0]["ad_copy"] or "").strip()) if x] if ad else []
+            idx = {"first": 0, "second": 1, "third": 2, "last": -1}[om.group(1).lower()]
+            if sents and recs[0].get("reference") == sents[idx]:
+                covered.add("copy_sentence")
+            else:
+                errs.append("ask coverage: the cited copy is not the sentence the question names")
+    # every copy citation must be an exact substring of the ad's copy or CTA
+    for c in crs:
+        if c.get("element") in ("primary copy", "CTA label") and c.get("source_id", "").startswith("ad_"):
+            ad = raw.q("ads", "SELECT * FROM ads WHERE ad_id=?", c["source_id"])
+            if not ad or (c.get("reference") or "") not in ((ad[0]["ad_copy"] or "") + "\n" + (ad[0]["cta"] or "")):
+                errs.append("creative citation is not an exact substring of the ad's copy or CTA")
+    return fam, covered, errs
+
+
+class Tally:
+    def __init__(self):
+        self.asked, self.covered = Counter(), Counter()
+        self.bad = defaultdict(list)
+
+    def add(self, cid, fam, covered, errs):
+        for f in fam:
+            self.asked[f] += 1
+        for f in covered:
+            self.covered[f] += 1
+        for e in errs:
+            self.bad[e.split(":")[0]].append(cid)
+
+    def table(self) -> list[str]:
+        lines = ["| ask family | asked | covered |", "|---|---|---|"]
+        lines += [f"| {f} | {self.asked[f]} | {self.covered[f]} |" for f in FAMILIES]
+        return lines

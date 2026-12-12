@@ -11,15 +11,26 @@ from .planner import num
 ANALYZED_ASK = re.compile(r"completed|finished|already ran|a/b|comparison|\barms?\b|test (?:showed|result)|experiment|"
                           r"\b(?:version|translation|translated|language)\b", re.I)
 TEST_WORD = re.compile(r"\b(test|tests|experiment|a/b|follow-up|rerun|controlled)\b", re.I)
-PROPOSE_VERB = re.compile(r"\b(propose|specify|draft|sketch|design|recommend|suggest|write|state|describe|plan|next|"
-                          r"follow-up|isolate|rerun|switch|would run|you'd|what to|tell)\b", re.I)
+PROPOSE_VERB = re.compile(r"\b(propose|specify|draft|sketch|design|recommend|suggest|write|state|describe|plan|isolate|"
+                          r"rerun|would run|you'd run)\b", re.I)
+COST_CHECK = re.compile(r"\b(?:balance|budget|remaining \$?[\d,]+)\s+can\s+(?:buy|afford|cover)\b|\bcan we (?:buy|afford)\b|\bafford\b|"
+                        r"fits? (?:in|within) the (?:balance|budget)|how much room|room remains", re.I)
+EXPLICIT_TEST_ASK = re.compile(r"design (?:a|an|the) (?:\w+ )?(?:comparison|test|experiment)|what (?:a/b )?test\b|"
+                               r"(?:next|follow-up) test need|part of the design|specify the (?:comparison|test)|"
+                               r"draft (?:a|the) (?:\w+ )?test|sketch (?:a|the) (?:\w+ )?test", re.I)
 
 
 class _Propose:
+    """A proposed test is only produced when the question asks for one: in one sentence, a test noun plus a drafting
+    verb or a cost/affordability check. 'Next flight', 'passes the tests' and starter tests do not count."""
     @staticmethod
     def search(q: str) -> bool:
-        q = re.sub(r"test[- ]mode|test(?:s|ing)? whether|test-?drive|test drive|starter tests?|unit tests?", "", q, flags=re.I)
-        return bool(TEST_WORD.search(q) and PROPOSE_VERB.search(q))
+        if EXPLICIT_TEST_ASK.search(q):
+            return True
+        q = re.sub(r"test[- ]mode|test(?:s|ing)? whether|test-?drive|test drive|starter tests?|unit tests?|"
+                   r"(?:passes|pass|passed|passing) the tests?|if (?:we|the team|you) (?:test|run)\b[^.?!]*", "", q, flags=re.I)
+        return any(TEST_WORD.search(sent) and (PROPOSE_VERB.search(sent) or COST_CHECK.search(sent))
+                   for sent in re.split(r"(?<=[.?!])\s+", q))
 
 
 PROPOSE_ASK = _Propose()

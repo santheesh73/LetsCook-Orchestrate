@@ -4,6 +4,19 @@ Input: `output.csv` vs `marketing_requests.csv`. Verifier shares no code with `p
 
 Contract checks: PASS
 
+Ask coverage by family (each detected ask must be answered by a matching field):
+
+| ask family | asked | covered |
+|---|---|---|
+| copy_change | 1 | 1 |
+| propose_test | 111 | 111 |
+| peer | 19 | 19 |
+| testable_sentence | 0 | 0 |
+| creative_brief | 1 | 1 |
+| block_values | 20 | 20 |
+| worst_case | 2 | 2 |
+| copy_sentence | 1 | 1 |
+
 Verdicts: PASS 500 | WARN 0 | FAIL 0
 
 | case_id | verdict | reasons |

@@ -44,12 +44,44 @@ def video_recommendation(ev: Evidence, case: dict, ad_ids: list[str]) -> tuple[l
     return [], []
 
 
+SYNONYMS = {"verif": ("verif", "check", "confirm", "valid", "prove", "proof"), "offer": ("offer", "off", "discount", "deal", "save", "price", "free"),
+            "price": ("price", "rs", "$", "cost", "save", "deal"), "deliver": ("deliver", "shipping", "arrive", "pickup", "pin code"),
+            "return": ("return", "refund", "exchange"), "trust": ("trust", "secure", "guarantee", "safe", "easy"),
+            "install": ("install", "download", "get the app", "app"), "start": ("start", "try", "begin", "first")}
+ORDINALS = {"first": 0, "second": 1, "third": 2, "last": -1}
+FOCUS_RE = re.compile(r"(?:sentence|line|copy|headline|caption|message|wording)s?\s+(?:about|on|covering|mentioning|that mentions)\s+"
+                      r"(?:the\s+|our\s+)?([a-z][a-z\- ]{3,40}?)(?=[,.;?]|\s+and\b|\s+in\b|\s+for\b|$)", re.I)
+FOCUS_ALT = re.compile(r"\b([a-z]{4,})[- ](?:message|sentence|line|copy|wording)\b(?:[- ](?:test|experiment|arm))?", re.I)
+ORDINAL_RE = re.compile(r"\b(first|second|third|last)\s+(?:sentence|line)\b", re.I)
+
+
+def split_sentences(copy: str) -> list[str]:
+    return [x for x in re.split(r"(?<=[.!?])\s+", copy.strip()) if x]
+
+
 def pick_sentence(copy: str, question: str) -> str:
-    """The copy sentence sharing the most distinctive words with the question (ties: later sentence)."""
-    sents = [x for x in re.split(r"(?<=[.!?])\s+", copy.strip()) if x]
+    """The copy sentence the question is about: an ordinal ('second sentence'), a named focus ('sentence about
+    verification', matched through a small synonym table), else the most word overlap. Always an exact substring."""
+    sents = split_sentences(copy)
+    if not sents:
+        return copy
+    om = ORDINAL_RE.search(question)
+    if om:
+        return sents[ORDINALS[om.group(1).lower()]]
+    fm = FOCUS_RE.search(question) or FOCUS_ALT.search(question)
+    if fm:
+        focus = fm.group(1).lower().strip()
+        stems = {focus[:6]}
+        for key, syn in SYNONYMS.items():
+            if focus.startswith(key[:5]) or key in focus:
+                stems.update(syn)
+        scored = [(sum(1 for st in stems if st in sn.lower()), i) for i, sn in enumerate(sents)]
+        top = max(scored)
+        if top[0] > 0:
+            return sents[top[1]]
     words = {w for w in re.findall(r"[a-z]{5,}", question.lower())}
     best = max(range(len(sents)), key=lambda i: (len(words & set(re.findall(r"[a-z]{5,}", sents[i].lower()))), i))
-    return sents[best] if sents else copy
+    return sents[best]
 
 
 def copy_recommendation(ev: Evidence, ad_id: str | None, element: str, question: str = "") -> tuple[list[dict], list[dict]]:
@@ -77,19 +109,75 @@ def copy_recommendation(ev: Evidence, ad_id: str | None, element: str, question:
     return [rec], [{"source_id": ad_id, "detail": f"Current {element.split()[0]} line: {line[:120]}"}]
 
 
+COPY_CHANGE_ASK = re.compile(r"\b(?:wording|copy|headline|sentence|line|caption)\s+(?:change|edit|tweak|fix)\b|\b(?:rewrite|reword)\b", re.I)
 PEER_ASK = re.compile(r"peer|competitor|similar compan", re.I)
 BRIEF_ASK = re.compile(r"\bbrief for (?:one|a|an|the)?\s*(?:new|next)\b|new (?:still-image |video |creative )", re.I)
 
 
+IDEA_RULES = [
+    (re.compile(r"(?:Rs\.?|\u20b9|\$|\u00a3|\u20ac)\s?\d[\d,]*(?:\.\d+)?|\b\d{1,3}\s?%\s?off\b|\bup to \d{1,3}\s?%|\bstarting (?:at|from)\b", re.I),
+     "State one concrete offer up front, as the peer does with"),
+    (re.compile(r"\b(?:through|until|by|ends|valid(?: till| until| through)?)\b[^.!?]*\b(?:20\d\d|January|February|March|April|May|June|July|August|September|October|November|December|today|tonight)\b|\btoday only\b|\blimited time\b", re.I),
+     "Add a dated deadline to the offer, as the peer does with"),
+    (re.compile(r"[\u2705\u2714\u2611]"), "Show the reassurances as a short checklist, as the peer does with"),
+    (re.compile(r"\?"), "Open with a question the viewer can answer in one word, as the peer does with"),
+    (re.compile(r"\b(?:world's|best|clearest|most|#1|number one|top-rated|award-winning)\b", re.I),
+     "Lead with one clear product claim in plain words, as the peer does with"),
+]
+
+
+def peer_idea(copy: str, cta: str | None) -> tuple[str, str]:
+    """(idea, exact quoted detail) taken from the peer's own copy: the first rule that matches wins."""
+    sents = split_sentences(copy)
+    for rx, lead in IDEA_RULES:
+        for sn in sents:
+            m = rx.search(sn)
+            if m:
+                return f"{lead} \u201c{sn}\u201d", sn
+    if cta:
+        return f"Use a direct action label like the peer's CTA \u201c{cta}\u201d", cta
+    return f"Lead with one short, plain first line like the peer's \u201c{sents[0]}\u201d", sents[0]
+
+
+def peer_comparability(ev: Evidence, case: dict, peer: dict, ref_delivery: str | None) -> tuple[bool, str]:
+    """Benchmark only if goal, audience, market/placement and window all match (each stated with its reason)."""
+    q = ("SELECT d.delivery_id, d.delivery_date, s.* FROM delivery_report d JOIN case_scopes s ON s.scope_id=d.scope_id "
+         "WHERE d.ad_id=? " + ("AND d.delivery_id=? " if ref_delivery else "") + "ORDER BY d.delivery_date, d.delivery_id LIMIT 1")
+    pd = ev.db.q(q, *([peer["ad_id"], ref_delivery] if ref_delivery else [peer["ad_id"]]))
+    mine = ev.db.q("SELECT * FROM case_scopes WHERE case_id=? AND eligible=1 ORDER BY scope_id", case["case_id"])
+    if not pd or not mine:
+        return False, "no delivery record ties the peer to a client scope, so goal, audience and window cannot be matched"
+    p = pd[0]
+    goal_rows = ev.db.q("SELECT 1 FROM outcome_reports WHERE delivery_id=? AND event=? LIMIT 1", p["delivery_id"], case["success_event"])
+    checks = {
+        "goal": (bool(goal_rows), "its reported outcome is the same event as the client's" if goal_rows else
+                 f"it does not report the client's goal event ({case['success_event'].replace('_', ' ')})"),
+        "audience": (any(m["audience"] == p["audience"] and m["country"] == p["country"] for m in mine),
+                     "its audience and country match a client scope" if any(m["audience"] == p["audience"] and m["country"] == p["country"] for m in mine)
+                     else f"its audience ({p['audience']}, {p['country']}) differs from the client scopes"),
+        "placement": (any(m["channel"] == p["channel"] and m["platform"] == p["platform"] for m in mine),
+                      "its platform and channel match a client scope" if any(m["channel"] == p["channel"] and m["platform"] == p["platform"] for m in mine)
+                      else f"its placement ({p['platform']} {p['channel']}) differs from the client scopes"),
+        "window": (p["delivery_date"] <= case["as_of"],
+                   "its delivery window ends on or before the cutoff" if p["delivery_date"] <= case["as_of"]
+                   else "its delivery is dated after the cutoff"),
+    }
+    ok = all(v[0] for v in checks.values())
+    return ok, "; ".join(f"{k}: {v[1]}" for k, v in checks.items())
+
+
 def peer_recommendation(ev: Evidence, case: dict) -> tuple[list[dict], list[dict]]:
-    """One idea from a peer creative, citing its exact copy line. Peer results are a benchmark only if the
-    scope (country, platform, placement) matches a client scope, which is stated in the evidence note."""
+    """One concrete idea from a named peer ad, citing its exact copy and a comparable/not-comparable verdict."""
     if not PEER_ASK.search(case["question"]):
         return [], []
-    peers = ev.db.q("SELECT * FROM ads WHERE ad_source='peer' AND ad_id IN (SELECT ad_id FROM delivery_report WHERE "
-                    "delivery_id IN ({})) ORDER BY ad_id".format(",".join("?" * len(re.findall(r"delivery_\d+", case["question"])))
-                                                  or "''"), *re.findall(r"delivery_\d+", case["question"])) \
-        if re.findall(r"delivery_\d+", case["question"]) else []
+    dels = re.findall(r"delivery_\d+", case["question"])
+    peers, ref_delivery = [], None
+    for d in dels:
+        peers = ev.db.q("SELECT a.* FROM ads a JOIN delivery_report d ON d.ad_id=a.ad_id WHERE a.ad_source='peer' AND d.delivery_id=? "
+                        "ORDER BY a.ad_id", d)
+        if peers:
+            ref_delivery = d
+            break
     if not peers:
         brand = next((b["brand"] for b in ev.db.q("SELECT DISTINCT brand FROM ads WHERE ad_source='peer' ORDER BY brand")
                       if b["brand"] and b["brand"].lower() in case["question"].lower()), None)
@@ -97,18 +185,36 @@ def peer_recommendation(ev: Evidence, case: dict) -> tuple[list[dict], list[dict
     if not peers or not (peers[0]["ad_copy"] or "").strip():
         return [], []
     peer = peers[0]
-    line = peer["ad_copy"].strip()
-    pd = ev.db.q("SELECT s.* FROM delivery_report d JOIN case_scopes s ON s.scope_id=d.scope_id WHERE d.ad_id=? ORDER BY d.delivery_id LIMIT 1",
-                 peer["ad_id"])
-    mine = ev.db.q("SELECT * FROM case_scopes WHERE case_id=? AND eligible=1 ORDER BY scope_id", case["case_id"])
-    comparable = bool(pd) and any(m["country"] == pd[0]["country"] and m["channel"] == pd[0]["channel"] for m in mine)
-    note = ("its market and placement match a client scope, but its goal and measurement window must also match "
-            "before its results are used as a benchmark" if comparable else
-            "its market or placement differs from the client scopes, so its performance is not a fair benchmark")
-    rec = {"ad_variant_id": None, "element": "peer-inspired idea", "reference": line,
-           "proposed_change": f"Test one idea borrowed from {peer['brand']}'s line, adapted to what the client can offer.",
-           "reason": f"Peer results are context only: {note}.", "source_id": peer["ad_id"]}
-    return [rec], [{"source_id": peer["ad_id"], "detail": f"Peer creative copy from {peer['brand']}: {line[:120]}"}]
+    idea, detail = peer_idea(peer["ad_copy"].strip(), peer.get("cta"))
+    ok, why = peer_comparability(ev, case, peer, ref_delivery)
+    verdict = "comparable" if ok else "not comparable"
+    rec = {"ad_variant_id": None, "element": "peer-inspired idea", "reference": detail,
+           "proposed_change": f"{idea} \u2014 adapt it to what the client can offer and test it as one change.",
+           "reason": f"Peer ad {peer['ad_id']} ({peer['brand']}) is {verdict} as a benchmark: {why}. Its results are context only.",
+           "source_id": peer["ad_id"]}
+    return [rec], [{"source_id": peer["ad_id"], "detail": f"Peer creative ({peer['brand']}) copy: {detail[:120]}"}]
+
+
+TESTABLE_ASK = re.compile(r"testable (?:sentence|claim|statement)|claim we can (?:make|test)|sentence (?:that )?(?:tells|states|says)", re.I)
+
+
+def testable_sentence(case: dict, ad: str, scope: str, ci: dict, funded_amount) -> tuple[list[dict], list[dict]]:
+    """A claim rendered from confirmed facts only: names the ad and its measured result and what would justify a switch."""
+    if not TESTABLE_ASK.search(case["question"]) or ci.get("pv") is None or ci.get("pstatus") != "confirmed":
+        return [], []
+    metric = case["secondary_metric"].replace("_", " ")
+    op, lim = case["secondary_operator"], f"{float(case['secondary_limit_pct']):g}"
+    unit = {"cost_per_outcome": f"${ci['pv']:g} per qualifying outcome"}.get(case["objective"], f"{ci['pv']:g}")
+    rate = f"{ci['rate']:g}%" if ci.get("rate") is not None else "n/a"
+    sentence = (f"Testable claim: {ad} in {scope} delivered {ci['outcomes']} confirmed "
+                f"{case['success_event'].replace('_', ' ')} outcomes at {unit} with {metric} at {rate} "
+                f"(limit {op} {lim}%); switch the copy only if the new arm lowers cost per outcome and keeps {metric} "
+                f"{op} {lim}% after both arms settle.")
+    rec = {"ad_variant_id": ad, "element": "testable sentence", "reference": f"{ad} in {scope}",
+           "proposed_change": sentence,
+           "reason": "Every figure is a settled result at the cutoff, taken from the cited delivery and reports.",
+           "source_id": ci["sources"][0] if ci.get("sources") else ad}
+    return [rec], []
 
 
 def brief_recommendation(ev: Evidence, case: dict, base_ad: str | None) -> tuple[list[dict], list[dict]]:
