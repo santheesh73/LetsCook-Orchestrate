@@ -9,6 +9,7 @@ from .creative import brief_recommendation, copy_recommendation, peer_recommenda
 from .db import DB
 from .evidence import Evidence
 from .menu import solve_menu
+from .ordering import canonicalize
 from .renderer import render
 from .scanner import scan
 from .tolerance import parse as parse_tolerance
@@ -31,7 +32,9 @@ class Agent:
 
     def solve(self, case: dict) -> Row:
         try:
-            return self._solve(case)
+            row = self._solve(case)
+            canonicalize(row)
+            return row
         except Exception as exc:  # technical failure, never a business decision
             row = Row(case["case_id"], unallocated_budget_usd=P.num(float(case["budget_usd"])),
                       rationale=f"Execution failed: {type(exc).__name__}.")

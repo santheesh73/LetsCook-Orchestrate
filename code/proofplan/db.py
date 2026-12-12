@@ -31,6 +31,8 @@ class DB:
             table = name
             cols = [r[1] for r in src.execute(f"PRAGMA table_info({table})")]
             rows = src.execute(f"SELECT {','.join(cols)} FROM {table}").fetchall()
+            # canonical insertion order: output never depends on the physical row order of the source files
+            rows.sort(key=lambda r: tuple((v is None, "" if v is None else v) for v in r))
             self.con.executemany(
                 f"INSERT INTO {table} VALUES ({','.join('?' * len(cols))})", rows)
             src.close()

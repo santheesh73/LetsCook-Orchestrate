@@ -62,7 +62,7 @@ class Evidence:
     def resolve_outcome(self, delivery_id: str, event: str, as_of: str):
         rows = self.db.q(
             "SELECT * FROM outcome_reports WHERE delivery_id=? AND event=? AND stage='outcome' "
-            "AND reported_on<=?", delivery_id, event, as_of)
+            "AND reported_on<=? ORDER BY reported_on, report_id", delivery_id, event, as_of)
         usable, trace = [], []
         for r in rows:
             t = outcome_tier(r["measurement_definition"])
@@ -91,7 +91,7 @@ class Evidence:
         return r["numerator"], r["denominator"], r["report_id"], "confirmed"
 
     def resolve_limit(self, scope_id: str, ad_id: str, as_of: str):
-        rows = self.db.q("SELECT * FROM ad_limits WHERE scope_id=? AND ad_id=?", scope_id, ad_id)
+        rows = self.db.q("SELECT * FROM ad_limits WHERE scope_id=? AND ad_id=? ORDER BY reported_on, effective_on, limit_id", scope_id, ad_id)
         usable, trace = [], []
         for r in rows:
             if r["effective_on"] > as_of or r["reported_on"] > as_of:
@@ -111,7 +111,7 @@ class Evidence:
 
     def cells(self, case: dict) -> list[Cell]:
         as_of, event, metric = case["as_of"], case["success_event"], case["secondary_metric"]
-        scopes = self.db.q("SELECT * FROM case_scopes WHERE case_id=?", case["case_id"])
+        scopes = self.db.q("SELECT * FROM case_scopes WHERE case_id=? ORDER BY scope_id", case["case_id"])
         out = []
         for sc in scopes:
             dels = self.db.q(

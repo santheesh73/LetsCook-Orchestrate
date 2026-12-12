@@ -47,7 +47,7 @@ def _arm_stats(ev: Evidence, case: dict, rows: list[dict]):
     spend = 0.0
     outs, num_, den, pending, refs = 0, 0, 0, [], []
     for r in rows:
-        d = ev.db.q("SELECT * FROM delivery_report WHERE delivery_id=?", r["delivery_id"])[0]
+        d = ev.db.q("SELECT * FROM delivery_report WHERE delivery_id=? ORDER BY delivery_id", r["delivery_id"])[0]
         cnt, osrc, ost, _ = ev.resolve_outcome(d["delivery_id"], case["success_event"], case["as_of"])
         n, de, ssrc, sst = ev.resolve_secondary(d["delivery_id"], case["secondary_metric"], case["as_of"])
         spend += d["spend_usd"]

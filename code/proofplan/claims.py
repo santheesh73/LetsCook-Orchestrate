@@ -29,7 +29,7 @@ def primary_text(objective: str, value, unit: str) -> str | None:
 def build_claims(case: dict, row, cell_info: list[dict]) -> list[Claim]:
     claims: list[Claim] = []
     funded = {(a["ad_variant_id"], a["scope"]["scope_id"]): a["allocation_usd"] for a in row.allocations}
-    for ci in cell_info:
+    for ci in sorted(cell_info, key=lambda c: (c["scope"], c["ad"])):
         key = (ci["ad"], ci["scope"])
         status = "funded" if key in funded else ci["reason"] or "not_selected"
         text = ""

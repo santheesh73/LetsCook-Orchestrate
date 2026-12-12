@@ -36,7 +36,7 @@ class Raw:
     def outcome(self, delivery, event, as_of):
         best = None
         for r in self.q("outcome_reports", "SELECT * FROM outcome_reports WHERE delivery_id=? AND event=? "
-                        "AND stage='outcome' AND reported_on<=?", delivery, event, as_of):
+                        "AND stage='outcome' AND reported_on<=? ORDER BY reported_on, report_id", delivery, event, as_of):
             d = (r["measurement_definition"] or "").lower()
             if d.startswith("operational dashboard export") or d.startswith("dashboard placeholder"):
                 continue
@@ -47,7 +47,7 @@ class Raw:
 
     def limit(self, scope, ad, as_of):
         best = None
-        for r in self.q("ad_limits", "SELECT * FROM ad_limits WHERE scope_id=? AND ad_id=?", scope, ad):
+        for r in self.q("ad_limits", "SELECT * FROM ad_limits WHERE scope_id=? AND ad_id=? ORDER BY reported_on, effective_on, limit_id", scope, ad):
             t = r["reason"].lower()
             if r["effective_on"] > as_of or r["reported_on"] > as_of:
                 continue
@@ -80,7 +80,7 @@ def verify_case(raw: Raw, case: dict, rec: dict) -> tuple[str, list[str]]:
     if total > budget + 1e-6:
         fails.append("allocations exceed budget")
     # 3 eligibility, caps, limits
-    scopes = {s["scope_id"]: s for s in raw.q("case_scopes", "SELECT * FROM case_scopes WHERE case_id=?", case["case_id"])}
+    scopes = {s["scope_id"]: s for s in raw.q("case_scopes", "SELECT * FROM case_scopes WHERE case_id=? ORDER BY scope_id", case["case_id"])}
     per_scope: dict[str, float] = {}
     for a in allocs:
         sid, ad = a["scope"]["scope_id"], a["ad_variant_id"]
@@ -105,7 +105,7 @@ def verify_case(raw: Raw, case: dict, rec: dict) -> tuple[str, list[str]]:
     op, lim_pct = case["secondary_operator"], _num(case["secondary_limit_pct"])
     for a in allocs:
         sid, ad = a["scope"]["scope_id"], a["ad_variant_id"]
-        dels = raw.q("delivery_report", "SELECT * FROM delivery_report WHERE scope_id=? AND ad_id=? AND delivery_date<=?",
+        dels = raw.q("delivery_report", "SELECT * FROM delivery_report WHERE scope_id=? AND ad_id=? AND delivery_date<=? ORDER BY delivery_date, delivery_id",
                      sid, ad, as_of)
         if not dels:
             fails.append(f"{ad}/{sid}: no delivery by as_of")
@@ -181,7 +181,7 @@ def verify_case(raw: Raw, case: dict, rec: dict) -> tuple[str, list[str]]:
             fails.append(f"citation {sid} dated {r[0]['d']} after as_of")
     # 7/8 comparisons and creative claims recomputed from raw records
     ab_ids = {r["comparison_id"]: r["reported_on"] for r in raw.q(
-        "ab_tests", "SELECT comparison_id, MAX(reported_on) reported_on FROM ab_tests GROUP BY comparison_id")}
+        "ab_tests", "SELECT comparison_id, MAX(reported_on) reported_on FROM ab_tests GROUP BY comparison_id ORDER BY comparison_id")}
     for cmp_ in json.loads(rec["comparisons_json"]):
         if cmp_["status"] == "analyzed":
             if cmp_["comparison_id"] not in ab_ids:

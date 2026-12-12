@@ -87,20 +87,20 @@ def peer_recommendation(ev: Evidence, case: dict) -> tuple[list[dict], list[dict
     if not PEER_ASK.search(case["question"]):
         return [], []
     peers = ev.db.q("SELECT * FROM ads WHERE ad_source='peer' AND ad_id IN (SELECT ad_id FROM delivery_report WHERE "
-                    "delivery_id IN ({}))".format(",".join("?" * len(re.findall(r"delivery_\d+", case["question"])))
+                    "delivery_id IN ({})) ORDER BY ad_id".format(",".join("?" * len(re.findall(r"delivery_\d+", case["question"])))
                                                   or "''"), *re.findall(r"delivery_\d+", case["question"])) \
         if re.findall(r"delivery_\d+", case["question"]) else []
     if not peers:
-        brand = next((b["brand"] for b in ev.db.q("SELECT DISTINCT brand FROM ads WHERE ad_source='peer'")
+        brand = next((b["brand"] for b in ev.db.q("SELECT DISTINCT brand FROM ads WHERE ad_source='peer' ORDER BY brand")
                       if b["brand"] and b["brand"].lower() in case["question"].lower()), None)
-        peers = ev.db.q("SELECT * FROM ads WHERE ad_source='peer' AND brand=? LIMIT 1", brand) if brand else []
+        peers = ev.db.q("SELECT * FROM ads WHERE ad_source='peer' AND brand=? ORDER BY ad_id LIMIT 1", brand) if brand else []
     if not peers or not (peers[0]["ad_copy"] or "").strip():
         return [], []
     peer = peers[0]
     line = peer["ad_copy"].strip()
-    pd = ev.db.q("SELECT s.* FROM delivery_report d JOIN case_scopes s ON s.scope_id=d.scope_id WHERE d.ad_id=? LIMIT 1",
+    pd = ev.db.q("SELECT s.* FROM delivery_report d JOIN case_scopes s ON s.scope_id=d.scope_id WHERE d.ad_id=? ORDER BY d.delivery_id LIMIT 1",
                  peer["ad_id"])
-    mine = ev.db.q("SELECT * FROM case_scopes WHERE case_id=? AND eligible=1", case["case_id"])
+    mine = ev.db.q("SELECT * FROM case_scopes WHERE case_id=? AND eligible=1 ORDER BY scope_id", case["case_id"])
     comparable = bool(pd) and any(m["country"] == pd[0]["country"] and m["channel"] == pd[0]["channel"] for m in mine)
     note = ("its market and placement match a client scope, but its goal and measurement window must also match "
             "before its results are used as a benchmark" if comparable else

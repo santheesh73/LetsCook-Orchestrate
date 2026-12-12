@@ -55,8 +55,8 @@ def dashboard_export(a, case):
 
 
 def other_campaign_noise(a, case):
-    other = a.db.q("SELECT ad_id FROM ads WHERE campaign_id<>? AND ad_source='campaign' LIMIT 1", case["campaign_id"])[0]
-    sc = a.db.q("SELECT scope_id FROM case_scopes WHERE case_id=?", case["case_id"])[0]["scope_id"]
+    other = a.db.q("SELECT ad_id FROM ads WHERE campaign_id<>? AND ad_source='campaign' ORDER BY ad_id LIMIT 1", case["campaign_id"])[0]
+    sc = a.db.q("SELECT scope_id FROM case_scopes WHERE case_id=? ORDER BY scope_id", case["case_id"])[0]["scope_id"]
     a.db.con.execute("INSERT INTO delivery_report VALUES (?,?,?,?,?,?,?,?,?)",
                      ("mm_noise", sc, case["as_of"], 100, 10, 10, None, 1.0, other["ad_id"]))
     a.db.con.execute("INSERT INTO outcome_reports VALUES (?,?,?,?,?,?,?,?)",
@@ -108,8 +108,46 @@ def run(sample_step=4) -> tuple[Counter, list[str]]:
     return res, bad
 
 
+def shuffle_check() -> tuple[int, int]:
+    """Reverse the physical row order of every table in a dataset copy; output.csv must be byte-identical."""
+    import os
+    import shutil
+    import sqlite3
+    import tempfile
+
+    from proofplan.writer import write_csv
+    with tempfile.TemporaryDirectory() as tmp:
+        dst = Path(tmp) / "dataset"
+        dst.mkdir()
+        for f in ROOT.joinpath("dataset").glob("*.sqlite"):
+            shutil.copy(f, dst / f.name)
+            con = sqlite3.connect(dst / f.name)
+            for (t, sql) in con.execute("SELECT name, sql FROM sqlite_master WHERE type='table'").fetchall():
+                con.execute(f'ALTER TABLE "{t}" RENAME TO "{t}_o"')
+                con.execute(sql)
+                con.execute(f'INSERT INTO "{t}" SELECT * FROM "{t}_o" ORDER BY rowid DESC')
+                con.execute(f'DROP TABLE "{t}_o"')
+            con.commit()
+            con.close()
+        with open(ROOT / "dataset" / "marketing_requests.csv", encoding="utf-8", newline="") as fh:
+            cases = list(csv.DictReader(fh))
+        outs = []
+        for name, db in (("base", DB()), ("shuffled", DB(dst))):
+            ag = Agent(db)
+            p = Path(tmp) / f"{name}.csv"
+            write_csv([ag.solve(c) for c in cases], p)
+            outs.append(p.read_bytes())
+        os.sync()
+    return (1, 0) if outs[0] == outs[1] else (0, 1)
+
+
 def main() -> int:
     res, bad = run()
+    held, violated = shuffle_check()
+    res[("shuffle_all_tables_reversed", True)] += held
+    res[("shuffle_all_tables_reversed", False)] += violated
+    if violated:
+        bad.append("shuffle: output.csv differs after reversing every table's row order")
     names = sorted({n for n, _ in res})
     lines = ["# Metamorphic invariants", "", "| mutation | held | violated |", "|---|---|---|"]
     lines += [f"| {n} | {res[(n, True)]} | {res[(n, False)]} |" for n in names]

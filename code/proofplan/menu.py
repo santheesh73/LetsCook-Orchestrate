@@ -56,7 +56,7 @@ def parse_options(question: str, places: list[str]) -> list[Option]:
 
 def solve_menu(case: dict, ev: Evidence):
     """Return (chosen options, allocations{(ad,scope):usd}, metrics rows, refs) or None if unparseable."""
-    scopes = [s for s in ev.db.q("SELECT * FROM case_scopes WHERE case_id=?", case["case_id"]) if s["eligible"]]
+    scopes = [s for s in ev.db.q("SELECT * FROM case_scopes WHERE case_id=? ORDER BY scope_id", case["case_id"]) if s["eligible"]]
     places = sorted({s["region"] for s in scopes if s["region"]})
     opts = parse_options(case["question"], places)
     if len(opts) < 2:
