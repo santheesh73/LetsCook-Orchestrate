@@ -1,0 +1,147 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "required": [
+  "parse_status",
+  "unresolved_clauses",
+  "objective",
+  "allocation",
+  "constraints"
+ ],
+ "properties": {
+  "parse_status": {
+   "enum": [
+    "complete",
+    "partial",
+    "fallback"
+   ]
+  },
+  "unresolved_clauses": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "span",
+     "severity"
+    ],
+    "properties": {
+     "span": {
+      "type": "string"
+     },
+     "severity": {
+      "enum": [
+       "hard",
+       "optional"
+      ]
+     }
+    }
+   }
+  },
+  "objective": {
+   "enum": [
+    "cost_per_outcome",
+    "net_value",
+    "max_confirmed_outcomes"
+   ]
+  },
+  "allocation": {
+   "type": "object",
+   "required": [
+    "mode"
+   ],
+   "properties": {
+    "mode": {
+     "enum": [
+      "greedy",
+      "net_value",
+      "volume",
+      "quoted_block",
+      "menu"
+     ]
+    },
+    "max_bookings": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "allow_partial": {
+     "type": "boolean"
+    }
+   }
+  },
+  "options": {
+   "type": "array"
+  },
+  "exclusions": {
+   "type": "array"
+  },
+  "max_uses_per_option": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "constraints": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "type",
+     "operator",
+     "value",
+     "scope",
+     "span",
+     "source_type"
+    ],
+    "properties": {
+     "type": {
+      "type": "string"
+     },
+     "operator": {
+      "type": "string"
+     },
+     "value": {},
+     "scope": {
+      "enum": [
+       "candidate",
+       "market",
+       "portfolio"
+      ]
+     },
+     "applies_when": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "span": {
+      "type": "string"
+     },
+     "source_type": {
+      "enum": [
+       "template",
+       "compiler",
+       "scanner"
+      ]
+     }
+    }
+   }
+  },
+  "financial_terms": {
+   "type": "object"
+  },
+  "test": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "asks": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

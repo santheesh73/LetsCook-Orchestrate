@@ -1,0 +1,1514 @@
+{
+ "<BRAND> must commit today’s budget for the <PLACE> Payment Link rollout.": {
+  "count": 2,
+  "example": "Stripe must commit today’s budget for the US Eastern Payment Link rollout.",
+  "family": null,
+  "kind": "rule",
+  "status": "needs_review"
+ },
+ "<BRAND> needs a <PLACE> four-line placement after the inventory handoff.": {
+  "count": 2,
+  "example": "AT&T needs a Dallas–Fort Worth four-line placement after the inventory handoff.",
+  "family": null,
+  "kind": "rule",
+  "status": "needs_review"
+ },
+ "<BRAND> wants buyers to check their phone model before picking a colour.": {
+  "count": 2,
+  "example": "DailyObjects wants buyers to check their phone model before picking a colour.",
+  "family": null,
+  "kind": "rule",
+  "status": "needs_review"
+ },
+ "<BRAND> wants more first purchases to stay sold after the returns window.": {
+  "count": 2,
+  "example": "Nike wants more first purchases to stay sold after the returns window.",
+  "family": null,
+  "kind": "rule",
+  "status": "needs_review"
+ },
+ "A useful comparison requires at least <USD> of media per arm plus a one-time <USD> setup fee.": {
+  "count": 6,
+  "example": "A useful comparison requires at least $27 of media per arm plus a one-time $6 setup fee.",
+  "family": "test_price",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "A useful comparison requires at least <USD> of media per arm.": {
+  "count": 8,
+  "example": "A useful comparison requires at least $24 of media per arm.",
+  "family": "test_price",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "Account note: Recommend a follow-up creative test for <AD> only if the current cohort has a settled count of zero.": {
+  "count": 20,
+  "example": "Account note: Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero.",
+  "family": "client_need",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "Account note: Use the available room in each approved market where the delivery-level results support it.": {
+  "count": 34,
+  "example": "Account note: Use the available room in each approved market where the delivery-level results support it.",
+  "family": "fill_available_room",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "Apply the <PCT> secondary limit to the rollout using its combined projected uninstall and install counts.": {
+  "count": 2,
+  "example": "Apply the 10% secondary limit to the rollout using its combined projected uninstall and install counts.",
+  "family": "limit",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "Assess a separate test slot in <PLACE> using the balance after those rollout allocations.": {
+  "count": 14,
+  "example": "Assess a separate test slot in US Eastern using the balance after those rollout allocations.",
+  "family": "test",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "Book at most one complete block at its signed amount.": {
+  "count": 10,
+  "example": "Book at most one complete block at its signed amount.",
+  "family": "quoted_block",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "Both arms use the same storefront image.": {
+  "count": 2,
+  "example": "Both arms use the same storefront image.",
+  "family": null,
+  "kind": "rule",
+  "status": "needs_review"
+ },
+ "Build tomorrow’s <BRAND> rollout to maximize expected first fulfilled app orders with <USD> available.": {
+  "count": 2,
+  "example": "Build tomorrow’s Starbucks rollout to maximize expected first fulfilled app orders with $120 available.",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Buy each option at most once.": {
+  "count": 2,
+  "example": "Buy each option at most once.",
+  "family": "limit",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "Can the team apply the proposed creative edit in <PLACE> before the next flight?": {
+  "count": 18,
+  "example": "Can the team apply the proposed creative edit in Colorado before the next flight?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Can we commit the last <USD> today?": {
+  "count": 40,
+  "example": "Can we commit the last $160 today?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Can we credit the new opening and promote it, or does the next test need a different assignment?": {
+  "count": 2,
+  "example": "Can we credit the new opening and promote it, or does the next test need a different assignment?",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Can we use <BRAND> to set an engagement target for the next creative test?": {
+  "count": 19,
+  "example": "Can we use New Balance to set an engagement target for the next creative test?",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Check the actual delivered message and the current placement handoff before releasing the budget.": {
+  "count": 2,
+  "example": "Check the actual delivered message and the current placement handoff before releasing the budget.",
+  "family": null,
+  "kind": "rule",
+  "status": "needs_review"
+ },
+ "Check the address visible in the asset and the account’s production rule before authorizing spend.": {
+  "count": 2,
+  "example": "Check the address visible in the asset and the account’s production rule before authorizing spend.",
+  "family": null,
+  "kind": "rule",
+  "status": "needs_review"
+ },
+ "Check the signed storefront artwork clearance for the next booking and say what must be displayed if you fund either supplied caption.": {
+  "count": 2,
+  "example": "Check the signed storefront artwork clearance for the next booking and say what must be displayed if you fund either supplied caption.",
+  "family": null,
+  "kind": "rule",
+  "status": "needs_review"
+ },
+ "Compare the video viewers received with the current account clearance, then separate the A/B result from the effect of any single element.": {
+  "count": 2,
+  "example": "Compare the video viewers received with the current account clearance, then separate the A/B result from the effect of any single element.",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Compare what the two delivered cuts actually show, reconcile the account terms, and decide what to reserve.": {
+  "count": 2,
+  "example": "Compare what the two delivered cuts actually show, reconcile the account terms, and decide what to reserve.",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Count a paid fulfilled basket only while it retains an eligible featured Creme Bar after returns and substitutions.": {
+  "count": 2,
+  "example": "Count a paid fulfilled basket only while it retains an eligible featured Creme Bar after returns and substitutions.",
+  "family": "outcome_definition",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.": {
+  "count": 13,
+  "example": "Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "family": "outcome_definition",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "Credit one household after four eligible lines are active and the required transfers finish within seven days of the ad click.": {
+  "count": 2,
+  "example": "Credit one household after four eligible lines are active and the required transfers finish within seven days of the ad click.",
+  "family": "outcome_definition",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "Divide audited QR sessions initiated at signed <PLACE> campaign posters by all audited QR sessions attributed to the ad, including sessions that never submitted a claim.": {
+  "count": 2,
+  "example": "Divide audited QR sessions initiated at signed Greater London campaign posters by all audited QR sessions attributed to the ad, including sessions that never submitted a claim.",
+  "family": "outcome_definition",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "Divide audited bookings from companies with at least two supported AI providers and an attending budget owner identified at booking by all audited demo bookings.": {
+  "count": 2,
+  "example": "Divide audited bookings from companies with at least two supported AI providers and an attending budget owner identified at booking by all audited demo bookings.",
+  "family": "outcome_definition",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "Divide audited first workflow starts in the developer’s assigned practice organization by all audited first workflow starts after attributed installs.": {
+  "count": 2,
+  "example": "Divide audited first workflow starts in the developer’s assigned practice organization by all audited first workflow starts after attributed installs.",
+  "family": "outcome_definition",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "Does it give us a usable benchmark for this client, and where should we spend for attended qualified demos?": {
+  "count": 2,
+  "example": "Does it give us a usable benchmark for this client, and where should we spend for attended qualified demos?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Does it give us a usable benchmark for this client, and where should we spend for eligible attributed first app opens?": {
+  "count": 2,
+  "example": "Does it give us a usable benchmark for this client, and where should we spend for eligible attributed first app opens?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Does it give us a usable benchmark for this client, and where should we spend for first completed eligible trade-in estimates?": {
+  "count": 2,
+  "example": "Does it give us a usable benchmark for this client, and where should we spend for first completed eligible trade-in estimates?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Does it give us a usable benchmark for this client, and where should we spend for first submitted reviews of passing agent changes?": {
+  "count": 2,
+  "example": "Does it give us a usable benchmark for this client, and where should we spend for first submitted reviews of passing agent changes?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Does it give us a usable benchmark for this client, and where should we spend for first verified assigned workflows after install?": {
+  "count": 2,
+  "example": "Does it give us a usable benchmark for this client, and where should we spend for first verified assigned workflows after install?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Does it give us a usable benchmark for this client, and where should we spend for first verified two-channel cross-posts?": {
+  "count": 2,
+  "example": "Does it give us a usable benchmark for this client, and where should we spend for first verified two-channel cross-posts?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Does it give us a usable benchmark for this client, and where should we spend for fulfilled featured multipack orders?": {
+  "count": 2,
+  "example": "Does it give us a usable benchmark for this client, and where should we spend for fulfilled featured multipack orders?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Does it give us a usable benchmark for this client, and where should we spend for fulfilled first app orders?": {
+  "count": 2,
+  "example": "Does it give us a usable benchmark for this client, and where should we spend for fulfilled first app orders?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Does it give us a usable benchmark for this client, and where should we spend for fulfilled first grocery orders?": {
+  "count": 2,
+  "example": "Does it give us a usable benchmark for this client, and where should we spend for fulfilled first grocery orders?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Does it give us a usable benchmark for this client, and where should we spend for households with four active lines and completed ports?": {
+  "count": 2,
+  "example": "Does it give us a usable benchmark for this client, and where should we spend for households with four active lines and completed ports?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained Coastal Collection orders?": {
+  "count": 2,
+  "example": "Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained Coastal Collection orders?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained eligible playsets?": {
+  "count": 2,
+  "example": "Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained eligible playsets?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Does it give us a usable benchmark for this client, and where should we spend for receipt-verified eligible in-store purchases?": {
+  "count": 2,
+  "example": "Does it give us a usable benchmark for this client, and where should we spend for receipt-verified eligible in-store purchases?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Does it give us a usable benchmark for this client, and where should we spend for retained eligible case orders?": {
+  "count": 2,
+  "example": "Does it give us a usable benchmark for this client, and where should we spend for retained eligible case orders?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Does it give us a usable benchmark for this client, and where should we spend for retained orders containing a featured Creme Bar?": {
+  "count": 2,
+  "example": "Does it give us a usable benchmark for this client, and where should we spend for retained orders containing a featured Creme Bar?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Does it give us a usable benchmark for this client, and where should we spend for unique confirmed AI factory guide downloads?": {
+  "count": 2,
+  "example": "Does it give us a usable benchmark for this client, and where should we spend for unique confirmed AI factory guide downloads?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Does it give us a usable benchmark for this client, and where should we spend for verified eligible kit requests?": {
+  "count": 2,
+  "example": "Does it give us a usable benchmark for this client, and where should we spend for verified eligible kit requests?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Does it give us a usable benchmark for this client, and where should we spend for verified first published working projects?": {
+  "count": 2,
+  "example": "Does it give us a usable benchmark for this client, and where should we spend for verified first published working projects?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Does it give us a usable benchmark for this client, and where should we spend for verified first sandbox campaigns published?": {
+  "count": 2,
+  "example": "Does it give us a usable benchmark for this client, and where should we spend for verified first sandbox campaigns published?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Does moving the first-order cue earlier reduce low-intent installs?": {
+  "count": 2,
+  "example": "Does moving the first-order cue earlier reduce low-intent installs?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Does the new line improve verified completion for this cohort, and what part of the design would you change if the evidence is inconclusive?": {
+  "count": 2,
+  "example": "Does the new line improve verified completion for this cohort, and what part of the design would you change if the evidence is inconclusive?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Explain the historical result and design a useful next test.": {
+  "count": 2,
+  "example": "Explain the historical result and design a useful next test.",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Explain the result of the completed test and propose a next edit that preserves the approved SKU presentation.": {
+  "count": 2,
+  "example": "Explain the result of the completed test and propose a next edit that preserves the approved SKU presentation.",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Explain what ran, what the trial measured, and a clean next test for the placement.": {
+  "count": 2,
+  "example": "Explain what ran, what the trial measured, and a clean next test for the placement.",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Explain what the readout supports and give a follow-up test for the eligible edit.": {
+  "count": 2,
+  "example": "Explain what the readout supports and give a follow-up test for the eligible edit.",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Explain which breakdown matters.": {
+  "count": 44,
+  "example": "Explain which breakdown matters.",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Find the latest routing audit for the Spanish delivery.": {
+  "count": 2,
+  "example": "Find the latest routing audit for the Spanish delivery.",
+  "family": "language",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery.": {
+  "count": 10,
+  "example": "For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery.",
+  "family": "quoted_block",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down.": {
+  "count": 10,
+  "example": "For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down.",
+  "family": "net_value_reservation",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "For the <PLACE> <BRAND> exercise, reconstruct the opening-line experiment before we assign the next spend.": {
+  "count": 2,
+  "example": "For the Northeast GitHub exercise, reconstruct the opening-line experiment before we assign the next spend.",
+  "family": "test",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "For today’s authorization, assume no new reports after the request cutoff.": {
+  "count": 2,
+  "example": "For today’s authorization, assume no new reports after the request cutoff.",
+  "family": "no_new_reports",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "Give a controlled follow-up for the approved version.": {
+  "count": 2,
+  "example": "Give a controlled follow-up for the approved version.",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Give the current rollout allocation and recommend a comparison if it addresses the question.": {
+  "count": 34,
+  "example": "Give the current rollout allocation and recommend a comparison if it addresses the question.",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "How many dollars can go into next week’s budget to support first completed assigned test-mode checkouts, and how would you test the second variant later?": {
+  "count": 2,
+  "example": "How many dollars can go into next week’s budget to support first completed assigned test-mode checkouts, and how would you test the second variant later?",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "How many dollars can go into next week’s budget to support first paid delivered eligible app orders, and how would you test the second variant later?": {
+  "count": 2,
+  "example": "How many dollars can go into next week’s budget to support first paid delivered eligible app orders, and how would you test the second variant later?",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "How many dollars can go into next week’s budget to support first submitted reviews of passing agent changes, and how would you test the second variant later?": {
+  "count": 2,
+  "example": "How many dollars can go into next week’s budget to support first submitted reviews of passing agent changes, and how would you test the second variant later?",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "How many dollars can go into next week’s budget to support first verified assigned workflows after install, and how would you test the second variant later?": {
+  "count": 2,
+  "example": "How many dollars can go into next week’s budget to support first verified assigned workflows after install, and how would you test the second variant later?",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "How many dollars can go into next week’s budget to support receipt-verified eligible in-store purchases, and how would you test the second variant later?": {
+  "count": 2,
+  "example": "How many dollars can go into next week’s budget to support receipt-verified eligible in-store purchases, and how would you test the second variant later?",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "How many dollars can go into next week’s budget to support unique confirmed AI factory guide downloads, and how would you test the second variant later?": {
+  "count": 2,
+  "example": "How many dollars can go into next week’s budget to support unique confirmed AI factory guide downloads, and how would you test the second variant later?",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "How many dollars can go into next week’s budget to support unique intended PDF downloads, and how would you test the second variant later?": {
+  "count": 2,
+  "example": "How many dollars can go into next week’s budget to support unique intended PDF downloads, and how would you test the second variant later?",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "How many dollars can go into next week’s budget to support verified first published working projects, and how would you test the second variant later?": {
+  "count": 2,
+  "example": "How many dollars can go into next week’s budget to support verified first published working projects, and how would you test the second variant later?",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "How many dollars can go into next week’s budget to support verified first sandbox campaigns published, and how would you test the second variant later?": {
+  "count": 2,
+  "example": "How many dollars can go into next week’s budget to support verified first sandbox campaigns published, and how would you test the second variant later?",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "How much of the observed lift can the team use, and what should a follow-up isolate?": {
+  "count": 2,
+  "example": "How much of the observed lift can the team use, and what should a follow-up isolate?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "How should we split <USD> across the two approved markets for eligible attributed first app opens?": {
+  "count": 2,
+  "example": "How should we split $140 across the two approved markets for eligible attributed first app opens?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "How should we split <USD> across the two approved markets for first completed eligible trade-in estimates?": {
+  "count": 2,
+  "example": "How should we split $155 across the two approved markets for first completed eligible trade-in estimates?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "How should we split <USD> across the two approved markets for fulfilled featured multipack orders?": {
+  "count": 2,
+  "example": "How should we split $145 across the two approved markets for fulfilled featured multipack orders?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "How should we split <USD> across the two approved markets for fulfilled first app orders?": {
+  "count": 2,
+  "example": "How should we split $130 across the two approved markets for fulfilled first app orders?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "How should we split <USD> across the two approved markets for fulfilled first grocery orders?": {
+  "count": 2,
+  "example": "How should we split $160 across the two approved markets for fulfilled first grocery orders?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "How should we split <USD> across the two approved markets for retained Fold8 switcher orders?": {
+  "count": 2,
+  "example": "How should we split $160 across the two approved markets for retained Fold8 switcher orders?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "How should we split <USD> across the two approved markets for retained Soundgear Clips orders?": {
+  "count": 2,
+  "example": "How should we split $150 across the two approved markets for retained Soundgear Clips orders?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "How should we split <USD> across the two approved markets for retained orders containing a featured Creme Bar?": {
+  "count": 2,
+  "example": "How should we split $160 across the two approved markets for retained orders containing a featured Creme Bar?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Inspect the delivered safety artwork and apply the current trafficking note.": {
+  "count": 2,
+  "example": "Inspect the delivered safety artwork and apply the current trafficking note.",
+  "family": null,
+  "kind": "rule",
+  "status": "needs_review"
+ },
+ "Match the current handoff to the actual shoe still before choosing a budget plan.": {
+  "count": 2,
+  "example": "Match the current handoff to the actual shoe still before choosing a budget plan.",
+  "family": null,
+  "kind": "rule",
+  "status": "needs_review"
+ },
+ "Propose a test that gives buyers a size cue earlier.": {
+  "count": 2,
+  "example": "Propose a test that gives buyers a size cue earlier.",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Propose one follow-up A/B test on the rollout-ready creative.": {
+  "count": 30,
+  "example": "Propose one follow-up A/B test on the rollout-ready creative.",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Recommend a test that could qualify them earlier.": {
+  "count": 2,
+  "example": "Recommend a test that could qualify them earlier.",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Recommend a text-only A/B test for the workspace prompt.": {
+  "count": 2,
+  "example": "Recommend a text-only A/B test for the workspace prompt.",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Recommend an A/B test of a clearer booking cue.": {
+  "count": 2,
+  "example": "Recommend an A/B test of a clearer booking cue.",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Report both completed arms and what actually changed.": {
+  "count": 30,
+  "example": "Report both completed arms and what actually changed.",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Report the best- and worst-case rates, the most additional misroutes the option can tolerate, and what evidence would change your decision.": {
+  "count": 2,
+  "example": "Report the best- and worst-case rates, the most additional misroutes the option can tolerate, and what evidence would change your decision.",
+  "family": "tolerance",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Require at least <N> confirmed outcomes before funding an unproven option.": {
+  "count": 40,
+  "example": "Require at least 9 confirmed outcomes before funding an unproven option.",
+  "family": "min_confirmed_outcomes",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "Require the Spanish variant’s worst-case rate to be at or below the <PCT> limit before spending today.": {
+  "count": 2,
+  "example": "Require the Spanish variant’s worst-case rate to be at or below the 2% limit before spending today.",
+  "family": "language",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "Require zero live-mode misroutes in the separate live-mode routing review.": {
+  "count": 2,
+  "example": "Require zero live-mode misroutes in the separate live-mode routing review.",
+  "family": "limit",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "Should holiday pickup availability lead the ad?": {
+  "count": 2,
+  "example": "Should holiday pickup availability lead the ad?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Should retailer availability appear before the festive montage?": {
+  "count": 2,
+  "example": "Should retailer availability appear before the festive montage?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Should the draft-to-publish step appear before the high-level benefit?": {
+  "count": 2,
+  "example": "Should the draft-to-publish step appear before the high-level benefit?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Should the instruction point to the preview and both publishing statuses?": {
+  "count": 2,
+  "example": "Should the instruction point to the preview and both publishing statuses?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Should the sizing guide show its audience more explicitly?": {
+  "count": 2,
+  "example": "Should the sizing guide show its audience more explicitly?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Specify the comparison, what would justify switching, and whether the budget and any stated review date support it.": {
+  "count": 14,
+  "example": "Specify the comparison, what would justify switching, and whether the budget and any stated review date support it.",
+  "family": "test",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "State the planned counts and which option you would book.": {
+  "count": 2,
+  "example": "State the planned counts and which option you would book.",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "State what the comparison supports and a useful next test inside the approved language.": {
+  "count": 2,
+  "example": "State what the comparison supports and a useful next test inside the approved language.",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "State what the existing comparison supports and a next edit that can be tested inside the clearance.": {
+  "count": 2,
+  "example": "State what the existing comparison supports and a next edit that can be tested inside the clearance.",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "The <PLACE> <BRAND> account must reserve one workspace creative.": {
+  "count": 2,
+  "example": "The Northeast Lovable account must reserve one workspace creative.",
+  "family": null,
+  "kind": "rule",
+  "status": "needs_review"
+ },
+ "The account counts one eligible request per household within seven days.": {
+  "count": 2,
+  "example": "The account counts one eligible request per household within seven days.",
+  "family": "outcome_definition",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "The audit includes starts that never reach verification.": {
+  "count": 2,
+  "example": "The audit includes starts that never reach verification.",
+  "family": "outcome_definition",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "The audited rate must be at least <PCT>.": {
+  "count": 10,
+  "example": "The audited rate must be at least 88%.",
+  "family": "outcome_definition",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "The client asks whether to revise the next creative after a disappointing launch for attended qualified demos.": {
+  "count": 2,
+  "example": "The client asks whether to revise the next creative after a disappointing launch for attended qualified demos.",
+  "family": "client_need",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "The client asks whether to revise the next creative after a disappointing launch for confirmed free-gift claims.": {
+  "count": 2,
+  "example": "The client asks whether to revise the next creative after a disappointing launch for confirmed free-gift claims.",
+  "family": "client_need",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "The client needs first fulfilled orders and wants a plan before the booking deadline.": {
+  "count": 2,
+  "example": "The client needs first fulfilled orders and wants a plan before the booking deadline.",
+  "family": "client_need",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "The client needs fulfilled first app orders and wants a plan before the booking deadline.": {
+  "count": 2,
+  "example": "The client needs fulfilled first app orders and wants a plan before the booking deadline.",
+  "family": "client_need",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "The client needs net contribution from retained eligible playsets and wants a plan before the booking deadline.": {
+  "count": 2,
+  "example": "The client needs net contribution from retained eligible playsets and wants a plan before the booking deadline.",
+  "family": "client_need",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "The client needs retained Fold8 switcher orders and wants a plan before the booking deadline.": {
+  "count": 2,
+  "example": "The client needs retained Fold8 switcher orders and wants a plan before the booking deadline.",
+  "family": "client_need",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "The client needs unique intended PDF downloads and wants a plan before the booking deadline.": {
+  "count": 2,
+  "example": "The client needs unique intended PDF downloads and wants a plan before the booking deadline.",
+  "family": "client_need",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "The client needs verified eligible kit requests and wants a plan before the booking deadline.": {
+  "count": 2,
+  "example": "The client needs verified eligible kit requests and wants a plan before the booking deadline.",
+  "family": "client_need",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "The draft creative question is ‘should retailer availability appear before the festive montage?’ The test is awaiting approval.": {
+  "count": 2,
+  "example": "The draft creative question is ‘should retailer availability appear before the festive montage?’ The test is awaiting approval.",
+  "family": "test",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "The draft creative question is ‘should test mode be shown before the first payment interaction?’ The test is awaiting approval.": {
+  "count": 2,
+  "example": "The draft creative question is ‘should test mode be shown before the first payment interaction?’ The test is awaiting approval.",
+  "family": "test",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "The draft creative question is ‘should the ZIP availability check appear before the basket example?’ The test is awaiting approval.": {
+  "count": 2,
+  "example": "The draft creative question is ‘should the ZIP availability check appear before the basket example?’ The test is awaiting approval.",
+  "family": "test",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "The draft creative question is ‘should the ad show a passing test result before the demo preview?’ The test is awaiting approval.": {
+  "count": 2,
+  "example": "The draft creative question is ‘should the ad show a passing test result before the demo preview?’ The test is awaiting approval.",
+  "family": "test",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "The draft creative question is ‘should the draft-to-publish step appear before the high-level benefit?’ The test is awaiting approval.": {
+  "count": 2,
+  "example": "The draft creative question is ‘should the draft-to-publish step appear before the high-level benefit?’ The test is awaiting approval.",
+  "family": "test",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "The first-attempt floor and the zero-misroute requirement apply separately.": {
+  "count": 2,
+  "example": "The first-attempt floor and the zero-misroute requirement apply separately.",
+  "family": "limit",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "The reconciler confirmed that each unresolved checkout can add at most one misroute and that the denominator stays <N>.": {
+  "count": 2,
+  "example": "The reconciler confirmed that each unresolved checkout can add at most one misroute and that the denominator stays 100.",
+  "family": "tolerance",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "The reservations are full-budget alternatives.": {
+  "count": 10,
+  "example": "The reservations are full-budget alternatives.",
+  "family": "net_value_reservation",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "The shared cap covers <AD> and <AD> together.": {
+  "count": 18,
+  "example": "The shared cap covers ad_135 and ad_136 together.",
+  "family": "limit",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "The shared cap published and effective on <DATE> is <USD>.": {
+  "count": 18,
+  "example": "The shared cap published and effective on 2026-10-05 is $110.",
+  "family": "limit",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "The shared cap published and effective on <DATE> was <USD>.": {
+  "count": 18,
+  "example": "The shared cap published and effective on 2026-09-29 was $133.",
+  "family": "limit",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "This request is to maximize the contribution from retained eligible units while preserving our service limit.": {
+  "count": 6,
+  "example": "This request is to maximize the contribution from retained eligible units while preserving our service limit.",
+  "family": "limit",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "Use at most one and leave the budget unallocated if neither offers positive net value.": {
+  "count": 10,
+  "example": "Use at most one and leave the budget unallocated if neither offers positive net value.",
+  "family": "limit",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.": {
+  "count": 21,
+  "example": "Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "family": "outcome_definition",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "Use the <PLACE> receipt pilot to reserve the next slot.": {
+  "count": 2,
+  "example": "Use the Nashik receipt pilot to reserve the next slot.",
+  "family": null,
+  "kind": "rule",
+  "status": "needs_review"
+ },
+ "Use the SQLite scope and current ad caps.": {
+  "count": 2,
+  "example": "Use the SQLite scope and current ad caps.",
+  "family": "settled_secondary",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "Use the completed comparison and the latest returns review to decide what goes live, and say what the test supports even if the better sales result cannot ship.": {
+  "count": 2,
+  "example": "Use the completed comparison and the latest returns review to decide what goes live, and say what the test supports even if the better sales result cannot ship.",
+  "family": "test",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "Use the experiment delivery and household eligibility audit to specify any rerun.": {
+  "count": 2,
+  "example": "Use the experiment delivery and household eligibility audit to specify any rerun.",
+  "family": "test",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "Use the mature evidence to fund the approved rollout placements in <PLACE> and <PLACE> up to their applicable caps.": {
+  "count": 14,
+  "example": "Use the mature evidence to fund the approved rollout placements in US Eastern and US Pacific up to their applicable caps.",
+  "family": "fill_available_room",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "Use the settled historical secondary rate to check eligibility.": {
+  "count": 20,
+  "example": "Use the settled historical secondary rate to check eligibility.",
+  "family": "settled_secondary",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution.": {
+  "count": 10,
+  "example": "Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution.",
+  "family": "net_value_reservation",
+  "kind": "rule",
+  "status": "mapped"
+ },
+ "What A/B test would show whether leading with compatibility helps?": {
+  "count": 2,
+  "example": "What A/B test would show whether leading with compatibility helps?",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "What can go live, and what did the historical test isolate?": {
+  "count": 2,
+  "example": "What can go live, and what did the historical test isolate?",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "What can we claim and where could we repeat it?": {
+  "count": 30,
+  "example": "What can we claim and where could we repeat it?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "What can we commit now, and what should happen to the test?": {
+  "count": 20,
+  "example": "What can we commit now, and what should happen to the test?",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Where should the next <USD> go?": {
+  "count": 12,
+  "example": "Where should the next $135 go?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Where should the next budget go, and what can the team credit to the translation?": {
+  "count": 2,
+  "example": "Where should the next budget go, and what can the team credit to the translation?",
+  "family": "language",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Where would the next spend be backed by the most efficient qualified delivery for confirmed free-gift claims?": {
+  "count": 2,
+  "example": "Where would the next spend be backed by the most efficient qualified delivery for confirmed free-gift claims?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Where would the next spend be backed by the most efficient qualified delivery for eligible attributed first app opens?": {
+  "count": 2,
+  "example": "Where would the next spend be backed by the most efficient qualified delivery for eligible attributed first app opens?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Where would the next spend be backed by the most efficient qualified delivery for first completed eligible trade-in estimates?": {
+  "count": 2,
+  "example": "Where would the next spend be backed by the most efficient qualified delivery for first completed eligible trade-in estimates?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Where would the next spend be backed by the most efficient qualified delivery for first paid delivered eligible app orders?": {
+  "count": 2,
+  "example": "Where would the next spend be backed by the most efficient qualified delivery for first paid delivered eligible app orders?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Where would the next spend be backed by the most efficient qualified delivery for first submitted reviews of passing agent changes?": {
+  "count": 2,
+  "example": "Where would the next spend be backed by the most efficient qualified delivery for first submitted reviews of passing agent changes?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Where would the next spend be backed by the most efficient qualified delivery for first verified assigned workflows after install?": {
+  "count": 2,
+  "example": "Where would the next spend be backed by the most efficient qualified delivery for first verified assigned workflows after install?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Where would the next spend be backed by the most efficient qualified delivery for first verified two-channel cross-posts?": {
+  "count": 2,
+  "example": "Where would the next spend be backed by the most efficient qualified delivery for first verified two-channel cross-posts?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Where would the next spend be backed by the most efficient qualified delivery for fulfilled featured multipack orders?": {
+  "count": 2,
+  "example": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled featured multipack orders?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Where would the next spend be backed by the most efficient qualified delivery for fulfilled first grocery orders?": {
+  "count": 2,
+  "example": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled first grocery orders?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Where would the next spend be backed by the most efficient qualified delivery for fulfilled paid featured-drink orders?": {
+  "count": 2,
+  "example": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled paid featured-drink orders?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Where would the next spend be backed by the most efficient qualified delivery for households with four active lines and completed ports?": {
+  "count": 2,
+  "example": "Where would the next spend be backed by the most efficient qualified delivery for households with four active lines and completed ports?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained Coastal Collection orders?": {
+  "count": 2,
+  "example": "Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained Coastal Collection orders?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained eligible playsets?": {
+  "count": 2,
+  "example": "Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained eligible playsets?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Where would the next spend be backed by the most efficient qualified delivery for net fulfilled featured <BRAND> units?": {
+  "count": 2,
+  "example": "Where would the next spend be backed by the most efficient qualified delivery for net fulfilled featured Apple units?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Where would the next spend be backed by the most efficient qualified delivery for receipt-verified eligible in-store purchases?": {
+  "count": 2,
+  "example": "Where would the next spend be backed by the most efficient qualified delivery for receipt-verified eligible in-store purchases?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Where would the next spend be backed by the most efficient qualified delivery for retained Soundgear Clips orders?": {
+  "count": 2,
+  "example": "Where would the next spend be backed by the most efficient qualified delivery for retained Soundgear Clips orders?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Where would the next spend be backed by the most efficient qualified delivery for retained orders containing a featured Creme Bar?": {
+  "count": 2,
+  "example": "Where would the next spend be backed by the most efficient qualified delivery for retained orders containing a featured Creme Bar?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Where would the next spend be backed by the most efficient qualified delivery for unique confirmed AI factory guide downloads?": {
+  "count": 2,
+  "example": "Where would the next spend be backed by the most efficient qualified delivery for unique confirmed AI factory guide downloads?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Where would the next spend be backed by the most efficient qualified delivery for unique intended PDF downloads?": {
+  "count": 2,
+  "example": "Where would the next spend be backed by the most efficient qualified delivery for unique intended PDF downloads?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Where would the next spend be backed by the most efficient qualified delivery for verified eligible kit requests?": {
+  "count": 2,
+  "example": "Where would the next spend be backed by the most efficient qualified delivery for verified eligible kit requests?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Where would the next spend be backed by the most efficient qualified delivery for verified first published working projects?": {
+  "count": 2,
+  "example": "Where would the next spend be backed by the most efficient qualified delivery for verified first published working projects?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Where would the next spend be backed by the most efficient qualified delivery for verified first sandbox campaigns published?": {
+  "count": 2,
+  "example": "Where would the next spend be backed by the most efficient qualified delivery for verified first sandbox campaigns published?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which additional spend can we actually use for attended eligible Kangoo E-Tech test drives before the next operating cutoff?": {
+  "count": 2,
+  "example": "Which additional spend can we actually use for attended eligible Kangoo E-Tech test drives before the next operating cutoff?",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which additional spend can we actually use for eligible attributed first app opens before the next operating cutoff?": {
+  "count": 2,
+  "example": "Which additional spend can we actually use for eligible attributed first app opens before the next operating cutoff?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which additional spend can we actually use for first completed eligible trade-in estimates before the next operating cutoff?": {
+  "count": 2,
+  "example": "Which additional spend can we actually use for first completed eligible trade-in estimates before the next operating cutoff?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which additional spend can we actually use for first fulfilled orders before the next operating cutoff?": {
+  "count": 2,
+  "example": "Which additional spend can we actually use for first fulfilled orders before the next operating cutoff?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which additional spend can we actually use for first submitted reviews of passing agent changes before the next operating cutoff?": {
+  "count": 2,
+  "example": "Which additional spend can we actually use for first submitted reviews of passing agent changes before the next operating cutoff?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which additional spend can we actually use for first verified two-channel cross-posts before the next operating cutoff?": {
+  "count": 2,
+  "example": "Which additional spend can we actually use for first verified two-channel cross-posts before the next operating cutoff?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which additional spend can we actually use for fulfilled featured multipack orders before the next operating cutoff?": {
+  "count": 2,
+  "example": "Which additional spend can we actually use for fulfilled featured multipack orders before the next operating cutoff?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which additional spend can we actually use for fulfilled first app orders before the next operating cutoff?": {
+  "count": 2,
+  "example": "Which additional spend can we actually use for fulfilled first app orders before the next operating cutoff?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which additional spend can we actually use for net contribution from retained Coastal Collection orders before the next operating cutoff?": {
+  "count": 2,
+  "example": "Which additional spend can we actually use for net contribution from retained Coastal Collection orders before the next operating cutoff?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which additional spend can we actually use for net contribution from retained eligible playsets before the next operating cutoff?": {
+  "count": 2,
+  "example": "Which additional spend can we actually use for net contribution from retained eligible playsets before the next operating cutoff?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which additional spend can we actually use for net fulfilled featured <BRAND> units before the next operating cutoff?": {
+  "count": 2,
+  "example": "Which additional spend can we actually use for net fulfilled featured Apple units before the next operating cutoff?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which additional spend can we actually use for retained Fold8 switcher orders before the next operating cutoff?": {
+  "count": 2,
+  "example": "Which additional spend can we actually use for retained Fold8 switcher orders before the next operating cutoff?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which additional spend can we actually use for retained Soundgear Clips orders before the next operating cutoff?": {
+  "count": 2,
+  "example": "Which additional spend can we actually use for retained Soundgear Clips orders before the next operating cutoff?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which additional spend can we actually use for retained eligible Air Monarch IV orders before the next operating cutoff?": {
+  "count": 2,
+  "example": "Which additional spend can we actually use for retained eligible Air Monarch IV orders before the next operating cutoff?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which additional spend can we actually use for retained eligible case orders before the next operating cutoff?": {
+  "count": 2,
+  "example": "Which additional spend can we actually use for retained eligible case orders before the next operating cutoff?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which additional spend can we actually use for retained orders containing a featured Creme Bar before the next operating cutoff?": {
+  "count": 2,
+  "example": "Which additional spend can we actually use for retained orders containing a featured Creme Bar before the next operating cutoff?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which additional spend can we actually use for unique confirmed AI factory guide downloads before the next operating cutoff?": {
+  "count": 2,
+  "example": "Which additional spend can we actually use for unique confirmed AI factory guide downloads before the next operating cutoff?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which client spend still makes sense for confirmed free-gift claims?": {
+  "count": 2,
+  "example": "Which client spend still makes sense for confirmed free-gift claims?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which client spend still makes sense for first completed assigned test-mode checkouts?": {
+  "count": 2,
+  "example": "Which client spend still makes sense for first completed assigned test-mode checkouts?",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which client spend still makes sense for first fulfilled orders?": {
+  "count": 2,
+  "example": "Which client spend still makes sense for first fulfilled orders?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which client spend still makes sense for first paid delivered eligible app orders?": {
+  "count": 2,
+  "example": "Which client spend still makes sense for first paid delivered eligible app orders?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which client spend still makes sense for fulfilled paid featured-drink orders?": {
+  "count": 2,
+  "example": "Which client spend still makes sense for fulfilled paid featured-drink orders?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which client spend still makes sense for net fulfilled featured <BRAND> units?": {
+  "count": 2,
+  "example": "Which client spend still makes sense for net fulfilled featured Apple units?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which client spend still makes sense for retained Fold8 switcher orders?": {
+  "count": 2,
+  "example": "Which client spend still makes sense for retained Fold8 switcher orders?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which client spend still makes sense for retained Soundgear Clips orders?": {
+  "count": 2,
+  "example": "Which client spend still makes sense for retained Soundgear Clips orders?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which client spend still makes sense for retained eligible Air Monarch IV orders?": {
+  "count": 2,
+  "example": "Which client spend still makes sense for retained eligible Air Monarch IV orders?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which creative earns the next <USD> when the client is optimizing for attended eligible Kangoo E-Tech test drives and caps the dealer no-show rate at <PCT>?": {
+  "count": 2,
+  "example": "Which creative earns the next $155 when the client is optimizing for attended eligible Kangoo E-Tech test drives and caps the dealer no-show rate at 18%?",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which creative earns the next <USD> when the client is optimizing for attended qualified demos and caps the qualified demo no-show rate at <PCT>?": {
+  "count": 2,
+  "example": "Which creative earns the next $130 when the client is optimizing for attended qualified demos and caps the qualified demo no-show rate at 20%?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which creative earns the next <USD> when the client is optimizing for first completed assigned test-mode checkouts and caps the live-mode misrouting rate at <PCT>?": {
+  "count": 2,
+  "example": "Which creative earns the next $140 when the client is optimizing for first completed assigned test-mode checkouts and caps the live-mode misrouting rate at 2%?",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which creative earns the next <USD> when the client is optimizing for first completed eligible trade-in estimates and caps the invalid estimate rate at <PCT>?": {
+  "count": 2,
+  "example": "Which creative earns the next $155 when the client is optimizing for first completed eligible trade-in estimates and caps the invalid estimate rate at 8%?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which creative earns the next <USD> when the client is optimizing for first paid delivered eligible app orders and caps the first-order delivery failure rate at <PCT>?": {
+  "count": 2,
+  "example": "Which creative earns the next $120 when the client is optimizing for first paid delivered eligible app orders and caps the first-order delivery failure rate at 10%?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which creative earns the next <USD> when the client is optimizing for first submitted reviews of passing agent changes and caps the first exercise test failure rate at <PCT>?": {
+  "count": 2,
+  "example": "Which creative earns the next $125 when the client is optimizing for first submitted reviews of passing agent changes and caps the first exercise test failure rate at 12%?",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which creative earns the next <USD> when the client is optimizing for first verified assigned workflows after install and caps the workflow verification failure rate at <PCT>?": {
+  "count": 2,
+  "example": "Which creative earns the next $130 when the client is optimizing for first verified assigned workflows after install and caps the workflow verification failure rate at 12%?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which creative earns the next <USD> when the client is optimizing for fulfilled featured multipack orders and caps the stock-related cancellation rate at <PCT>?": {
+  "count": 2,
+  "example": "Which creative earns the next $145 when the client is optimizing for fulfilled featured multipack orders and caps the stock-related cancellation rate at 8%?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which creative earns the next <USD> when the client is optimizing for fulfilled first app orders and caps the seven-day uninstall rate at <PCT>?": {
+  "count": 2,
+  "example": "Which creative earns the next $130 when the client is optimizing for fulfilled first app orders and caps the seven-day uninstall rate at 10%?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which creative earns the next <USD> when the client is optimizing for fulfilled first grocery orders and caps the substitution rate at <PCT>?": {
+  "count": 2,
+  "example": "Which creative earns the next $160 when the client is optimizing for fulfilled first grocery orders and caps the substitution rate at 10%?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which creative earns the next <USD> when the client is optimizing for fulfilled paid featured-drink orders and caps the paid pickup cancellation rate at <PCT>?": {
+  "count": 2,
+  "example": "Which creative earns the next $135 when the client is optimizing for fulfilled paid featured-drink orders and caps the paid pickup cancellation rate at 8%?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which creative earns the next <USD> when the client is optimizing for net contribution from retained Coastal Collection orders and caps the Coastal Collection return rate at <PCT>?": {
+  "count": 2,
+  "example": "Which creative earns the next $155 when the client is optimizing for net contribution from retained Coastal Collection orders and caps the Coastal Collection return rate at 8%?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which creative earns the next <USD> when the client is optimizing for net contribution from retained eligible playsets and caps the late gift delivery rate at <PCT>?": {
+  "count": 2,
+  "example": "Which creative earns the next $125 when the client is optimizing for net contribution from retained eligible playsets and caps the late gift delivery rate at 8%?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which creative earns the next <USD> when the client is optimizing for net fulfilled featured <BRAND> units and caps the late gift fulfillment rate at <PCT>?": {
+  "count": 2,
+  "example": "Which creative earns the next $125 when the client is optimizing for net fulfilled featured Apple units and caps the late gift fulfillment rate at 6%?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which creative earns the next <USD> when the client is optimizing for receipt-verified eligible in-store purchases and caps the invalid campaign-code rate at <PCT>?": {
+  "count": 2,
+  "example": "Which creative earns the next $150 when the client is optimizing for receipt-verified eligible in-store purchases and caps the invalid campaign-code rate at 10%?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which creative earns the next <USD> when the client is optimizing for unique intended PDF downloads and caps the failed guide delivery rate at <PCT>?": {
+  "count": 2,
+  "example": "Which creative earns the next $140 when the client is optimizing for unique intended PDF downloads and caps the failed guide delivery rate at 8%?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which creative earns the next <USD> when the client is optimizing for verified first published working projects and caps the post-publish verification failure rate at <PCT>?": {
+  "count": 2,
+  "example": "Which creative earns the next $145 when the client is optimizing for verified first published working projects and caps the post-publish verification failure rate at 10%?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which creative earns the next <USD> when the client is optimizing for verified first sandbox campaigns published and caps the first sandbox publish failure rate at <PCT>?": {
+  "count": 2,
+  "example": "Which creative earns the next $120 when the client is optimizing for verified first sandbox campaigns published and caps the first sandbox publish failure rate at 10%?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which creative should get the money, and which reported counts support the plan?": {
+  "count": 2,
+  "example": "Which creative should get the money, and which reported counts support the plan?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which existing ad can we fund under the placement review, and what exactly should we keep visible?": {
+  "count": 20,
+  "example": "Which existing ad can we fund under the placement review, and what exactly should we keep visible?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which of the delivered <BRAND> cuts should run next, and what did the comparison actually establish?": {
+  "count": 2,
+  "example": "Which of the delivered Starbucks cuts should run next, and what did the comparison actually establish?",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which product should lead?": {
+  "count": 6,
+  "example": "Which product should lead?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which version can we buy, what did the completed trial establish, and how would you test a single creative edit next?": {
+  "count": 2,
+  "example": "Which version can we buy, what did the completed trial establish, and how would you test a single creative edit next?",
+  "family": "test",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Which version should we fund, where, and how much?": {
+  "count": 34,
+  "example": "Which version should we fund, where, and how much?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Would a delivery promise callout help late gift shoppers?": {
+  "count": 2,
+  "example": "Would a delivery promise callout help late gift shoppers?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Would explaining the first session more plainly improve verified opens?": {
+  "count": 2,
+  "example": "Would explaining the first session more plainly improve verified opens?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Would putting actual sku availability before the collection message help?": {
+  "count": 2,
+  "example": "Would putting actual sku availability before the collection message help?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ },
+ "Would showing the correct parlour name first reduce location errors?": {
+  "count": 2,
+  "example": "Would showing the correct parlour name first reduce location errors?",
+  "family": "open_ask",
+  "kind": "ask",
+  "status": "mapped"
+ }
+}

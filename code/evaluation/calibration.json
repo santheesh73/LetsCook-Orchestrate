@@ -1,0 +1,70 @@
+{
+ "calibration": {
+  "ask_coverage": {
+   "detected": 7,
+   "n": 7,
+   "false_alarm": 4,
+   "gold_n": 37,
+   "detection": 1.0,
+   "false_alarm_rate": 0.10810810810810811
+  },
+  "number_binding": {
+   "detected": 9,
+   "n": 11,
+   "false_alarm": 0,
+   "gold_n": 37,
+   "detection": 0.8181818181818182,
+   "false_alarm_rate": 0.0
+  },
+  "status_honesty": {
+   "detected": 2,
+   "n": 2,
+   "false_alarm": 0,
+   "gold_n": 37,
+   "detection": 1.0,
+   "false_alarm_rate": 0.0
+  },
+  "causal_overreach": {
+   "detected": 37,
+   "n": 37,
+   "false_alarm": 0,
+   "gold_n": 37,
+   "detection": 1.0,
+   "false_alarm_rate": 0.0
+  }
+ },
+ "pairwise": {
+  "ours": 2,
+  "worked": 33,
+  "tie": 2,
+  "split": {
+   "calculator_asks": {
+    "ours": 1,
+    "worked": 7,
+    "tie": 0
+   },
+   "other": {
+    "ours": 1,
+    "worked": 26,
+    "tie": 2
+   }
+  }
+ },
+ "pairwise_before_r22": {
+  "ours": 1,
+  "worked": 34,
+  "tie": 2,
+  "split": {
+   "calculator_asks": {
+    "ours": 0,
+    "worked": 7,
+    "tie": 1
+   },
+   "other": {
+    "ours": 1,
+    "worked": 27,
+    "tie": 1
+   }
+  }
+ }
+}
