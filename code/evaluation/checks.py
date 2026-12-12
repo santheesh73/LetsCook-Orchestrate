@@ -38,6 +38,10 @@ def shared_caps(case: dict) -> list[tuple[set, float]]:
     return [(set(re.findall(r"ad_\d+", m.group(1))), max(amts)[1])] if m and amts else []
 
 
+DIGESTS = json.loads((Path(__file__).resolve().parents[1] / "letscook" / "digests.json").read_text(encoding="utf-8")) \
+    if (Path(__file__).resolve().parents[1] / "letscook" / "digests.json").exists() else {}  # data file, no agent code imported
+
+
 class Raw:
     def __init__(self):
         self.c = {n: con(n) for n in ["ads", "case_scopes", "delivery_report", "outcome_reports",
@@ -244,11 +248,21 @@ def verify_case(raw: Raw, case: dict, rec: dict) -> tuple[str, list[str]]:
                 return f"{w // 60:02d}:{w % 60:02d}{fr}"
             if cr.get("reference") != f"{_ts(seg['segment_start_ms'])}–{_ts(seg['segment_end_ms'])}":
                 fails.append(f"creative reference {cr.get('reference')} does not match {sid} bounds")
+            m_ = re.search(r"The frame at \S+ shows: (.+?)(?: What |$)", cr.get("reason") or "")
+            if m_:
+                media = (raw.q("ads", "SELECT media_path FROM ads WHERE ad_id=?", cr.get("ad_variant_id")) or [{}])[0].get("media_path")
+                frames = DIGESTS.get(media or "", {}).get("frames", [])
+                if not any(f["timestamp_ms"] == seg["segment_start_ms"] and f["description"].strip() == m_.group(1).strip() for f in frames):
+                    fails.append(f"visual detail for {sid} is not in the digest at {seg['segment_start_ms']}ms")
         elif sid and sid.startswith("ad_"):
             ad = raw.q("ads", "SELECT * FROM ads WHERE ad_id=?", sid)
             ref = cr.get("reference") or ""
             if not ad:
                 fails.append(f"creative source {sid} not found")
+            elif cr.get("element") == "image" and "It shows " in (cr.get("reason") or ""):
+                d_ = DIGESTS.get(ref, {})
+                if not d_.get("objects") or not all(o in cr["reason"] for o in d_["objects"][:4]):
+                    fails.append(f"image detail for {sid} is not in the digest of {ref}")
             elif ref and ref not in ((ad[0]["ad_copy"] or "") + " " + (ad[0]["cta"] or "") + " " + (ad[0]["media_path"] or "")):
                 fails.append(f"creative reference is not text of {sid}")
     from asks import check as ask_check

@@ -1,4 +1,4 @@
-"""Single adapter for all model calls: temp 0, JSON-schema responses, content-addressed cache, retries, usage log."""
+"""Single adapter for all model calls: default temperature (the sol models reject 0; replay is exact via the cache), JSON-schema responses, content-addressed cache, retries, usage log."""
 from __future__ import annotations
 
 import hashlib
@@ -15,13 +15,41 @@ class NoKey(RuntimeError):
     """Raised when no OPENAI_API_KEY is configured; callers fall back to the regex scanner."""
 
 
+class BudgetExceeded(RuntimeError):
+    """Raised before a call that could push total spend past LLM_BUDGET_USD (default $30 of the $100 project credit)."""
+
+
+# Prices are pessimistic placeholders until the user confirms real ones (set PRICE_IN_PER_M / PRICE_OUT_PER_M).
+def prices() -> tuple[float, float]:
+    return float(os.environ.get("PRICE_IN_PER_M") or 10.0), float(os.environ.get("PRICE_OUT_PER_M") or 40.0)
+
+
+def spent_usd() -> float:
+    if not USAGE.exists():
+        return 0.0
+    pin, pout = prices()
+    tot = 0.0
+    for line in USAGE.read_text(encoding="utf-8").splitlines():
+        r = json.loads(line)
+        tot += r["input_tokens"] * pin / 1e6 + r["output_tokens"] * pout / 1e6
+    return tot
+
+
+def check_budget(est_in: int = 3000, est_out: int = 1500) -> None:
+    pin, pout = prices()
+    cap = float(os.environ.get("LLM_BUDGET_USD") or 30.0)
+    if spent_usd() + est_in * pin / 1e6 + est_out * pout / 1e6 > cap:
+        raise BudgetExceeded(f"LLM budget ${cap:.2f} would be exceeded (spent ${spent_usd():.4f})")
+
+
 def cache_key(*parts: str) -> str:
     return hashlib.sha256("\x1f".join(parts).encode()).hexdigest()
 
 
-def call_json(system: str, user: str, schema: dict, model: str, *, client=None, version: str = "v1") -> dict:
+def call_json(system: str, user, schema: dict, model: str, *, client=None, version: str = "v1", cache_extra: str = "",
+              max_out: int = 1500) -> dict:
     """Return parsed JSON. Cached by sha256(system,user,schema,model,version)."""
-    key = cache_key(system, user, json.dumps(schema, sort_keys=True), model, version)
+    key = cache_key(system, user if isinstance(user, str) else json.dumps(user, sort_keys=True), json.dumps(schema, sort_keys=True), model, version, cache_extra)
     path = CACHE / f"{key}.json"
     if path.exists():
         _log(model, 0, 0, True, 0, 0.0)
@@ -31,13 +59,15 @@ def call_json(system: str, user: str, schema: dict, model: str, *, client=None, 
             raise NoKey("OPENAI_API_KEY not set")
         from openai import OpenAI
         client = OpenAI()
+    check_budget(est_out=max_out)
     retries = int(os.environ.get("MAX_RETRIES", "2"))
     parse_retry = True
     for attempt in range(retries + 1):
         t0 = time.time()
         try:
             resp = client.chat.completions.create(
-                model=model, temperature=0,
+                model=model, max_completion_tokens=max_out,  # these models accept only the default temperature; determinism comes from the cache
+                
                 messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
                 response_format={"type": "json_schema",
                                  "json_schema": {"name": "out", "schema": schema, "strict": True}})

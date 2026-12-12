@@ -1,6 +1,8 @@
 """Agent: request -> evidence -> metrics -> gates -> plan -> Row (numbers computed by code only)."""
 from __future__ import annotations
 
+import os
+
 from . import blocks as B
 from . import metrics as M
 from . import planner as P
@@ -23,6 +25,7 @@ from .scanner import scan
 from .tolerance import parse as parse_tolerance
 from .tolerance import sentence as tolerance_sentence
 from .types import Row
+from .wording import refine
 
 
 def _contribution(cell) -> float | None:
@@ -219,6 +222,9 @@ class Agent:
             recs, vrefs = video_recommendation(self.ev, case, cand_ads)
             row.creative_recommendations += recs
             refs += vrefs
+            if os.environ.get("LETSCOOK_WORDING", "1") == "1":
+                for c_ in row.creative_recommendations:
+                    c_["reason"] = reword_reason(c_.get("reason"))
         tol = parse_tolerance(case) if not hard else None
         if tol and not tol["ok"]:  # worst case misses the limit: do not spend
             plan, row.allocations = [], []
@@ -291,3 +297,14 @@ class Agent:
         return (f"Funded {funded} for {case['objective']} within the {case['secondary_metric']} "
                 f"{case['secondary_operator']} {case['secondary_limit_pct']}% limit using evidence "
                 f"available by {case['as_of']}; ${row.unallocated_budget_usd} is left unallocated.")
+
+
+def reword_reason(reason: str | None) -> str | None:
+    """LLM rewords only the statistics sentence; the digest-quoted sentence stays verbatim (the verifier checks it)."""
+    if not reason:
+        return reason
+    for marker in (" The frame at ", " It shows ", " What the shot"):
+        i = reason.find(marker)
+        if i > 0:
+            return refine(reason[:i]) + reason[i:]
+    return reason

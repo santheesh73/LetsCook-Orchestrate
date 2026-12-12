@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 
+from . import digests
 from .evidence import Evidence
 
 VIDEO_ASK = re.compile(r"video|opening|timestamp|first (?:second|shot)|segment|hook|cut\b", re.I)
@@ -33,11 +34,15 @@ def video_recommendation(ev: Evidence, case: dict, ad_ids: list[str]) -> tuple[l
             continue
         best = max(later, key=per)
         ref = f"{ts(best['segment_start_ms'])}–{ts(best['segment_end_ms'])}"
+        media = (ev.db.q("SELECT media_path FROM ads WHERE ad_id=?", ad) or [{}])[0].get("media_path")
+        seen = digests.frame_detail(media, best["segment_start_ms"])
+        look = (f'The frame at {ts(best["segment_start_ms"])} shows: {seen}' if seen
+                else "What the shot shows needs the frame review (no digest for this asset).")
         rec = {"ad_variant_id": ad, "element": "video opening", "reference": ref,
                "proposed_change": f"Open with the footage shown at {ref} instead of the current opening.",
                "reason": (f"That segment drew {best['cta_clicks']} CTA clicks from {best['playbacks_at_start']} playbacks "
                           f"({per(best):.2f} per 100) versus {per(first):.2f} per 100 in the current opening. "
-                          f"What the shot shows needs the frame review (vision digest pending)."),
+                          f"{look}"),
                "source_id": best["segment_report_id"]}
         return [rec], [{"source_id": best["segment_report_id"], "detail": f"CTA clicks per 100 playbacks for {ref} of {ad}."},
                        {"source_id": first["segment_report_id"], "detail": f"Opening segment baseline for {ad}."}]
@@ -93,10 +98,12 @@ def copy_recommendation(ev: Evidence, ad_id: str | None, element: str, question:
         path = ad[0]["media_path"] if ad else ""
         if not path:
             return [], []
+        seen = digests.image_detail(path)
         rec = {"ad_variant_id": ad_id, "element": "image", "reference": path,
                "proposed_change": "Test one edited version of this image; keep copy, offer and audience unchanged.",
-               "reason": "The image file is the asset the test would change; the visual detail needs the frame review "
-                         "(vision digest pending).", "source_id": ad_id}
+               "reason": ("The image file is the asset the test would change. It shows " + seen if seen else
+                          "The image file is the asset the test would change; no digest exists for it."),
+               "source_id": ad_id}
         return [rec], [{"source_id": ad_id, "detail": f"Creative asset {path}."}]
     line = (pick_sentence(ad[0]["ad_copy"] or "", question) if element == "copy wording" else ad[0]["cta"]) if ad else None
     if not line:
