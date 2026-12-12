@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 
 from . import calculators as C
-from . import digests
+from . import media
 from . import metrics as M
 from .evidence import Evidence
 from .planner import num
@@ -199,10 +199,10 @@ def ad_element(ad: dict | None) -> tuple[str, str]:
     Labels use the worked proposals' vocabulary (opening shot, image, copy wording). Falls back to ("creative element", "")."""
     path = (ad or {}).get("media_path") or ""
     if path.endswith(".mp4"):
-        seen = digests.frame_detail(path, 0)
+        seen = media.frame_detail(path, 0)
         return "opening shot", (_clip(seen.split(". ")[0], 80) if seen else "")
     if path.endswith(".jpg"):
-        d = digests.load().get(path) or {}
+        d = media.load().get(path) or {}
         return "image", (_clip(d["objects"][0], 70) if d.get("objects") else "")
     if (ad or {}).get("ad_copy"):
         return "copy wording", _clip(ad["ad_copy"].split(". ")[0], 80)

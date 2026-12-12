@@ -21,8 +21,9 @@ def test_flags_and_per_case_trace(tmp_path):
     out = tmp_path / "o.csv"
     tr = tmp_path / "traces"
     rc = lc_main.main(["--sample", "--offline", "--limit", "3", "--out", str(out), "--trace-dir", str(tr),
-                       "--flags", str(tmp_path / "flags.csv")])
+                       "--flags", str(tmp_path / "flags.csv"), "--unread", str(tmp_path / "unread.csv")])
     assert rc == 0
+    assert (tmp_path / "unread.csv").read_text().splitlines()[0] == "file,reason"
     rows = list(csv.DictReader(open(out, encoding="utf-8")))
     assert len(rows) == 3
     for r in rows:

@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from letscook import flags, llm  # noqa: E402
+from letscook import flags, llm, media  # noqa: E402
 from letscook.agent import Agent  # noqa: E402
 from letscook.fingerprint import run_fingerprint  # noqa: E402
 from letscook.types import Row  # noqa: E402
@@ -43,6 +43,7 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--trace-dir", type=Path, default=CODE / "traces")
     ap.add_argument("--flags", type=Path, default=CODE / "evaluation" / "flags.csv")
+    ap.add_argument("--unread", type=Path, default=CODE / "evaluation" / "unread.csv")
     return ap.parse_args(argv)
 
 
@@ -131,6 +132,7 @@ def main(argv: list[str] | None = None) -> int:
     llm.set_offline(args.offline)
     llm.set_no_cache(args.no_cache)
     flags.reset()
+    media.reset_unread()
     cases = load_cases(args)
     try:
         rows = run_cases(cases, args)
@@ -141,8 +143,9 @@ def main(argv: list[str] | None = None) -> int:
     write_csv(rows, out)
     write_traces(rows, args)
     flags.write(args.flags)
+    media.write_unread(args.unread)
     failed = sum(r.execution_status == "failed" for r in rows)
-    print(f"wrote {out} rows={len(rows)} failed={failed} flags={len(flags.rows())}")
+    print(f"wrote {out} rows={len(rows)} failed={failed} flags={len(flags.rows())} unread={len(media.unread_rows())}")
     return 1 if failed else 0
 
 

@@ -1,9 +1,9 @@
-"""Creative Module (deterministic part): video-segment evidence. Vision digests need an API key (pending)."""
+"""Creative Module (deterministic part): video-segment evidence. Vision digests come from media.py."""
 from __future__ import annotations
 
 import re
 
-from . import digests
+from . import media
 from .evidence import Evidence
 
 VIDEO_ASK = re.compile(r"video|opening|timestamp|first (?:second|shot)|segment|hook|cut\b", re.I)
@@ -31,8 +31,8 @@ def video_recommendation(ev: Evidence, case: dict, ad_ids: list[str]) -> tuple[l
             continue
         best = max(later, key=per)
         ref = f"{ts(best['segment_start_ms'])}–{ts(best['segment_end_ms'])}"
-        media = (ev.tools.ad(ad) or {}).get("media_path")
-        seen = digests.frame_detail(media, best["segment_start_ms"])
+        media_path = (ev.tools.ad(ad) or {}).get("media_path")
+        seen = media.frame_detail(media_path, best["segment_start_ms"])
         look = (f'The frame at {ts(best["segment_start_ms"])} shows: {seen}' if seen
                 else "What the shot shows needs the frame review (no digest for this asset).")
         rec = {"ad_variant_id": ad, "element": "video opening", "reference": ref,
@@ -95,7 +95,7 @@ def copy_recommendation(ev: Evidence, ad_id: str | None, element: str, question:
         path = ad[0]["media_path"] if ad else ""
         if not path:
             return [], []
-        seen = digests.image_detail(path)
+        seen = media.image_detail(path)
         rec = {"ad_variant_id": ad_id, "element": "image", "reference": path,
                "proposed_change": "Test one edited version of this image; keep copy, offer and audience unchanged.",
                "reason": ("The image file is the asset the test would change. It shows " + seen if seen else
