@@ -70,8 +70,7 @@ checks (no new numbers, IDs and quotes kept, no causal words, no status upgrade)
 The models used (`OPENAI_MODEL_TEXT` = gpt-6.1-sol, `OPENAI_MODEL_VISION_JUDGE` = gpt-6.2-sol) reject temperature 0,
 so exact replay comes from the content-addressed cache in `cache/` (shipped in `code.zip`): with the cache present a
 run makes zero paid calls and, with or without a key, gives a byte-identical `output.csv`. Every call is logged to
-`traces/llm_usage.jsonl`; `evaluation/usage_report.md` totals them (about $9.3 for the whole project at pessimistic
-placeholder prices; real prices were not confirmed). A hard cap (`LLM_BUDGET_USD`, default $30) stops further calls.
+`traces/llm_usage.jsonl`; `evaluation/usage_report.md` totals them (about $2.1 for the whole project at the confirmed standard rates of $2.00 in / $10.00 out per 1M tokens). A hard cap (`LLM_BUDGET_USD`, default $30) stops further calls.
 Copy `config.example.env` to `.env` for local settings; never commit keys.
 
 The AI judge (`evaluation/judge.py`, `ai_eval.md`) is advisory: it failed calibration on every dimension, so the

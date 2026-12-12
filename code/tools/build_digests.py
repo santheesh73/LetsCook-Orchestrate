@@ -116,7 +116,7 @@ def main() -> int:
             digests[rel] = {"sha256": sha, "kind": "video", "frames": d["frames"]}
         OUT.write_text(json.dumps(digests, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
         print(rel, f"spent=${llm.spent_usd():.4f}")
-    print(len(digests), "digests; spent $%.4f (pessimistic prices)" % llm.spent_usd())
+    print(len(digests), "digests; spent $%.4f" % llm.spent_usd())
     return 0
 
 

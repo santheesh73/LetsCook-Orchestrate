@@ -19,9 +19,9 @@ class BudgetExceeded(RuntimeError):
     """Raised before a call that could push total spend past LLM_BUDGET_USD (default $30 of the $100 project credit)."""
 
 
-# Prices are pessimistic placeholders until the user confirms real ones (set PRICE_IN_PER_M / PRICE_OUT_PER_M).
+# Standard rates confirmed by the user for gpt-6.1-sol and gpt-6.2-sol: $2.00 / $10.00 per 1M tokens (override with env).
 def prices() -> tuple[float, float]:
-    return float(os.environ.get("PRICE_IN_PER_M") or 10.0), float(os.environ.get("PRICE_OUT_PER_M") or 40.0)
+    return float(os.environ.get("PRICE_IN_PER_M") or 2.0), float(os.environ.get("PRICE_OUT_PER_M") or 10.0)
 
 
 def spent_usd() -> float:

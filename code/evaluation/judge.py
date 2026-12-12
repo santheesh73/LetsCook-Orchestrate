@@ -113,7 +113,7 @@ def main() -> int:
         res = {c: score(req[c], out[c]) for c in pick}
         (ROOT / "code" / "evaluation" / "judge_scored.json").write_text(json.dumps(res, indent=1, sort_keys=True), encoding="utf-8")
         print({d: round(sum(r[d] for r in res.values()) / len(res), 2) for d in DIMS})
-    print(f"spent ${llm.spent_usd():.2f} (pessimistic prices)")
+    print(f"spent ${llm.spent_usd():.2f}")
     return 0
 
 

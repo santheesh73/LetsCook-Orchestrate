@@ -8,9 +8,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 EV = ROOT / "code" / "evaluation"
-pin = float(os.environ.get("PRICE_IN_PER_M") or 10.0)
-pout = float(os.environ.get("PRICE_OUT_PER_M") or 40.0)
-confirmed = bool(os.environ.get("PRICE_IN_PER_M") and os.environ.get("PRICE_OUT_PER_M"))
+pin = float(os.environ.get("PRICE_IN_PER_M") or 2.0)
+pout = float(os.environ.get("PRICE_OUT_PER_M") or 10.0)
+confirmed = True  # standard rates confirmed by the user: $2.00 in / $10.00 out per 1M tokens (gpt-6.1-sol and gpt-6.2-sol)
 
 
 def usage() -> None:
@@ -25,7 +25,7 @@ def usage() -> None:
         m["retries"] += c["retries"]
     lines = ["# Usage report", "", f"Source: `code/traces/llm_usage.jsonl` ({len(calls)} logged calls).",
              f"Prices: ${pin}/M input, ${pout}/M output. "
-             + ("Confirmed by the user." if confirmed else "**Not confirmed: pessimistic placeholders, so the cost below is an upper bound.**"),
+             + ("Standard rates confirmed by the user. Cached-input discounts are not applied, so the cost is a slight upper bound." if confirmed else "Not confirmed."),
              "", "| model | calls | cache hits | tokens in | tokens out | retries | cost USD |", "|---|---|---|---|---|---|---|"]
     tot = 0.0
     for k, m in sorted(by.items()):
