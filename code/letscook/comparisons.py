@@ -48,10 +48,7 @@ DEFAULT_FIXED = ["audience", "placement", "offer", "CTA", "spend per arm"]
 
 
 def ab_tests_for(ev: Evidence, case: dict) -> dict[str, list[dict]]:
-    rows = ev.db.q(
-        "SELECT a.* FROM ab_tests a JOIN delivery_report d ON d.delivery_id=a.delivery_id "
-        "JOIN case_scopes s ON s.scope_id=d.scope_id WHERE s.case_id=? AND a.reported_on<=? "
-        "ORDER BY a.comparison_id, a.arm_id", case["case_id"], case["as_of"])
+    rows = ev.tools.ab_tests(case["case_id"], case["as_of"])
     out: dict[str, list[dict]] = {}
     for r in rows:
         out.setdefault(r["comparison_id"], []).append(r)
@@ -62,7 +59,10 @@ def _arm_stats(ev: Evidence, case: dict, rows: list[dict]):
     spend = 0.0
     outs, num_, den, pending, refs = 0, 0, 0, [], []
     for r in rows:
-        d = ev.db.q("SELECT * FROM delivery_report WHERE delivery_id=? ORDER BY delivery_id", r["delivery_id"])[0]
+        d = ev.tools.delivery(r["delivery_id"])
+        if d is None:  # not visible by the cutoff: pending, never zero
+            pending += [f"outcomes for {r['delivery_id']}", f"{case['secondary_metric']} for {r['delivery_id']}"]
+            continue
         cnt, osrc, ost, _ = ev.resolve_outcome(d["delivery_id"], case["success_event"], case["as_of"])
         n, de, ssrc, sst = ev.resolve_secondary(d["delivery_id"], case["secondary_metric"], case["as_of"])
         spend += d["spend_usd"]
@@ -102,9 +102,10 @@ def _lang_info(ev: Evidence, arms: dict[str, list[dict]]) -> dict | None:
     """Catalog copy script per arm and the audience language setting of its scope."""
     info = {}
     for arm, rs in arms.items():
-        d = ev.db.q("SELECT d.ad_id, s.language FROM delivery_report d JOIN case_scopes s ON s.scope_id=d.scope_id "
-                    "WHERE d.delivery_id=?", rs[0]["delivery_id"])[0]
-        copy = (ev.db.q("SELECT ad_copy FROM ads WHERE ad_id=?", d["ad_id"]) or [{"ad_copy": ""}])[0]["ad_copy"]
+        d = ev.tools.delivery_language(rs[0]["delivery_id"])
+        if d is None:
+            continue
+        copy = (ev.tools.ad(d["ad_id"]) or {"ad_copy": ""})["ad_copy"]
         info[arm] = {"script": script_of(copy), "scope_lang": d["language"] or ""}
     if len({v["script"] for v in info.values()}) < 2:
         return None

@@ -21,10 +21,7 @@ def video_recommendation(ev: Evidence, case: dict, ad_ids: list[str]) -> tuple[l
     if not VIDEO_ASK.search(case["question"]):
         return [], []
     for ad in ad_ids:
-        segs = ev.db.q(
-            "SELECT v.* FROM video_segment_metrics v JOIN delivery_report d ON d.delivery_id=v.delivery_id "
-            "JOIN case_scopes s ON s.scope_id=d.scope_id WHERE s.case_id=? AND d.ad_id=? AND v.reported_on<=? "
-            "ORDER BY v.delivery_id, v.segment_start_ms", case["case_id"], ad, case["as_of"])
+        segs = ev.tools.video_segments(case["case_id"], ad, case["as_of"])
         if len(segs) < 2:
             continue
         first = segs[0]
@@ -34,7 +31,7 @@ def video_recommendation(ev: Evidence, case: dict, ad_ids: list[str]) -> tuple[l
             continue
         best = max(later, key=per)
         ref = f"{ts(best['segment_start_ms'])}–{ts(best['segment_end_ms'])}"
-        media = (ev.db.q("SELECT media_path FROM ads WHERE ad_id=?", ad) or [{}])[0].get("media_path")
+        media = (ev.tools.ad(ad) or {}).get("media_path")
         seen = digests.frame_detail(media, best["segment_start_ms"])
         look = (f'The frame at {ts(best["segment_start_ms"])} shows: {seen}' if seen
                 else "What the shot shows needs the frame review (no digest for this asset).")
@@ -93,7 +90,7 @@ def copy_recommendation(ev: Evidence, ad_id: str | None, element: str, question:
     """Cite the exact line of copy or CTA the test would edit (no invented wording)."""
     if not ad_id or element not in ("copy wording", "CTA label", "image"):
         return [], []
-    ad = ev.db.q("SELECT * FROM ads WHERE ad_id=?", ad_id)
+    ad = [a for a in [ev.tools.ad(ad_id)] if a]
     if element == "image":
         path = ad[0]["media_path"] if ad else ""
         if not path:
@@ -150,14 +147,12 @@ def peer_idea(copy: str, cta: str | None) -> tuple[str, str]:
 
 def peer_comparability(ev: Evidence, case: dict, peer: dict, ref_delivery: str | None) -> tuple[bool, str]:
     """Benchmark only if goal, audience, market/placement and window all match (each stated with its reason)."""
-    q = ("SELECT d.delivery_id, d.delivery_date, s.* FROM delivery_report d JOIN case_scopes s ON s.scope_id=d.scope_id "
-         "WHERE d.ad_id=? " + ("AND d.delivery_id=? " if ref_delivery else "") + "ORDER BY d.delivery_date, d.delivery_id LIMIT 1")
-    pd = ev.db.q(q, *([peer["ad_id"], ref_delivery] if ref_delivery else [peer["ad_id"]]))
-    mine = ev.db.q("SELECT * FROM case_scopes WHERE case_id=? AND eligible=1 ORDER BY scope_id", case["case_id"])
+    pd = [d for d in [ev.tools.peer_delivery(peer["ad_id"], ref_delivery)] if d]
+    mine = [s for s in ev.tools.scopes(case["case_id"]) if s["eligible"] == 1]
     if not pd or not mine:
         return False, "no delivery record ties the peer to a client scope, so goal, audience and window cannot be matched"
     p = pd[0]
-    goal_rows = ev.db.q("SELECT 1 FROM outcome_reports WHERE delivery_id=? AND event=? LIMIT 1", p["delivery_id"], case["success_event"])
+    goal_rows = ev.tools.goal_reported(p["delivery_id"], case["success_event"])
     checks = {
         "goal": (bool(goal_rows), "its reported outcome is the same event as the client's" if goal_rows else
                  f"it does not report the client's goal event ({case['success_event'].replace('_', ' ')})"),
@@ -167,8 +162,8 @@ def peer_comparability(ev: Evidence, case: dict, peer: dict, ref_delivery: str |
         "placement": (any(m["channel"] == p["channel"] and m["platform"] == p["platform"] for m in mine),
                       "its platform and channel match a client scope" if any(m["channel"] == p["channel"] and m["platform"] == p["platform"] for m in mine)
                       else f"its placement ({p['platform']} {p['channel']}) differs from the client scopes"),
-        "window": (p["delivery_date"] <= case["as_of"],
-                   "its delivery window ends on or before the cutoff" if p["delivery_date"] <= case["as_of"]
+        "window": (not p["after_cutoff"],
+                   "its delivery window ends on or before the cutoff" if not p["after_cutoff"]
                    else "its delivery is dated after the cutoff"),
     }
     ok = all(v[0] for v in checks.values())
@@ -182,15 +177,13 @@ def peer_recommendation(ev: Evidence, case: dict) -> tuple[list[dict], list[dict
     dels = re.findall(r"delivery_\d+", case["question"])
     peers, ref_delivery = [], None
     for d in dels:
-        peers = ev.db.q("SELECT a.* FROM ads a JOIN delivery_report d ON d.ad_id=a.ad_id WHERE a.ad_source='peer' AND d.delivery_id=? "
-                        "ORDER BY a.ad_id", d)
+        peers = ev.tools.peer_ads(delivery_id=d)
         if peers:
             ref_delivery = d
             break
     if not peers:
-        brand = next((b["brand"] for b in ev.db.q("SELECT DISTINCT brand FROM ads WHERE ad_source='peer' ORDER BY brand")
-                      if b["brand"] and b["brand"].lower() in case["question"].lower()), None)
-        peers = ev.db.q("SELECT * FROM ads WHERE ad_source='peer' AND brand=? ORDER BY ad_id LIMIT 1", brand) if brand else []
+        brand = next((b for b in ev.tools.peer_brands() if b and b.lower() in case["question"].lower()), None)
+        peers = ev.tools.peer_ads(brand=brand) if brand else []
     if not peers or not (peers[0]["ad_copy"] or "").strip():
         return [], []
     peer = peers[0]
@@ -229,8 +222,8 @@ def testable_sentence(case: dict, ad: str, scope: str, ci: dict, funded_amount) 
 def brief_recommendation(ev: Evidence, case: dict, base_ad: str | None) -> tuple[list[dict], list[dict]]:
     if not BRIEF_ASK.search(case["question"]):
         return [], []
-    sc = ev.db.q("SELECT * FROM case_scopes WHERE case_id=? AND eligible=1 ORDER BY scope_id LIMIT 1", case["case_id"])
-    ad = ev.db.q("SELECT * FROM ads WHERE ad_id=?", base_ad) if base_ad else []
+    sc = [s for s in ev.tools.scopes(case["case_id"]) if s["eligible"] == 1][:1]
+    ad = [a for a in [ev.tools.ad(base_ad)] if a]
     if not sc or not ad:
         return [], []
     s, a = sc[0], ad[0]

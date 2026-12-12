@@ -26,6 +26,7 @@ from .renderer import render, test_sentences
 from .scanner import scan
 from .tolerance import parse as parse_tolerance
 from .tolerance import sentence as tolerance_sentence
+from .tools import Tools
 from .types import Row
 from .wording import refine
 
@@ -102,12 +103,15 @@ def _plan_item(c, st, cap, unit, net, objective, op, limit) -> dict:
 
 class Agent:
     def __init__(self, db: DB | None = None):
-        self.db = db or DB()
-        self.ev = Evidence(self.db)
+        self.db = db or DB()  # raw handle kept for the offline evaluators that mutate a copy; decisions read via self.tools only
+        self.tools = Tools(self.db)
+        self.ev = Evidence(self.tools)
 
     def solve(self, case: dict) -> Row:
         try:
+            self.tools.begin(case)  # binds the cutoff and starts this case's opened-records ledger
             row = self._solve(case)
+            row.opened_records = list(self.tools.ledger)
             canonicalize(row)
             return row
         except Exception as exc:  # technical failure, never a business decision
@@ -271,7 +275,7 @@ class Agent:
         return False, f"No follow-up test is recommended for {cond['ad']}: {why}.", None
 
     def _propose(self, case, row, refs, test_ad):
-        ad_rows = self.ev.db.q("SELECT * FROM ads WHERE ad_id=?", test_ad) if test_ad else []
+        ad_rows = [a for a in [self.tools.ad(test_ad)] if a]
         prop = proposed(case, test_ad, row.allocations, float(case["budget_usd"]), ad_rows[0] if ad_rows else None)
         row.comparisons.append(prop)
         generic = not any(re.search(rx_, case["question"], re.I) for rx_, _ in ELEMENTS)
@@ -322,7 +326,7 @@ class Agent:
 
     def _names(self, case) -> dict:
         return {s['scope_id']: (s.get('region') or s.get('country') or s['scope_id'])
-                for s in self.db.q('SELECT scope_id, region, country FROM case_scopes WHERE case_id=? ORDER BY scope_id', case['case_id'])}
+                for s in self.tools.scopes(case['case_id'])}
 
     @staticmethod
     def _extra_sentences(row) -> list[str]:

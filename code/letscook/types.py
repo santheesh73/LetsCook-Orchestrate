@@ -73,6 +73,7 @@ class Row:
     cap_notes: list = field(default_factory=list)  # internal: cells bounded only by the budget
     decision_reason: str = ""             # "", no_feasible_allocation:gates | no_feasible_allocation:objective
     claims: list = field(default_factory=list)  # internal ledger, not written to the CSV
+    opened_records: list = field(default_factory=list)  # internal opened-records ledger (tools.py), written to the case trace
 
     def asdict(self) -> dict:
         return asdict(self)

@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from .db import DB
+from .tools import Tools, as_tools
 
 EXCLUDED_DEFS = ("operational dashboard export", "dashboard placeholder")
 SIGNED_DEF_PREFIXES = ("signed", "final", "reconciled")
@@ -56,13 +57,11 @@ class Cell:
 
 
 class Evidence:
-    def __init__(self, db: DB):
-        self.db = db
+    def __init__(self, db: DB | Tools):
+        self.tools = as_tools(db)
 
     def resolve_outcome(self, delivery_id: str, event: str, as_of: str):
-        rows = self.db.q(
-            "SELECT * FROM outcome_reports WHERE delivery_id=? AND event=? AND stage='outcome' "
-            "AND reported_on<=? ORDER BY reported_on, report_id", delivery_id, event, as_of)
+        rows = self.tools.outcome_reports(delivery_id, event, as_of)
         usable, trace = [], []
         for r in rows:
             t = outcome_tier(r["measurement_definition"])
@@ -78,9 +77,7 @@ class Evidence:
         return sel["count"], sel["report_id"], ("pending" if sel["count"] is None else "confirmed"), trace
 
     def resolve_secondary(self, delivery_id: str, metric: str, as_of: str):
-        rows = self.db.q(
-            "SELECT * FROM secondary_reports WHERE delivery_id=? AND metric=? AND reported_on<=? "
-            "ORDER BY reported_on, report_id", delivery_id, metric, as_of)
+        rows = self.tools.secondary_reports(delivery_id, metric, as_of)
         if not rows:
             return None, None, None, "missing"
         r = rows[-1]
@@ -91,10 +88,10 @@ class Evidence:
         return r["numerator"], r["denominator"], r["report_id"], "confirmed"
 
     def resolve_limit(self, scope_id: str, ad_id: str, as_of: str):
-        rows = self.db.q("SELECT * FROM ad_limits WHERE scope_id=? AND ad_id=? ORDER BY reported_on, effective_on, limit_id", scope_id, ad_id)
+        rows = self.tools.ad_limits(scope_id, ad_id, as_of)
         usable, trace = [], []
         for r in rows:
-            if r["effective_on"] > as_of or r["reported_on"] > as_of:
+            if r.get("not_yet_in_force"):
                 trace.append({"limit": r["limit_id"], "excluded": "not yet in force"})
                 continue
             t = limit_tier(r["reason"])
@@ -111,13 +108,11 @@ class Evidence:
 
     def cells(self, case: dict) -> list[Cell]:
         as_of, event, metric = case["as_of"], case["success_event"], case["secondary_metric"]
-        scopes = self.db.q("SELECT * FROM case_scopes WHERE case_id=? ORDER BY scope_id", case["case_id"])
+        self.tools.ensure(case)
+        scopes = self.tools.scopes(case["case_id"])
         out = []
         for sc in scopes:
-            dels = self.db.q(
-                "SELECT d.* FROM delivery_report d JOIN ads a ON a.ad_id=d.ad_id "
-                "WHERE d.scope_id=? AND d.delivery_date<=? AND a.campaign_id=? AND a.ad_source='campaign' "
-                "ORDER BY d.ad_id, d.delivery_id", sc["scope_id"], as_of, case["campaign_id"])
+            dels = self.tools.deliveries(sc["scope_id"], case["campaign_id"], as_of)
             by_ad: dict[str, list[Delivery]] = {}
             for d in dels:
                 cnt, osrc, ost, otr = self.resolve_outcome(d["delivery_id"], event, as_of)
