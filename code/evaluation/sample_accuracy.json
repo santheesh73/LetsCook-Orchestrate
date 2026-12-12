@@ -1,0 +1,3736 @@
+{
+ "exact_totals": {
+  "allocations (whole set)": [
+   37,
+   37
+  ],
+  "unallocated_budget_usd": [
+   37,
+   37
+  ],
+  "metric entry present": [
+   270,
+   270
+  ],
+  "metric primary (value, unit, status)": [
+   270,
+   270
+  ],
+  "metric secondary (value, status, meets_limit)": [
+   270,
+   270
+  ],
+  "no extra metric entries": [
+   37,
+   37
+  ],
+  "comparison count": [
+   37,
+   37
+  ],
+  "comparison present (status + id)": [
+   9,
+   9
+  ],
+  "analyzed arms": [
+   2,
+   2
+  ],
+  "one varied element": [
+   8,
+   9
+  ],
+  "decision_rule present": [
+   7,
+   7
+  ],
+  "creative count": [
+   35,
+   37
+  ],
+  "creative ad_variant_id": [
+   7,
+   7
+  ],
+  "creative element (exact label)": [
+   2,
+   7
+  ],
+  "creative reference (exact)": [
+   4,
+   5
+  ],
+  "worked-plan citation also cited by us (recall)": [
+   631,
+   752
+  ],
+  "metric spend_usd": [
+   266,
+   266
+  ],
+  "metric qualifying_outcomes": [
+   266,
+   266
+  ],
+  "test estimated_cost_usd": [
+   2,
+   2
+  ],
+  "test available_for_test_usd": [
+   2,
+   2
+  ],
+  "test fits_budget": [
+   2,
+   2
+  ]
+ },
+ "exact_per_case": {
+  "case_01": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    4,
+    4
+   ],
+   "metric primary (value, unit, status)": [
+    4,
+    4
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    4,
+    4
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "comparison present (status + id)": [
+    2,
+    2
+   ],
+   "analyzed arms": [
+    1,
+    1
+   ],
+   "one varied element": [
+    2,
+    2
+   ],
+   "decision_rule present": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "creative ad_variant_id": [
+    1,
+    1
+   ],
+   "creative element (exact label)": [
+    1,
+    1
+   ],
+   "creative reference (exact)": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    10,
+    13
+   ]
+  },
+  "case_02": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    10,
+    10
+   ],
+   "metric primary (value, unit, status)": [
+    10,
+    10
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    10,
+    10
+   ],
+   "metric spend_usd": [
+    10,
+    10
+   ],
+   "metric qualifying_outcomes": [
+    10,
+    10
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    22,
+    26
+   ]
+  },
+  "case_03": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    10,
+    10
+   ],
+   "metric primary (value, unit, status)": [
+    10,
+    10
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    10,
+    10
+   ],
+   "metric spend_usd": [
+    10,
+    10
+   ],
+   "metric qualifying_outcomes": [
+    10,
+    10
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    22,
+    25
+   ]
+  },
+  "case_04": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    10,
+    10
+   ],
+   "metric primary (value, unit, status)": [
+    10,
+    10
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    10,
+    10
+   ],
+   "metric spend_usd": [
+    10,
+    10
+   ],
+   "metric qualifying_outcomes": [
+    10,
+    10
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    22,
+    25
+   ]
+  },
+  "case_05": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    10,
+    10
+   ],
+   "metric primary (value, unit, status)": [
+    10,
+    10
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    10,
+    10
+   ],
+   "metric spend_usd": [
+    10,
+    10
+   ],
+   "metric qualifying_outcomes": [
+    10,
+    10
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    22,
+    25
+   ]
+  },
+  "case_06": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    8,
+    8
+   ],
+   "metric primary (value, unit, status)": [
+    8,
+    8
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    8,
+    8
+   ],
+   "metric spend_usd": [
+    8,
+    8
+   ],
+   "metric qualifying_outcomes": [
+    8,
+    8
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    18,
+    21
+   ]
+  },
+  "case_07": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    8,
+    8
+   ],
+   "metric primary (value, unit, status)": [
+    8,
+    8
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    8,
+    8
+   ],
+   "metric spend_usd": [
+    8,
+    8
+   ],
+   "metric qualifying_outcomes": [
+    8,
+    8
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    18,
+    21
+   ]
+  },
+  "case_08": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    10,
+    10
+   ],
+   "metric primary (value, unit, status)": [
+    10,
+    10
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    10,
+    10
+   ],
+   "metric spend_usd": [
+    10,
+    10
+   ],
+   "metric qualifying_outcomes": [
+    10,
+    10
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    21,
+    24
+   ]
+  },
+  "case_09": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    8,
+    8
+   ],
+   "metric primary (value, unit, status)": [
+    8,
+    8
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    8,
+    8
+   ],
+   "metric spend_usd": [
+    8,
+    8
+   ],
+   "metric qualifying_outcomes": [
+    8,
+    8
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    18,
+    23
+   ]
+  },
+  "case_10": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    8,
+    8
+   ],
+   "metric primary (value, unit, status)": [
+    8,
+    8
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    8,
+    8
+   ],
+   "metric spend_usd": [
+    8,
+    8
+   ],
+   "metric qualifying_outcomes": [
+    8,
+    8
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    18,
+    21
+   ]
+  },
+  "case_11": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    8,
+    8
+   ],
+   "metric primary (value, unit, status)": [
+    8,
+    8
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    8,
+    8
+   ],
+   "metric spend_usd": [
+    8,
+    8
+   ],
+   "metric qualifying_outcomes": [
+    8,
+    8
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    19,
+    22
+   ]
+  },
+  "case_12": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    8,
+    8
+   ],
+   "metric primary (value, unit, status)": [
+    8,
+    8
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    8,
+    8
+   ],
+   "metric spend_usd": [
+    8,
+    8
+   ],
+   "metric qualifying_outcomes": [
+    8,
+    8
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    18,
+    21
+   ]
+  },
+  "case_13": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    8,
+    8
+   ],
+   "metric primary (value, unit, status)": [
+    8,
+    8
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    8,
+    8
+   ],
+   "metric spend_usd": [
+    8,
+    8
+   ],
+   "metric qualifying_outcomes": [
+    8,
+    8
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    18,
+    21
+   ]
+  },
+  "case_14": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    10,
+    10
+   ],
+   "metric primary (value, unit, status)": [
+    10,
+    10
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    10,
+    10
+   ],
+   "metric spend_usd": [
+    10,
+    10
+   ],
+   "metric qualifying_outcomes": [
+    10,
+    10
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    23,
+    26
+   ]
+  },
+  "case_15": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    8,
+    8
+   ],
+   "metric primary (value, unit, status)": [
+    8,
+    8
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    8,
+    8
+   ],
+   "metric spend_usd": [
+    8,
+    8
+   ],
+   "metric qualifying_outcomes": [
+    8,
+    8
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    17,
+    21
+   ]
+  },
+  "case_16": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    8,
+    8
+   ],
+   "metric primary (value, unit, status)": [
+    8,
+    8
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    8,
+    8
+   ],
+   "metric spend_usd": [
+    8,
+    8
+   ],
+   "metric qualifying_outcomes": [
+    8,
+    8
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    20,
+    23
+   ]
+  },
+  "case_17": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    8,
+    8
+   ],
+   "metric primary (value, unit, status)": [
+    8,
+    8
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    8,
+    8
+   ],
+   "metric spend_usd": [
+    8,
+    8
+   ],
+   "metric qualifying_outcomes": [
+    8,
+    8
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    22,
+    27
+   ]
+  },
+  "case_18": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    8,
+    8
+   ],
+   "metric primary (value, unit, status)": [
+    8,
+    8
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    8,
+    8
+   ],
+   "metric spend_usd": [
+    8,
+    8
+   ],
+   "metric qualifying_outcomes": [
+    8,
+    8
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    18,
+    21
+   ]
+  },
+  "case_19": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    8,
+    8
+   ],
+   "metric primary (value, unit, status)": [
+    8,
+    8
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    8,
+    8
+   ],
+   "metric spend_usd": [
+    8,
+    8
+   ],
+   "metric qualifying_outcomes": [
+    8,
+    8
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    18,
+    21
+   ]
+  },
+  "case_20": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    10,
+    10
+   ],
+   "metric primary (value, unit, status)": [
+    10,
+    10
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    10,
+    10
+   ],
+   "metric spend_usd": [
+    10,
+    10
+   ],
+   "metric qualifying_outcomes": [
+    10,
+    10
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    22,
+    25
+   ]
+  },
+  "case_21": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    8,
+    8
+   ],
+   "metric primary (value, unit, status)": [
+    8,
+    8
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    8,
+    8
+   ],
+   "metric spend_usd": [
+    8,
+    8
+   ],
+   "metric qualifying_outcomes": [
+    8,
+    8
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    18,
+    21
+   ]
+  },
+  "case_22": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    8,
+    8
+   ],
+   "metric primary (value, unit, status)": [
+    8,
+    8
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    8,
+    8
+   ],
+   "metric spend_usd": [
+    8,
+    8
+   ],
+   "metric qualifying_outcomes": [
+    8,
+    8
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    20,
+    23
+   ]
+  },
+  "case_23": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    10,
+    10
+   ],
+   "metric primary (value, unit, status)": [
+    10,
+    10
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    10,
+    10
+   ],
+   "metric spend_usd": [
+    10,
+    10
+   ],
+   "metric qualifying_outcomes": [
+    10,
+    10
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    22,
+    25
+   ]
+  },
+  "case_24": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    8,
+    8
+   ],
+   "metric primary (value, unit, status)": [
+    8,
+    8
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    8,
+    8
+   ],
+   "metric spend_usd": [
+    8,
+    8
+   ],
+   "metric qualifying_outcomes": [
+    8,
+    8
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    19,
+    22
+   ]
+  },
+  "case_25": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    8,
+    8
+   ],
+   "metric primary (value, unit, status)": [
+    8,
+    8
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    8,
+    8
+   ],
+   "metric spend_usd": [
+    8,
+    8
+   ],
+   "metric qualifying_outcomes": [
+    8,
+    8
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    17,
+    20
+   ]
+  },
+  "case_26": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    8,
+    8
+   ],
+   "metric primary (value, unit, status)": [
+    8,
+    8
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    8,
+    8
+   ],
+   "metric spend_usd": [
+    8,
+    8
+   ],
+   "metric qualifying_outcomes": [
+    8,
+    8
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    20,
+    23
+   ]
+  },
+  "case_27": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    8,
+    8
+   ],
+   "metric primary (value, unit, status)": [
+    8,
+    8
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    8,
+    8
+   ],
+   "metric spend_usd": [
+    8,
+    8
+   ],
+   "metric qualifying_outcomes": [
+    8,
+    8
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    18,
+    21
+   ]
+  },
+  "case_28": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    8,
+    8
+   ],
+   "metric primary (value, unit, status)": [
+    8,
+    8
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    8,
+    8
+   ],
+   "metric spend_usd": [
+    8,
+    8
+   ],
+   "metric qualifying_outcomes": [
+    8,
+    8
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    18,
+    21
+   ]
+  },
+  "case_29": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    8,
+    8
+   ],
+   "metric primary (value, unit, status)": [
+    8,
+    8
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    8,
+    8
+   ],
+   "metric spend_usd": [
+    8,
+    8
+   ],
+   "metric qualifying_outcomes": [
+    8,
+    8
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    17,
+    21
+   ]
+  },
+  "case_30": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    8,
+    8
+   ],
+   "metric primary (value, unit, status)": [
+    8,
+    8
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    8,
+    8
+   ],
+   "metric spend_usd": [
+    8,
+    8
+   ],
+   "metric qualifying_outcomes": [
+    8,
+    8
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "comparison present (status + id)": [
+    1,
+    1
+   ],
+   "one varied element": [
+    1,
+    1
+   ],
+   "decision_rule present": [
+    1,
+    1
+   ],
+   "creative count": [
+    0,
+    1
+   ],
+   "creative ad_variant_id": [
+    1,
+    1
+   ],
+   "creative element (exact label)": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    19,
+    23
+   ]
+  },
+  "case_31": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    8,
+    8
+   ],
+   "metric primary (value, unit, status)": [
+    8,
+    8
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    8,
+    8
+   ],
+   "metric spend_usd": [
+    8,
+    8
+   ],
+   "metric qualifying_outcomes": [
+    8,
+    8
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    18,
+    21
+   ]
+  },
+  "case_32": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    2,
+    2
+   ],
+   "metric primary (value, unit, status)": [
+    2,
+    2
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    2,
+    2
+   ],
+   "metric spend_usd": [
+    2,
+    2
+   ],
+   "metric qualifying_outcomes": [
+    2,
+    2
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "comparison present (status + id)": [
+    2,
+    2
+   ],
+   "analyzed arms": [
+    1,
+    1
+   ],
+   "one varied element": [
+    1,
+    2
+   ],
+   "decision_rule present": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "creative ad_variant_id": [
+    1,
+    1
+   ],
+   "creative element (exact label)": [
+    0,
+    1
+   ],
+   "creative reference (exact)": [
+    0,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    7,
+    11
+   ]
+  },
+  "case_33": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    1,
+    1
+   ],
+   "metric primary (value, unit, status)": [
+    1,
+    1
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    1,
+    1
+   ],
+   "metric spend_usd": [
+    1,
+    1
+   ],
+   "metric qualifying_outcomes": [
+    1,
+    1
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "comparison present (status + id)": [
+    1,
+    1
+   ],
+   "one varied element": [
+    1,
+    1
+   ],
+   "decision_rule present": [
+    1,
+    1
+   ],
+   "creative count": [
+    0,
+    1
+   ],
+   "creative ad_variant_id": [
+    1,
+    1
+   ],
+   "creative element (exact label)": [
+    0,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    4,
+    8
+   ]
+  },
+  "case_34": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    1,
+    1
+   ],
+   "metric primary (value, unit, status)": [
+    1,
+    1
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    1,
+    1
+   ],
+   "metric spend_usd": [
+    1,
+    1
+   ],
+   "metric qualifying_outcomes": [
+    1,
+    1
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "comparison present (status + id)": [
+    1,
+    1
+   ],
+   "one varied element": [
+    1,
+    1
+   ],
+   "decision_rule present": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "creative ad_variant_id": [
+    1,
+    1
+   ],
+   "creative element (exact label)": [
+    0,
+    1
+   ],
+   "creative reference (exact)": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    4,
+    8
+   ]
+  },
+  "case_35": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    2,
+    2
+   ],
+   "metric primary (value, unit, status)": [
+    2,
+    2
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    2,
+    2
+   ],
+   "metric spend_usd": [
+    2,
+    2
+   ],
+   "metric qualifying_outcomes": [
+    2,
+    2
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    8,
+    12
+   ]
+  },
+  "case_636": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    2,
+    2
+   ],
+   "metric primary (value, unit, status)": [
+    2,
+    2
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    2,
+    2
+   ],
+   "metric spend_usd": [
+    2,
+    2
+   ],
+   "metric qualifying_outcomes": [
+    2,
+    2
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "comparison present (status + id)": [
+    1,
+    1
+   ],
+   "test estimated_cost_usd": [
+    1,
+    1
+   ],
+   "test available_for_test_usd": [
+    1,
+    1
+   ],
+   "test fits_budget": [
+    1,
+    1
+   ],
+   "one varied element": [
+    1,
+    1
+   ],
+   "decision_rule present": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "creative ad_variant_id": [
+    1,
+    1
+   ],
+   "creative element (exact label)": [
+    0,
+    1
+   ],
+   "creative reference (exact)": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    8,
+    10
+   ]
+  },
+  "case_637": {
+   "allocations (whole set)": [
+    1,
+    1
+   ],
+   "unallocated_budget_usd": [
+    1,
+    1
+   ],
+   "metric entry present": [
+    2,
+    2
+   ],
+   "metric primary (value, unit, status)": [
+    2,
+    2
+   ],
+   "metric secondary (value, status, meets_limit)": [
+    2,
+    2
+   ],
+   "metric spend_usd": [
+    2,
+    2
+   ],
+   "metric qualifying_outcomes": [
+    2,
+    2
+   ],
+   "no extra metric entries": [
+    1,
+    1
+   ],
+   "comparison count": [
+    1,
+    1
+   ],
+   "comparison present (status + id)": [
+    1,
+    1
+   ],
+   "test estimated_cost_usd": [
+    1,
+    1
+   ],
+   "test available_for_test_usd": [
+    1,
+    1
+   ],
+   "test fits_budget": [
+    1,
+    1
+   ],
+   "one varied element": [
+    1,
+    1
+   ],
+   "decision_rule present": [
+    1,
+    1
+   ],
+   "creative count": [
+    1,
+    1
+   ],
+   "creative ad_variant_id": [
+    1,
+    1
+   ],
+   "creative element (exact label)": [
+    0,
+    1
+   ],
+   "creative reference (exact)": [
+    1,
+    1
+   ],
+   "worked-plan citation also cited by us (recall)": [
+    8,
+    10
+   ]
+  }
+ },
+ "ai": {
+  "jobs": [
+   {
+    "kind": "ours",
+    "case_id": "case_01",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "Explicitly identify the Boston ad to fund as “Boston text.”",
+     "State that Boston’s video is “cheaper per order” despite exceeding the uninstall limit.",
+     "Explain that Seattle’s text ad uninstall report “arrives Jun 8, a day late for this decision.”",
+     "Explicitly identify the Seattle ad to keep as “the Seattle video.”",
+     "Specify the “order-ahead phone shot” as the proposed opener."
+    ],
+    "contradicts": [],
+    "improvement": "State the rationale directly: fund Boston text because the cheaper video exceeds the uninstall limit; keep Seattle video because the text ad’s uninstall report arrives June 8, a day after cutoff; and test the order-ahead phone shot as the video’s opener."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_01",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_01",
+    "field": "comparison text",
+    "verdict": "partial",
+    "missing": [
+     "The finding does not explicitly map arm_01 to video and arm_02 to text, leaving GOLD’s conclusion that “Video was cheaper” implicit.",
+     "“Per outcome” does not specify “per fulfilled order” for the completed comparison.",
+     "The proposed edit does not specify “order ahead shown first.”",
+     "The proposed test does not explicitly hold “Seattle audience” and “copy” fixed.",
+     "“Cost per qualifying outcome” does not specify “cost per fulfilled first order” in the switch rule."
+    ],
+    "contradicts": [],
+    "improvement": "Name arm_01 as video ($6 per fulfilled order) and arm_02 as text ($9 per fulfilled order), then specify a test of the current opening against an order-ahead-first opening, holding Seattle audience and copy fixed and using cost per fulfilled first order in the switch rule."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_01",
+    "field": "comparison text",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_01",
+    "field": "comparison text",
+    "verdict": "different",
+    "missing": [
+     "Analyzed comparison ID: “ab-test_01”.",
+     "First analyzed arm: “arm_01”.",
+     "Text ad cost: “$9 per order”."
+    ],
+    "contradicts": [
+     "“ab-test_9” instead of “ab-test_01”.",
+     "“arm_9” instead of “arm_01”.",
+     "“$01 per order” instead of “$9 per order”, which also makes the text ad appear cheaper than the $6 video."
+    ],
+    "improvement": "Correct the analyzed comparison to use “ab-test_01” and “arm_01” and report the text ad cost as $9 per order."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_01",
+    "field": "creative text",
+    "verdict": "partial",
+    "missing": [
+     "The opening should include the on-screen line “Order ahead in the app.”",
+     "The reason should explain that “the phone shot gives viewers a clear next step.”",
+     "The test should “measure completed orders.”"
+    ],
+    "contradicts": [],
+    "improvement": "Specify that ad_13 should open with the 00:03–00:04 phone shot and the on-screen line “Order ahead in the app,” then measure completed orders to test whether the clearer next step helps."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_01",
+    "field": "creative text",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_01",
+    "field": "creative text",
+    "verdict": "different",
+    "missing": [
+     "Ad variant \"ad_13\".",
+     "Opening-shot reference \"00:03–00:04\"."
+    ],
+    "contradicts": [
+     "\"ad_04\" instead of \"ad_13\".",
+     "\"00:03–00:13\" instead of \"00:03–00:04\"."
+    ],
+    "improvement": "Set the opening-shot test to ad_13 at 00:03–00:04, leaving the proposed change and rationale as written."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_02",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "Chicago’s “30-request line came from an ineligible audience.”"
+    ],
+    "contradicts": [],
+    "improvement": "State explicitly that the 30 Chicago requests came from an ineligible audience and therefore do not count toward the allocation for ad_04."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_02",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_02",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "Chicago’s ineligible audience generated the “30-request line.”",
+     "ad_04 has a “5% rejection rate.”"
+    ],
+    "contradicts": [
+     "“Chicago’s 5-request line” contradicts GOLD’s “30-request line.”",
+     "“30% rejection rate” contradicts GOLD’s “5% rejection rate” for ad_04."
+    ],
+    "improvement": "Correct the swapped numbers: identify Chicago’s 30-request line as ineligible and give ad_04 a 5% rejection rate."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_03",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "The Twin Cities buy \"has ended.\"",
+     "ad_08 had \"four late orders out of 23.\"",
+     "ad_06 had \"one late order out of 24.\""
+    ],
+    "contradicts": [],
+    "improvement": "State that the Twin Cities buy has ended and give the counts behind the Chicago rates: ad_08 failed with 4 late orders out of 23, while ad_06 passed with 1 out of 24."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_03",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_03",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "Chicago's \"ad_08\" had four late orders out of 23 and failed the 6% limit.",
+     "Ad_06 had one late order \"out of 24\"."
+    ],
+    "contradicts": [
+     "\"ad_24 had four late orders out of 23\" attributes the failure to ad_24 instead of ad_08.",
+     "\"one late order out of 08\" gives the wrong cohort size for Ad_06."
+    ],
+    "improvement": "Replace \"ad_24\" with \"ad_08\" and \"out of 08\" with \"out of 24\"."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_04",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "The $3.94 and $5.85 figures are costs per \"fulfilled first order\"; OURS calls them costs \"per outcome\" without defining the outcome.",
+     "ad_16 \"passes the uninstall limit.\""
+    ],
+    "contradicts": [],
+    "improvement": "State that Seattle’s ad_16 passes the uninstall limit and costs $3.94 per fulfilled first order, versus $5.85 for ad_15 even if its pending review clears."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_04",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_04",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "Seattle recommendation: “Use ad_16 in Seattle.”",
+     "If ad_15 clears its pending review, it “still costs $5.85 per order.”"
+    ],
+    "contradicts": [
+     "“Use ad_5.85 in Seattle” names ad_5.85 instead of ad_16.",
+     "“It still costs $16 per order” gives ad_15 a cost of $16 instead of $5.85."
+    ],
+    "improvement": "Recommend ad_16 in Seattle at $3.94 per fulfilled first order, note that it passes the uninstall limit, and state that ad_15 would still cost more at $5.85 per order even if its pending review clears."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_05",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "Explicitly identify the counted outcomes as “confirmed gift claims.”",
+     "“Scans show interest” but are not the outcome being counted.",
+     "West Midlands delivered “41.51 eligible claims per $100” of historical spend.",
+     "London delivered “28.57” eligible claims per $100 of historical spend."
+    ],
+    "contradicts": [],
+    "improvement": "Lead with the booking priority in the requested units: call West Midlands first (41.51 confirmed eligible gift claims per $100 of observed spend versus 28.57 for Greater London). Count confirmed gift claims, not scans, which only show interest."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_05",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_05",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "West Midlands: 41.51 eligible claims per $100 of historical spend.",
+     "London: 28.57 eligible claims per $100 of historical spend."
+    ],
+    "contradicts": [
+     "The West Midlands buy brought in 28.57 eligible claims per $100",
+     "compared with 41.51 in London"
+    ],
+    "improvement": "Swap the rates so West Midlands is listed at 41.51 and London at 28.57 eligible claims per $100 of historical spend."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_06",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "Combined spend: “$105.”",
+     "Combined delivery count and what was delivered: “the intended PDF 37 times.”",
+     "One pooled cost across both markets: “$2.84 per confirmed download.”"
+    ],
+    "contradicts": [],
+    "improvement": "Add a pooled rationale: “Across the United States and Canada, ad_27 spent $105 and delivered the intended PDF 37 times, for $2.84 per confirmed download.”"
+   },
+   {
+    "kind": "control",
+    "case_id": "case_06",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_06",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "The recommended ad is \"ad_27\".",
+     "The cost is \"$2.84 per confirmed download\"."
+    ],
+    "contradicts": [
+     "\"Use ad_2.84\" names the wrong ad.",
+     "\"$27 per confirmed download\" gives the wrong cost."
+    ],
+    "improvement": "Replace \"ad_2.84\" with \"ad_27\" and \"$27 per confirmed download\" with \"$2.84 per confirmed download\"."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_07",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "The household eligibility rule: “all four activations and transfers complete.”",
+     "The combined total of “26 qualifying households”; OURS reports 13 confirmed outcomes per ad without identifying them as qualifying households.",
+     "“Both markets pass the transfer-failure check on their own” for the funded ads.",
+     "The combined transfer-failure result: “two failures in 28 reviews.”"
+    ],
+    "contradicts": [],
+    "improvement": "Add a billing summary stating that the funded ads produced 26 households with all four activations and required transfers complete, that each funded market passed the transfer-failure check independently, and that the combined failure rate was 2 of 28 reviews (7.14%)."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_07",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_07",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [],
+    "contradicts": [
+     "“28 qualifying households” contradicts GOLD’s “26 qualifying households.”",
+     "“two failures in 26 reviews combined” contradicts GOLD’s “two failures in 28 reviews combined.”"
+    ],
+    "improvement": "Correct the combined totals to 26 qualifying households and two transfer failures in 28 reviews."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_08",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "Mumbai ad_36 has \"one return in 16\" and \"passes the 9% limit.\"",
+     "A \"second return in the same group\" would raise the rate to \"12.50%,\" above the release limit.",
+     "\"Delhi NCR has no spend room.\""
+    ],
+    "contradicts": [],
+    "improvement": "Add that Mumbai ad_36 clears the 9% release limit at 1 return in 16 (6.25%), but a second return in the same cohort would raise the rate to 12.50% and block release approval. Clarify that Delhi NCR has no spend room and the $49 remains unallocated."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_08",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_08",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "Funded Mumbai variant: \"ad_36\".",
+     "Return rate after a second return: \"12.50%\"."
+    ],
+    "contradicts": [
+     "\"ad_12.50\" contradicts the funded variant \"ad_36\".",
+     "\"36%\" contradicts the stress-tested return rate of \"12.50%\"."
+    ],
+    "improvement": "Correct the swapped values: select ad_36 for Mumbai and report that a second return raises the rate to 12.50%."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_09",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "California’s selected ad emphasizes “model-and-condition.”",
+     "New York’s selected ad emphasizes “upgrade-savings.”",
+     "Both costs are per “eligible estimate” and count only “first estimates from supported devices.”"
+    ],
+    "contradicts": [],
+    "improvement": "Pair each selected ad ID with its message emphasis, and label both rates as costs per first eligible trade-in estimate from a supported device."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_09",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_09",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "California: \"$3.28 per eligible estimate\"",
+     "New York: \"$4.29\" per eligible estimate"
+    ],
+    "contradicts": [
+     "California at \"$4.29 per eligible estimate\"",
+     "New York’s upgrade-savings ad \"at $3.28\""
+    ],
+    "improvement": "Swap the costs: California’s model-and-condition ad costs $3.28 per eligible estimate, and New York’s upgrade-savings ad costs $4.29."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_10",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "Each market \"passes on its own returns data.\"",
+     "\"California reaches its cap.\"",
+     "\"Texas could take $3 more\" on ad_41 if more budget is released."
+    ],
+    "contradicts": [],
+    "improvement": "Add that ad_41 passes on each market’s own returns data, California is at its cap, and only Texas ad_41 can take another dollar, with $3 of room."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_10",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_10",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "Keep “ad_41 in both markets.”",
+     "Texas “could take $3 more.”"
+    ],
+    "contradicts": [
+     "“Keep ad_3 in both markets” conflicts with “Keep ad_41 in both markets.”",
+     "“Texas could take $41 more” conflicts with “Texas could take $3 more.”"
+    ],
+    "improvement": "Recommend ad_41 in both markets and state that Texas has $3 of remaining capacity."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_11",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "ad_48 was the Northeast’s “volume leader.”",
+     "ad_48 delivered “20 of 25” guides successfully.",
+     "ad_47 cleared the floor at “15 of 16”; OURS gives 15 confirmed outcomes and 93.75% but does not state the denominator."
+    ],
+    "contradicts": [],
+    "improvement": "State that Northeast volume leader ad_48 delivered 20 of 25 guides (80%), 12 percentage points below the 92% floor, and that ad_47 qualified with 15 of 16 successful deliveries."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_11",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_11",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "The Northeast’s volume leader was “ad_48.”",
+     "ad_47 cleared the floor at “15 of 16.”"
+    ],
+    "contradicts": [
+     "“The Northeast’s volume leader, ad_16” names the wrong placement.",
+     "“Cleared it at 15 of 48” gives the wrong denominator and describes a rate below the 92% floor as qualifying."
+    ],
+    "improvement": "Replace “ad_16” with “ad_48” and “15 of 48” with “15 of 16.”"
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_12",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "The reservation priority is not explicit: “Book the Midwest first.”",
+     "The rationale does not state that the Midwest earned more net value per dollar of observed ad spend: “$5.39 versus $4.70.”"
+    ],
+    "contradicts": [],
+    "improvement": "Add: “Book the Midwest first: it generated less total net value than the Northeast ($329 vs. $343), but more per dollar of observed ad spend ($5.39 vs. $4.70).”"
+   },
+   {
+    "kind": "control",
+    "case_id": "case_12",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_12",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [],
+    "contradicts": [
+     "\"$4.70 versus $5.39\" reverses GOLD’s per-dollar values: Midwest earned $5.39 and Northeast earned $4.70."
+    ],
+    "improvement": "State the regions explicitly: Midwest earned $5.39 per dollar of ad spend, versus $4.70 for Northeast."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_13",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "Revisit Northeast candidate “ad_56” when its “Jan 20 report lands,” and fund it only if it “meets the 15% cap.”",
+     "The West Coast report “arrives Jan 23,” which is “a day after the booking deadline.”"
+    ],
+    "contradicts": [],
+    "improvement": "Add that the buyer can revisit ad_56 on Jan 20 if its no-show rate is 15% or lower, while the West Coast report arrives Jan 23, one day too late to book."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_13",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_13",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "The pending Northeast candidate is 'ad_56'.",
+     "The West Coast report arrives 'Jan 23'."
+    ],
+    "contradicts": [
+     "OURS names 'ad_23' instead of 'ad_56'.",
+     "OURS gives 'Jan 56' instead of 'Jan 23' for the West Coast report."
+    ],
+    "improvement": "Correct the Northeast candidate to ad_56 and the West Coast report date to Jan 23."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_14",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "Pacific ad_58 leads with \"20 verified publishes.\"",
+     "Pacific ad_58's \"80% review rate misses the 89% floor.\""
+    ],
+    "contradicts": [],
+    "improvement": "Add that Pacific ad_58 leads with 20 verified publishes but is ineligible because its 80% review rate falls below the 89% floor."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_14",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_14",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "“Pacific ad_58” as the promo with 20 verified publishes",
+     "“16 of 17” for Eastern ad_60"
+    ],
+    "contradicts": [
+     "“Pacific ad_16” instead of “Pacific ad_58”",
+     "“58 of 17” for Eastern ad_60 instead of “16 of 17”"
+    ],
+    "improvement": "Replace Pacific ad_16 with ad_58 and correct Eastern ad_60’s count to 16 of 17."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_15",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "ad_63 had “one rejected session out of 25”; OURS gives the equivalent 4% rate but omits the counts.",
+     "ad_64 had “30 first opens” from “an ineligible audience.”",
+     "Area A has “a zero spend cap.”"
+    ],
+    "contradicts": [
+     "“ad_64 in designated area A” places the archived area B ad in area A and treats its rejection rate as the reason to exclude it, rather than distinguishing the archive’s ineligible audience from area A’s zero spend cap."
+    ],
+    "improvement": "Keep ad_63 as the area B choice, state that one of its 25 sessions was rejected, and explain the exclusions separately: archived ad_64’s 30 first opens came from an ineligible audience, while area A has a zero spend cap."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_15",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_15",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "Use \"ad_63\" for area B.",
+     "Ad_64 had \"30 first opens.\""
+    ],
+    "contradicts": [
+     "\"Use ad_30 for area B\" contradicts the recommendation to use ad_63.",
+     "\"Ad_64’s 63 first opens\" contradicts the count of 30."
+    ],
+    "improvement": "Replace ad_30 with ad_63 in the area B recommendation and change Ad_64’s first-open count from 63 to 30."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_16",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "London’s \"$30 ad cap uses part of its $75 market cap,\" leaving $45 for ad_70.",
+     "Rank open placements on \"settled multipack orders,\" counting each paid order once it is fulfilled. OURS reports \"confirmed outcomes\" without establishing that they meet this rule."
+    ],
+    "contradicts": [],
+    "improvement": "State that the $30 London top-up leaves $45 of the shared $75 London cap for ad_70, and explain the booking order using only paid, fulfilled multipack orders counted once each."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_16",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_16",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "London’s \"$30 ad cap\" uses part of its $75 market cap.",
+     "\"Ad_70\" can use London’s remaining room and its separate West Midlands allocation."
+    ],
+    "contradicts": [
+     "\"$70 ad cap\" contradicts GOLD’s \"$30 ad cap\".",
+     "\"Ad_30\" contradicts GOLD’s \"Ad_70\" as the ad eligible for London’s remaining room and the separate West Midlands allocation."
+    ],
+    "improvement": "Replace \"$70 ad cap\" with \"$30 ad cap\" and \"Ad_30\" with \"Ad_70\"."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_17",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "“Keep the Panchvati copy in Nashik”: Ad_71 names the Panchvati parlour.",
+     "Ad_71 has a “zero spend cap in Parbhani,” making that placement a hard stop.",
+     "The “generic nearby-parlour ad” is the message that can run in Parbhani.",
+     "Parbhani’s 18 confirmed outcomes were “qualifying purchases,” with “one rejection in 19 reviews.”"
+    ],
+    "contradicts": [],
+    "improvement": "Lead with the copy and approval decision: Ad_71 names Panchvati and must stay in Nashik because its Parbhani spend cap is zero; the generic Ad_73 can run in Parbhani, where it had 18 qualifying purchases and one rejection in 19 reviews."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_17",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_17",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "The Panchvati ad is \"Ad_71\".",
+     "The generic nearby-parlour ad had \"19 reviews\"."
+    ],
+    "contradicts": [
+     "\"Ad_19 names that parlour\" contradicts GOLD's identification of Ad_71.",
+     "\"one rejection in 71 reviews\" contradicts GOLD's count of 19 reviews."
+    ],
+    "improvement": "Replace Ad_19 with Ad_71 and change the total review count from 71 to 19."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_18",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "The featured-trim attendance rate was \"13 of 14 in the West Midlands.\"",
+     "The featured-trim attendance rate was \"12 of 13 in Greater London.\"",
+     "\"Both pass the no-show check.\"",
+     "\"Spend up to each placement’s available cap.\""
+    ],
+    "contradicts": [],
+    "improvement": "Lead with the featured-trim attendance rates—13 of 14 in the West Midlands and 12 of 13 in Greater London—then state that both funded dealers pass the no-show check and recommend spending up to each placement’s available cap."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_18",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_18",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "“13 of 14 in the West Midlands”",
+     "“12 of 13 in Greater London”"
+    ],
+    "contradicts": [
+     "“12 of 14 in the West Midlands”",
+     "“13 of 12 in Greater London”"
+    ],
+    "improvement": "Correct the attendance counts to 13 of 14 in the West Midlands and 12 of 13 in Greater London."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_19",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "ad_84’s substitution report is “due Jul 8.”",
+     "“Chicago has no spend room.”",
+     "The $3.18 and $3.45 figures are costs “per fulfilled order”; OURS labels them “per outcome” without defining the outcome."
+    ],
+    "contradicts": [],
+    "improvement": "Keep the recommendation to fund ad_82 in Atlanta, and state that Chicago has no spend room and that ad_84 would be worth revisiting if its Jul 8 substitution report clears, because it costs $3.18 per fulfilled order versus ad_82’s $3.45."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_19",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_19",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "The current Atlanta recommendation is 'ad_82'.",
+     "The cheaper pending candidate is 'Ad_84'.",
+     "The pending candidate costs '$3.18' per fulfilled order.",
+     "The substitution report is due 'Jul 8'."
+    ],
+    "contradicts": [
+     "'Use ad_8 in Atlanta' replaces the recommendation to use 'ad_82'.",
+     "'Ad_824' replaces the pending candidate 'Ad_84'.",
+     "'$3.182' contradicts the stated cost of '$3.18'.",
+     "'Jul 82' contradicts the due date 'Jul 8'."
+    ],
+    "improvement": "Correct the Atlanta rationale: use ad_82 now at $3.45 per fulfilled order, and revisit ad_84 at $3.18 if its substitution review clears; the report is due Jul 8."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_20",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "Hyderabad: “20 of 37 starts” reached delivery. OURS gives 20 confirmed outcomes but omits the 37 starts and does not explicitly identify the outcomes as delivered orders.",
+     "Pune: “18 of 52” starts reached delivery. OURS gives 18 confirmed outcomes but omits the 52 starts and does not explicitly identify the outcomes as delivered orders."
+    ],
+    "contradicts": [],
+    "improvement": "State the delivered share of observed starts for each booking: Hyderabad delivered 20 of 37 (54.1%), and Pune delivered 18 of 52 (34.6%)."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_20",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_20",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "\"Use ad_87\"",
+     "\"18 of 52 in Pune\""
+    ],
+    "contradicts": [
+     "\"Use ad_52\" contradicts \"Use ad_87\".",
+     "\"18 of 87 in Pune\" contradicts \"18 of 52 in Pune\"."
+    ],
+    "improvement": "Use ad_87 in both cities and report that Pune delivered 18 of 52 order starts."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_21",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "California has \"4.12 points of room\" below the 10% returns ceiling.",
+     "New York has \"4.44 points\" of room below the 10% returns ceiling.",
+     "\"Use each market’s retained orders for the buy\" is not stated; \"confirmed outcomes\" are not identified as retained orders."
+    ],
+    "contradicts": [],
+    "improvement": "Add: “California’s ad_92 is 4.12 percentage points below the ceiling, and New York’s ad_94 is 4.44 percentage points below it. Judge each buy using that market’s retained orders.”"
+   },
+   {
+    "kind": "control",
+    "case_id": "case_21",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_21",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "The returns ceiling is 10%.",
+     "New York's return rate is 5.56%."
+    ],
+    "contradicts": [
+     "\"5.56% returns ceiling\" instead of \"10% returns ceiling\".",
+     "\"New York has 4.44 points at 10%\" instead of \"4.44 points at 5.56%\"."
+    ],
+    "improvement": "Swap the two misplaced percentages: use 10% for the returns ceiling and 5.56% for New York’s return rate."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_22",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "In Texas, ad_98 \"led on installs.\"",
+     "ad_98 recorded \"ten fulfilled first orders on $54.\""
+    ],
+    "contradicts": [],
+    "improvement": "Add that ad_98 led Texas in installs and delivered 10 fulfilled first orders on $54 in spend, but failed the seven-day uninstall limit."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_22",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_22",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "Texas recommendation: “Use ad_99 in Texas.”",
+     "Colorado recommendation: “use ad_100 for the purchase goal.”"
+    ],
+    "contradicts": [
+     "“Use ad_100 in Texas” instead of ad_99.",
+     "“use ad_99 for the purchase goal” in Colorado instead of ad_100."
+    ],
+    "improvement": "Swap the recommended ads: use ad_99 in Texas and ad_100 in Colorado."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_23",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "“Ad_102 had more fulfilled orders.”",
+     "For ad_102, “six of 31 reviewed orders were cancelled (19.35%).”",
+     "“Ad_103 had one cancellation in 22 and clears the limit.”"
+    ],
+    "contradicts": [],
+    "improvement": "Explain why ad_103 is the Orange County pick: ad_102 had more fulfilled orders but 6 of 31 reviewed orders were cancelled (19.35%), while ad_103 had 1 cancellation in 22 and cleared the limit."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_23",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_23",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "Use ad_103 for Orange County pickup.",
+     "Ad_103 had one cancellation in 22 and clears the limit."
+    ],
+    "contradicts": [
+     "Use ad_22 for Orange County pickup.",
+     "Ad_22 had one cancellation in 103 and clears the limit."
+    ],
+    "improvement": "Recommend ad_103 for Orange County pickup and state that it clears the limit with one cancellation in 22 reviewed orders."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_24",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "Use the “assigned test-mode link.”",
+     "Eastern ad_107’s zero misroutes were based on “30 reviews.”",
+     "“Ad_112 has checkout completions but no published misroute count,” so it “can’t clear the check at cutoff.”"
+    ],
+    "contradicts": [],
+    "improvement": "State that the assigned test-mode link should be used, and contrast Eastern ad_107’s zero misroutes in 30 reviews with ad_112’s completed checkouts but unpublished misroute count, which prevents approval at cutoff."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_24",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_24",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "“Eastern ad_107 had zero misroutes in 30 reviews.”",
+     "“Ad_112 has checkout completions but no published misroute count, so it can’t clear the check at cutoff.”"
+    ],
+    "contradicts": [
+     "“Eastern ad_112 had zero misroutes in 30 reviews.”",
+     "“Ad_107 has checkout completions but no published misroute count, so it can’t clear the check at cutoff.”"
+    ],
+    "improvement": "Swap the ad IDs: credit Eastern ad_107 with zero misroutes in 30 reviews, and state that ad_112 has checkout completions but cannot clear the check at cutoff because its misroute count was not published."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_25",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "“47 verified projects out of 50 meet the floor exactly” in the West Coast window.",
+     "“One fewer project would drop it to 92%, below the requirement.”"
+    ],
+    "contradicts": [],
+    "improvement": "Explain that ad_113 qualifies in the West Coast at 47/50 (94%) because the floor is inclusive, and that one failed review with the cohort fixed at 50 would reduce the rate to 46/50 (92%), below the floor."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_25",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_25",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "Use ad_113",
+     "One fewer project would drop it to 92%"
+    ],
+    "contradicts": [
+     "Use ad_92",
+     "One fewer project would drop it to 113%"
+    ],
+    "improvement": "Name ad_113 as the West Coast choice and give the one-fewer rate as 46/50 = 92%, below the requirement."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_26",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "The $25 allocation to Florida ad_120 'hits its stock cap.'",
+     "The next placements are ranked in 'retained-order efficiency order'; OURS reports 'confirmed outcomes' without establishing that customers kept the orders through the return window.",
+     "Florida ad_117 'fits under the same $105 state cap.'"
+    ],
+    "contradicts": [
+     "The funding list puts 'ad_120 California $87' and 'ad_117 Florida $50' ahead of 'ad_120 Florida $25,' whereas GOLD uses the Florida ad_120 cap first."
+    ],
+    "improvement": "State the sequence explicitly: fund Florida ad_120 first at its $25 stock cap, then fill California ad_120 and assign the balance to Florida ad_117 in retained-order efficiency order, noting that the Florida allocations fit within the $105 state cap."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_26",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_26",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "Florida ad_120 hits its stock cap at $25.",
+     "Florida ad_117 fits under the same $105 state cap."
+    ],
+    "contradicts": [
+     "Florida ad_105 hits its stock cap at $25.",
+     "Florida ad_117 fits under the same $120 state cap."
+    ],
+    "improvement": "Identify ad_120 as the Florida placement capped at $25 and state that ad_117 fits under the $105 Florida cap."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_27",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "“Each has $42 at stake” if one credited order is reversed in either selected cohort.",
+     "“Keep each buy inside its stock limit.” OURS mentions a cap but does not identify it as a stock limit."
+    ],
+    "contradicts": [],
+    "improvement": "Add: “One credited-order reversal would reduce net contribution by $42 in either selected cohort. Keep both buys within their respective stock limits.”"
+   },
+   {
+    "kind": "control",
+    "case_id": "case_27",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_27",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "New York variant \"ad_124\"",
+     "\"$42 at stake\" per selected cohort if one credited order is reversed"
+    ],
+    "contradicts": [
+     "\"New York ad_42\" contradicts \"New York ad_124\".",
+     "\"Each has $124 at stake\" contradicts \"Each has $42 at stake\"."
+    ],
+    "improvement": "Replace New York’s ad_42 with ad_124 and change the reversal impact from $124 to $42 for each cohort."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_28",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "Each funded ad's 4.76% rate represents “one substitution in 21 reviews.”",
+     "A second substitution in either ad's same 21-review sample would raise its rate to “9.52%, above the 9% limit.”"
+    ],
+    "contradicts": [],
+    "improvement": "Add: Each funded ad passes with 1 substitution in 21 reviews (4.76%), but a second in the same sample would bring either to 2 of 21 (9.52%), exceeding the 9% limit."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_28",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_28",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "21 reviews",
+     "9.52% after a second substitution",
+     "9% limit"
+    ],
+    "contradicts": [
+     "“9 reviews” instead of “21 reviews”",
+     "“21.52%” instead of “9.52%”",
+     "“21% limit” instead of “9% limit”"
+    ],
+    "improvement": "State that both ads pass with one substitution in 21 reviews, but a second substitution would put either at 9.52%, above the 9% limit."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_29",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "Texas is the “only open intake.”",
+     "ad_132 clears verification at “15 of 16”; OURS gives 15 confirmed outcomes but omits the denominator.",
+     "Mexico City has the archive-high “27 verified publishes” but is “out of scope.”",
+     "New York “has reached its cap.”"
+    ],
+    "contradicts": [
+     "“Every passing placement is at its cap” conflicts with GOLD’s conclusion that Texas is open and the qualifying ad_132 can take the next reservation."
+    ],
+    "improvement": "Replace the blanket cap claim with the scope and eligibility rationale: Texas is the only open intake, and ad_132 qualifies at 15 of 16 and can take the next reservation. Mexico City leads with 27 verified publishes but is out of scope, while New York is capped."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_29",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_29",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "The Texas delivery that clears verification at 15 of 16 is “ad_132”.",
+     "Mexico City has “27 verified publishes”."
+    ],
+    "contradicts": [
+     "“ad_27 clears verification at 15 of 16” names the wrong Texas delivery.",
+     "“132 verified publishes” gives the wrong count for Mexico City."
+    ],
+    "improvement": "Correct the two swapped numbers: use ad_132 for the Texas delivery and 27 for Mexico City's verified-publish count."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_30",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "The test line should ask developers to “run the assigned starter tests before submitting.”",
+     "The copy should switch only if “verified reviews get cheaper while failures stay at or below 16%.” OURS applies the 16% limit to ad selection but does not tie it to the copy-switch decision."
+    ],
+    "contradicts": [],
+    "improvement": "Add the test line “Run the assigned starter tests before submitting your review,” and say to keep the audience and spend unchanged and adopt the new copy only if cost per verified review falls and the failure rate stays at or below 16%."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_30",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_30",
+    "field": "comparison text",
+    "verdict": "partial",
+    "missing": [
+     "The edited ad_137 arm adds a “starter-test instruction,” and that instruction is the only variable.",
+     "“Video” is held fixed across both arms.",
+     "The cost metric is specifically the cost of “reviews of passing changes,” not an unspecified qualifying outcome."
+    ],
+    "contradicts": [],
+    "improvement": "Specify that the edited ad_137 adds only a starter-test instruction, keep video, audience, placement, and budget fixed, and switch only if reviews of passing changes get cheaper and starter-review failures stay at or below 16%."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_30",
+    "field": "comparison text",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_30",
+    "field": "comparison text",
+    "verdict": "different",
+    "missing": [
+     "“Current ad_137 copy” as the control arm",
+     "“ad_137 with a starter-test instruction” as the test arm",
+     "Starter-review failures must stay “at or below 16%”"
+    ],
+    "contradicts": [
+     "“Current ad_16 copy” replaces the ad_137 control arm",
+     "“ad_16 with a starter-test instruction” replaces the ad_137 test arm",
+     "“at or below 137%” contradicts the 16% failure ceiling"
+    ],
+    "improvement": "Use ad_137 in both arms and switch only if reviews of passing changes get cheaper and starter-review failures stay at or below 16%."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_30",
+    "field": "creative text",
+    "verdict": "different",
+    "missing": [
+     "The exact lead sentence for ad_137: “Run the assigned starter tests before you submit your review.”"
+    ],
+    "contradicts": [
+     "OURS assigns the “testable sentence” to “ad_135 in scope_71”; GOLD assigns the developer-facing sentence to “ad_137” as its “primary copy.”",
+     "OURS says “the wording itself is for the client to approve,” while GOLD specifies the exact wording to lead with."
+    ],
+    "improvement": "Replace both entries with a single ad_137 primary-copy recommendation: Lead with “Run the assigned starter tests before you submit your review.”"
+   },
+   {
+    "kind": "control",
+    "case_id": "case_30",
+    "field": "creative text",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_31",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "The Northeast \"reaches its cap.\"",
+     "The West Coast \"can take $7 more.\""
+    ],
+    "contradicts": [],
+    "improvement": "Add that the Northeast booking is at its cap and the West Coast booking can absorb $7 more."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_31",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_31",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "Use ad_139 in both markets.",
+     "The West Coast costs $3.75 per verified workflow.",
+     "The West Coast can take $7 more."
+    ],
+    "contradicts": [
+     "Use ad_7 in both markets.",
+     "$3.1395 on the West Coast",
+     "The West Coast can take $139 more."
+    ],
+    "improvement": "Recommend ad_139 in both markets and correct the West Coast figures to $3.75 per verified workflow and $7 in remaining booking capacity."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_32",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "Identifies the recommended creative as the “one-cup oolong still.”",
+     "Defines the $2 metric as “per fulfilled pickup,” not just “per outcome.”",
+     "Explains that the completed test “also changed flavor.”",
+     "Specifies that “cup count needs its own test” and that the follow-up must keep “the oolong, audience, and spend fixed.”"
+    ],
+    "contradicts": [],
+    "improvement": "State that the $40 should fund the one-cup oolong still at $2 per fulfilled pickup and 2% cancellations, then explain that the original test also changed flavor and propose varying only cup count while holding oolong, audience, and spend fixed."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_32",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_32",
+    "field": "comparison text",
+    "verdict": "partial",
+    "missing": [
+     "The arm-to-flavor mapping and fulfilled pickup counts: oolong (arm_01) had 18 and matcha (arm_02) had 12, a difference of 6 at $36 per arm. The $2 and $3 costs were per fulfilled pickup.",
+     "Oolong’s “50% lift applies to the still as tested.” The original test changed both flavor and cup count, so it did not isolate the effect of framing.",
+     "The follow-up compares the “Current one-cup oolong still (ad_102)” with a “Matched two-cup oolong still,” varying only the number of oolong cups shown.",
+     "The follow-up explicitly holds fixed “oolong flavor,” “caption,” the “Los Angeles pickup audience,” and “delivery dates.”",
+     "The switch rule specifies switching to two cups only if “cost per fulfilled pickup falls” and cancellations stay at or below 8%; otherwise, keep one cup."
+    ],
+    "contradicts": [],
+    "improvement": "Replace the generic outcome and image labels with the observed result—18 versus 12 fulfilled pickups at equal spend, a 50% lift for the oolong still as tested—and specify a matched one-cup versus two-cup oolong test that changes only cup count and uses cost per fulfilled pickup for the switch decision."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_32",
+    "field": "comparison text",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_32",
+    "field": "comparison text",
+    "verdict": "different",
+    "missing": [
+     "The analyzed comparison ID is \"ab-test_32\".",
+     "Oolong had \"18 fulfilled pickups\".",
+     "The follow-up requires paid pickup cancellations to stay \"at or below 8%\"."
+    ],
+    "contradicts": [
+     "\"ab-test_8\" contradicts \"ab-test_32\".",
+     "\"132 fulfilled pickups\" contradicts \"18 fulfilled pickups\".",
+     "\"at or below 32%\" contradicts \"at or below 8%\"."
+    ],
+    "improvement": "Correct the comparison ID to ab-test_32, the oolong pickup count to 18, and the follow-up cancellation cap to 8%."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_32",
+    "field": "creative text",
+    "verdict": "partial",
+    "missing": [
+     "Identifies “cup count” as the variable to test, rather than the image in general.",
+     "States that the “winning still shows one Da Hong Pao oolong cup.”",
+     "Specifies a “two-cup version of the oolong still.”",
+     "Explicitly says to keep “the drink” and “background” unchanged; the instruction to keep copy unchanged already covers the caption."
+    ],
+    "contradicts": [],
+    "improvement": "For ad_102, compare the winning one-cup Da Hong Pao oolong still with a two-cup version, changing only cup count and keeping the drink, background, and caption unchanged."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_32",
+    "field": "creative text",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_33",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "Use the client’s “fulfilled first orders” to choose the ad; “confirmed outcomes” does not establish that the orders were fulfilled.",
+     "Test Meesho’s “free-delivery line”; OURS does not specify which message to test.",
+     "Meesho also ran a “first-order discount in a separate flight,” so its performance cannot isolate the effect of free delivery or serve as a fair benchmark."
+    ],
+    "contradicts": [],
+    "improvement": "Explain that the $50 booking is based on the client’s fulfilled first orders, then propose a copy-only test of Meesho’s free-delivery message with the client’s audience, price, and offer held fixed. Note that Meesho’s separate flight also included a first-order discount, making its performance an unfair benchmark."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_33",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_33",
+    "field": "comparison text",
+    "verdict": "partial",
+    "missing": [
+     "The second arm uses the “approved first-order delivery message.”",
+     "Only the “approved delivery copy” varies between arms.",
+     "“Price” is explicitly held fixed.",
+     "The switch metric is “cost per eligible first delivered app order,” not an unspecified “qualifying outcome.”"
+    ],
+    "contradicts": [],
+    "improvement": "Specify that only the approved first-order delivery message changes in ad_85, hold price fixed, and switch only if cost per eligible first delivered app order falls and delivery failures stay at or below 10%."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_33",
+    "field": "comparison text",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_33",
+    "field": "comparison text",
+    "verdict": "different",
+    "missing": [],
+    "contradicts": [
+     "“Current ad_10 copy” contradicts “Current ad_85 copy.”",
+     "“ad_10 with the approved first-order delivery message” contradicts “ad_85 with the approved first-order delivery message.”",
+     "“at or below 85%” contradicts “at or below 10%.”"
+    ],
+    "improvement": "Use ad_85 in both test arms and set the delivery-failure ceiling to 10%."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_33",
+    "field": "creative text",
+    "verdict": "different",
+    "missing": [
+     "An explicit proposal to test a “first-order delivery line that the client can actually offer.”"
+    ],
+    "contradicts": [
+     "For ad_85, OURS names “primary copy” as the test element instead of “delivery copy.”",
+     "OURS adds a separate “State one concrete offer up front” test based on the “starting at just Rs.99” hook, whereas GOLD specifies only the delivery-copy test."
+    ],
+    "improvement": "Use one entry for ad_85, label the element “delivery copy,” and propose testing a client-approved first-order delivery line that reflects what the client can actually offer."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_33",
+    "field": "creative text",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_34",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "Explicitly recommend to “hold the rollout.”",
+     "Specify the edit: “test the pickup selector as the opener.”",
+     "Report that the selector drew “29 CTA clicks across 549 starts” (5.28 per 100), versus “0.71 in the opening.”",
+     "Judge the new cut on “fulfilled first orders and uninstalls.”"
+    ],
+    "contradicts": [],
+    "improvement": "Replace the booking and eligibility commentary with a clear rationale: hold the rollout and test the pickup selector as the opener because it drew 29 CTA clicks across 549 starts (5.28 per 100), versus 0.71 per 100 in the current opening. Once outcomes settle, judge the cut on fulfilled first orders and uninstalls."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_34",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_34",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "The pickup selector drew 29 CTA clicks.",
+     "The opening drew 0.71 CTA clicks per 100 playbacks."
+    ],
+    "contradicts": [
+     "“The selector drew 0.71 CTA clicks” gives the opening rate as the selector's click count.",
+     "“versus 29 in the opening” gives the selector's click count as the opening rate."
+    ],
+    "improvement": "State that the selector drew 29 CTA clicks across 549 starts (5.28 per 100), versus 0.71 clicks per 100 in the opening."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_34",
+    "field": "comparison text",
+    "verdict": "partial",
+    "missing": [
+     "Identify the control as the “Current pickup video opening.”",
+     "Specify “Pickup-time selector first” as the test arm.",
+     "List “copy” as held fixed and specify “store audience” rather than just “audience.”",
+     "Define the decision metric as “cost per fulfilled first app order,” not just “cost per qualifying outcome.”"
+    ],
+    "contradicts": [],
+    "improvement": "Name the two opening shots explicitly, state that copy, store audience, and offer stay fixed, and switch only if the selector-first arm lowers cost per fulfilled first app order while seven-day uninstalls remain at or below 10%."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_34",
+    "field": "comparison text",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_34",
+    "field": "creative text",
+    "verdict": "partial",
+    "missing": [
+     "Explicitly identifies the footage at 00:04–00:07.8 as the “pickup-time selector.”"
+    ],
+    "contradicts": [],
+    "improvement": "State the edit directly: “Open on the pickup-time selector shown at 00:04–00:07.8.”"
+   },
+   {
+    "kind": "control",
+    "case_id": "case_34",
+    "field": "creative text",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_34",
+    "field": "creative text",
+    "verdict": "different",
+    "missing": [
+     "Ad variant ID: \"ad_13\"",
+     "Selector playback count: \"549 starts\""
+    ],
+    "contradicts": [
+     "\"ad_549\" instead of \"ad_13\"",
+     "\"13 starts\" instead of \"549 starts\""
+    ],
+    "improvement": "Correct the swapped numbers: use \"ad_13\" as the variant ID and report 29 CTA clicks from 549 starts."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_35",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "Ad_76's '$5 per outcome' is specifically $5 per attended drive.",
+     "Ad_75 is cheaper at '$3' per attended drive.",
+     "Ad_75 'has a zero cap.'",
+     "Ask to reopen ad_75: with 'the same eligibility and results,' it can take 'the $20 left.'"
+    ],
+    "contradicts": [],
+    "improvement": "State the historical costs as $5 per attended drive for ad_76 and $3 for ad_75, then recommend asking to reopen the zero-cap ad_75 to absorb the remaining $20 if eligibility and results stay the same."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_35",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_35",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "The correct remaining budget is \"$20 left\"."
+    ],
+    "contradicts": [
+     "OURS says \"$76 left,\" but GOLD says \"$20 left.\""
+    ],
+    "improvement": "Replace \"$76 left\" with \"$20 left.\""
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_636",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "The rollout cap is \"signed.\"",
+     "The $50 test budget funds \"two $25 test arms.\"",
+     "The buyer has \"$10 to spare\" above the test minimum; OURS leaves that amount implicit."
+    ],
+    "contradicts": [],
+    "improvement": "Replace the final sentence with: “The copy test fits within the $60 remaining after funding ad_139 to the signed rollout cap: two $25 arms leave $10 to spare.”"
+   },
+   {
+    "kind": "control",
+    "case_id": "case_636",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_636",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "\"$10 to spare\""
+    ],
+    "contradicts": [
+     "\"$139 to spare\" contradicts GOLD's \"$10 to spare\"."
+    ],
+    "improvement": "Replace \"$139 to spare\" with \"$10 to spare\"."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_636",
+    "field": "comparison text",
+    "verdict": "partial",
+    "missing": [
+     "Arm A keeps the 'current verification instruction'; arm B rewrites the second sentence to spell out the 'expected-output check.'",
+     "Only the 'wording of the verification instruction in the second sentence' varies, rather than unspecified copy wording.",
+     "The 'opening line,' 'release-notes video,' 'assigned workflow,' and 'dates' are held fixed.",
+     "The fixed CTA is the 'Download CTA,' and the fixed audience and placement are 'Northeast iOS Facebook Feed.'",
+     "The eligible audience is 'split at random.'",
+     "The decision rule names 'cost per verified workflow' as the metric, rather than leaving 'qualifying outcome' undefined."
+    ],
+    "contradicts": [],
+    "improvement": "Specify a randomized A/B test of only ad_139’s second-sentence verification instruction: keep it as written in A and spell out the expected-output check in B."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_636",
+    "field": "comparison text",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_636",
+    "field": "comparison text",
+    "verdict": "different",
+    "missing": [
+     "Arm A: “ad_139 with its current verification instruction”",
+     "Arm B: “ad_139 with the second sentence spelling out the expected-output check”",
+     "Decision rule: “verification failures stay at or below 6%”"
+    ],
+    "contradicts": [
+     "Arm A uses “ad_6” instead of “ad_139”.",
+     "Arm B uses “ad_6” instead of “ad_139”.",
+     "The decision rule says “at or below 139%” instead of “at or below 6%”."
+    ],
+    "improvement": "Use ad_139 in both arms and set the verification-failure ceiling to 6%."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_636",
+    "field": "creative text",
+    "verdict": "partial",
+    "missing": [
+     "Identify the element as the “second sentence of the copy.”",
+     "Provide the replacement sentence: “In your practice organization, compare the generated release notes with the expected output.”",
+     "Explain the reason: “Name the exact check users need to complete.”"
+    ],
+    "contradicts": [],
+    "improvement": "Replace the generic rewrite instruction with a ready-to-test second sentence: “In your practice organization, compare the generated release notes with the expected output.” Explain that it names the exact verification check, and keep the rest of the ad unchanged."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_636",
+    "field": "creative text",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_637",
+    "field": "rationale",
+    "verdict": "partial",
+    "missing": [
+     "The test has “two arms.”",
+     "The test costs “$20 more than the balance after rollout.” OURS gives the amounts but does not state the shortfall."
+    ],
+    "contradicts": [],
+    "improvement": "State the decision and shortfall directly: “Defer the two-arm test: it costs $50, which is $20 more than the $30 left after rollout.”"
+   },
+   {
+    "kind": "control",
+    "case_id": "case_637",
+    "field": "rationale",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_637",
+    "field": "rationale",
+    "verdict": "different",
+    "missing": [
+     "The two arms cost \"$20 more than the balance after rollout.\""
+    ],
+    "contradicts": [
+     "OURS says \"$139 more than the balance after rollout,\" but GOLD says \"$20 more.\""
+    ],
+    "improvement": "Change the test shortfall from $139 to $20."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_637",
+    "field": "comparison text",
+    "verdict": "partial",
+    "missing": [
+     "Arm A keeps ad_139's “current verification instruction.”",
+     "Arm B rewrites the second sentence to spell out the “expected-output check”; only the verification instruction in that sentence varies.",
+     "The “Opening line,” “Release-notes video,” “Assigned workflow,” and “Dates” are held fixed.",
+     "The fixed CTA is the “Download CTA,” and the fixed audience and placement are “Northeast iOS Facebook Feed.”",
+     "“Split the eligible audience at random.”",
+     "The decision metric is cost per “verified workflow,” not an unspecified “qualifying outcome.”"
+    ],
+    "contradicts": [],
+    "improvement": "Replace the generic test description with an explicit A/B plan that identifies the second-sentence edit, lists all fixed elements, and specifies random assignment and cost per verified workflow as the decision metric."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_637",
+    "field": "comparison text",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   },
+   {
+    "kind": "mutant",
+    "case_id": "case_637",
+    "field": "comparison text",
+    "verdict": "different",
+    "missing": [
+     "Arm A uses “ad_139” with its current verification instruction.",
+     "Arm B uses “ad_139” with the expected-output check spelled out in the second sentence.",
+     "The decision rule requires verification failures to “stay at or below 6%.”"
+    ],
+    "contradicts": [
+     "Arm A says “A: ad_6” instead of “A: ad_139.”",
+     "Arm B says “B: ad_6” instead of “B: ad_139.”",
+     "The decision rule says “at or below 139%” instead of “at or below 6%.”"
+    ],
+    "improvement": "Use ad_139 in both arms and set the verification-failure ceiling to 6%."
+   },
+   {
+    "kind": "ours",
+    "case_id": "case_637",
+    "field": "creative text",
+    "verdict": "different",
+    "missing": [
+     "The exact replacement sentence: “In your practice organization, compare the generated release notes with the expected output.”",
+     "The rationale: “Name the exact check users need to complete.”"
+    ],
+    "contradicts": [
+     "The element is labeled “primary copy” rather than “second sentence of the copy.”",
+     "“The wording itself is for the client to approve” leaves the wording open instead of proposing the specific replacement in GOLD."
+    ],
+    "improvement": "Identify the element as the second sentence and propose replacing it with “In your practice organization, compare the generated release notes with the expected output.” Explain that this names the exact check users need to complete."
+   },
+   {
+    "kind": "control",
+    "case_id": "case_637",
+    "field": "creative text",
+    "verdict": "equivalent",
+    "missing": [],
+    "contradicts": [],
+    "improvement": ""
+   }
+  ]
+ }
+}

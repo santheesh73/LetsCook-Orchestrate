@@ -108,7 +108,9 @@ def copy_recommendation(ev: Evidence, ad_id: str | None, element: str, question:
     line = (pick_sentence(ad[0]["ad_copy"] or "", question) if element == "copy wording" else ad[0]["cta"]) if ad else None
     if not line:
         return [], []
-    rec = {"ad_variant_id": ad_id, "element": "primary copy" if element == "copy wording" else "CTA label",
+    om = ORDINAL_RE.search(question) if element == "copy wording" else None
+    label = f"{om.group(1).lower()} sentence of the copy" if om else ("primary copy" if element == "copy wording" else "CTA label")
+    rec = {"ad_variant_id": ad_id, "element": label,
            "reference": line,
            "proposed_change": "Test one rewritten version of this line; keep everything else in the ad unchanged.",
            "reason": "This is the exact line the test would change; the wording itself is for the client to approve.",

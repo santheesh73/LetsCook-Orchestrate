@@ -88,11 +88,15 @@ def render(case: dict, row, claims, cell_info: list[dict] | None = None, names: 
                    + f"its {metric} is {c['rate']:g}%, outside the {op} {lim} limit.")
     pend = [c for c in cell_info if c["reason"] in ("secondary_pending", "primary_pending") and (c["ad"], c["scope"]) not in funded]
     if pend:
-        c = next((x for x in pend if x["pv"] is not None), pend[0])
-        if c["reason"] == "secondary_pending" and c["pv"] is not None and best_funded is not None:
+        # the pending cell that matters most: one competing for a funded placement's room, then the best primary value
+        same_scope = {c["scope"]: c["pv"] for c in fcells if c["pv"] is not None}
+        c = min(pend, key=lambda x: (x["pv"] is None, x["scope"] not in same_scope,
+                                     (x["pv"] if obj == "cost_per_outcome" else -x["pv"]) if x["pv"] is not None else 0, x["ad"], x["scope"]))
+        ref = same_scope.get(c["scope"], best_funded)
+        if c["reason"] == "secondary_pending" and c["pv"] is not None and ref is not None and obj == "cost_per_outcome":
             out.append(f"{c['ad']} in {_place(names, c['scope'])} still has its {metric} pending, so it is not booked today. "
-                       f"Even if it clears, its {money(c['pv'])} per outcome " + ("is above" if c["pv"] >= best_funded else "would beat")
-                       + f" the funded {money(best_funded)}.")
+                       f"Even if it clears, its {money(c['pv'])} per outcome " + ("is above" if c["pv"] >= ref else "would beat")
+                       + f" the funded {money(ref)}.")
         else:
             what = "outcome count" if c["reason"] == "primary_pending" else metric
             out.append(f"{c['ad']} in {_place(names, c['scope'])} still has its {what} pending, so it cannot change today's booking.")
