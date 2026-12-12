@@ -21,7 +21,8 @@ WORST = re.compile(r"worst-case", re.I)
 ORD = re.compile(r"\b(first|second|third|last)\s+(?:sentence|line)\b", re.I)
 
 COPYCHG = re.compile(r"\b(?:wording|copy|headline|sentence|line|caption)\s+(?:change|edit|tweak|fix)\b|\b(?:rewrite|reword)\b", re.I)
-FAMILIES = ["copy_change", "propose_test", "peer", "testable_sentence", "creative_brief", "block_values", "worst_case", "copy_sentence"]
+COND = re.compile(r"recommend a follow-up creative test for (ad_\d+) only if the current cohort has a settled count of zero", re.I)
+FAMILIES = ["conditional_test", "copy_change", "propose_test", "peer", "testable_sentence", "creative_brief", "block_values", "worst_case", "copy_sentence"]
 
 
 def asked(case: dict) -> set[str]:
@@ -44,6 +45,8 @@ def asked(case: dict) -> set[str]:
         out.add("copy_sentence")
     if COPYCHG.search(q):
         out.add("copy_change")
+    if COND.search(q):
+        out.add("conditional_test")
     return out
 
 
@@ -55,12 +58,15 @@ def check(case: dict, rec: dict, raw) -> tuple[set[str], set[str], list[str]]:
     cmps = json.loads(rec["comparisons_json"])
     crs = json.loads(rec["creative_recommendations_json"])
     proposed = [c for c in cmps if c.get("status") == "proposed"]
-    if "propose_test" in fam:
+    cond_q = COND.search(case["question"]) is not None  # a conditional test is judged by its own rule below
+    if "propose_test" in fam and cond_q:
+        covered.add("propose_test")
+    elif "propose_test" in fam:
         if len(proposed) == 1 and proposed[0].get("decision_rule"):
             covered.add("propose_test")
         else:
             errs.append(f"ask coverage: a proposed test was asked for but {len(proposed)} proposed comparisons with a decision_rule were found")
-    elif proposed:
+    elif proposed and not cond_q:
         errs.append("ask coverage: a proposed test was not asked for")
     peers = [c for c in crs if c.get("element") == "peer-inspired idea"]
     if "peer" in fam:
@@ -109,6 +115,24 @@ def check(case: dict, rec: dict, raw) -> tuple[set[str], set[str], list[str]]:
             covered.add("worst_case")
         else:
             errs.append("ask coverage: worst-case ask not answered in the rationale")
+    mc = COND.search(case["question"])
+    if mc:
+        ad = mc.group(1)
+        # the current cohort is the ad in the case's eligible scopes (ineligible scopes are evidence only)
+        sids = [x["scope_id"] for x in raw.q("case_scopes", "SELECT scope_id FROM case_scopes WHERE case_id=? AND eligible=1 ORDER BY scope_id", case["case_id"])]
+        dels = [d for sid in sids for d in raw.q("delivery_report", "SELECT delivery_id FROM delivery_report WHERE scope_id=? AND ad_id=? "
+                "AND delivery_date<=? ORDER BY delivery_id", sid, ad, case["as_of"])]
+        outs = [raw.outcome(d["delivery_id"], case["success_event"], case["as_of"]) for d in dels]
+        settled_zero = bool(outs) and all(o is not None and o["count"] is not None for o in outs) and sum(o["count"] for o in outs) == 0
+        if settled_zero:
+            if len(proposed) == 1 and ad in json.dumps(proposed[0]):
+                covered.add("conditional_test")
+            else:
+                errs.append(f"ask coverage: {ad} has a settled count of zero, so exactly one follow-up test naming it is required")
+        elif proposed:
+            errs.append(f"ask coverage: {ad} is not settled at zero, so no follow-up test may be recommended")
+        else:
+            covered.add("conditional_test")
     if "copy_change" in fam:
         if any(c.get("element") in ("primary copy", "CTA label") for c in crs):
             covered.add("copy_change")

@@ -78,6 +78,15 @@ usage is logged to `traces/llm_usage.jsonl` (see `evaluation/usage_report.md`). 
   cannot be booked.
 - **case_59 ad_102.** The kickoff's +31.75 was wrong. floor(135 x 220 / 1,024.2) = floor(28.998) = 28, so
   28 x ($6.30 - $0.55) - $135 = +$26.00. The decision (ad_101 at +$46.65) is unchanged.
+- **Shared caps (authorized allocation change).** A question that says "the shared cap covers ad_A and ad_B together
+  ... is $N" is a portfolio cap over those ads, effective from the latest amount dated on or before `as_of`. The
+  planner fills best cells first and stops at the group's remaining room. Applying it changed exactly 9 scored cases
+  (82, 207, 221, 332, 333, 375, 392, 416, 523): the second ad shrinks and $15 becomes unallocated. The verifier checks
+  the group sum independently.
+- **Conditional follow-up test.** "Recommend a follow-up creative test for ad_X only if the current cohort has a
+  settled count of zero": the cohort is ad_X in the case's eligible scopes (ineligible scopes are evidence only).
+  Met (every delivery confirmed, sum 0) gives exactly one proposed test on ad_X; pending or non-zero gives none and the
+  rationale says why (10 cases met, 10 not met).
 - **Row order.** Output never depends on the physical row order of the dataset: tables are loaded in canonical order,
   every query has a total `ORDER BY`, and every output list is sorted (metamorphic invariant `shuffle_all_tables_reversed`).
 

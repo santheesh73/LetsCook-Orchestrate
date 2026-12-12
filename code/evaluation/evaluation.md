@@ -8,6 +8,7 @@ Ask coverage by family (each detected ask must be answered by a matching field):
 
 | ask family | asked | covered |
 |---|---|---|
+| conditional_test | 20 | 20 |
 | copy_change | 1 | 1 |
 | propose_test | 111 | 111 |
 | peer | 19 | 19 |

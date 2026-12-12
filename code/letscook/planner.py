@@ -29,15 +29,20 @@ def sort_key(item: dict):
     return (item["score"], -item["headroom"], -(item["outcomes"] or 0), item["ad"], item["scope"])
 
 
-def greedy(items: list[dict], caps: dict, budget: float) -> list[tuple[dict, float]]:
-    """caps: scope_id -> remaining scope room. Fill best cells first to their cap."""
+def greedy(items: list[dict], caps: dict, budget: float, groups: list[dict] | None = None) -> list[tuple[dict, float]]:
+    """caps: scope_id -> remaining scope room. groups: [{"ads": set, "left": usd}] shared caps over several ads.
+    Fill best cells first to their cap (cells, scopes and shared groups form a laminar family, so greedy is optimal)."""
     left, plan = budget, []
+    groups = groups or []
     for it in sorted(items, key=sort_key):
-        amt = min(it["cap"], caps.get(it["scope"], it["cap"]), left)
+        mine = [g for g in groups if it["ad"] in g["ads"]]
+        amt = min([it["cap"], caps.get(it["scope"], it["cap"]), left] + [g["left"] for g in mine])
         if amt <= 0:
             continue
         plan.append((it, amt))
         caps[it["scope"]] = caps.get(it["scope"], it["cap"]) - amt
+        for g in mine:
+            g["left"] -= amt
         left -= amt
     return plan
 

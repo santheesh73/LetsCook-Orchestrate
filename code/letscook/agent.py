@@ -149,6 +149,8 @@ class Agent:
             if c.scope_cap is not None:
                 caps[c.scope_id] = c.scope_cap
         plan: list[tuple[dict, float]] = []
+        shared_groups: list[dict] = []
+        cond_note = None
         if hard:
             row.decision_status = "unresolved"
             row.rationale = ("No allocation: " + hard[0]["span"] + " cannot be evaluated reliably; "
@@ -158,7 +160,10 @@ class Agent:
                                   incentive, caps)
             plan = [(i, i["price"]) for i in best]
         else:
-            plan = P.greedy(items, dict(caps), budget)
+            groups = [{"ads": set(c["ads"]), "left": float(c["value"]), "cap": float(c["value"])}
+                      for c in contract["constraints"] if c["type"] == "shared_cap"]
+            plan = P.greedy(items, dict(caps), budget, groups)
+            shared_groups = groups
 
         row.allocations = [{"ad_variant_id": i["ad"], "scope": {"scope_id": i["scope"]},
                             "allocation_usd": P.num(a)} for i, a in plan]
@@ -170,10 +175,29 @@ class Agent:
                 comps, crefs = analyzed(self.ev, case)
                 row.comparisons += comps
                 refs += crefs
-            if PROPOSE_ASK.search(case["question"]):
-                prop = proposed(case, cand_ads[0] if cand_ads else None, row.allocations, budget)
+            cond = next((c for c in contract["constraints"] if c["type"] == "conditional_test"), None)
+            cond_note = None
+            cond_ok = True
+            test_ad = cand_ads[0] if cand_ads else None
+            if cond:
+                # "recommend a follow-up test for ad_X only if its current cohort has a settled count of zero":
+                # settled means every delivery has a confirmed count; pending is not zero.
+                tcells = [c for c in cells if c.ad_id == cond["ad"]]
+                counts = [M.cell_stats(c)["outcomes"] for c in tcells]
+                if counts and all(n is not None for n in counts) and sum(counts) == 0:
+                    cond_note = (f"{cond['ad']} has a settled count of zero, so a follow-up creative test is recommended "
+                                 f"for it.")
+                    test_ad = cond["ad"]
+                else:
+                    cond_ok = False
+                    why = ("it has no delivery by the cutoff" if not counts else
+                           "its outcome count is still pending, not settled at zero" if any(n is None for n in counts) else
+                           f"its settled count is {sum(counts)}, not zero")
+                    cond_note = f"No follow-up test is recommended for {cond['ad']}: {why}."
+            if PROPOSE_ASK.search(case["question"]) and cond_ok:
+                prop = proposed(case, test_ad, row.allocations, budget)
                 row.comparisons.append(prop)
-                crec, crefs2 = copy_recommendation(self.ev, cand_ads[0] if cand_ads else None, prop["varied"][0], case["question"])
+                crec, crefs2 = copy_recommendation(self.ev, test_ad, prop["varied"][0], case["question"])
                 row.creative_recommendations += crec
                 refs += crefs2
             if COPY_CHANGE_ASK.search(case["question"]) and not PROPOSE_ASK.search(case["question"]) and cand_ads:
@@ -210,6 +234,12 @@ class Agent:
                 row.rationale = render(case, row, row.claims) if cell_info else self._rationale(case, row, plan, mode)
                 if not plan:
                     row.decision_reason = "no_feasible_allocation:objective" if items else "no_feasible_allocation:gates"
+            for g in shared_groups:
+                if g["left"] <= 1e-9:
+                    row.rationale += (f" The shared cap of ${P.num(g['cap'])} covers {' and '.join(sorted(g['ads']))} together "
+                                      f"and is fully used.")
+            if cond_note:
+                row.rationale += " " + cond_note
             if tol:
                 if not tol["ok"] and items:
                     names = ", ".join(f"{i['ad']} in {i['scope']}" for i in items)

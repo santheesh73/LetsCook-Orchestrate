@@ -29,6 +29,15 @@ from asks import Tally  # noqa: E402
 TALLY = Tally()
 
 
+def shared_caps(case: dict) -> list[tuple[set, float]]:
+    """Shared caps stated in the question text: ads covered together and the latest amount effective by as_of."""
+    q = case["question"]
+    m = re.search(r"shared cap covers ((?:ad_\d+(?:,\s*|\s+and\s+)?)+) together", q, re.I)
+    amts = [(d, float(v.replace(",", ""))) for d, v in re.findall(
+        r"shared cap published and effective on (\d{4}-\d{2}-\d{2}) (?:is|was) \$(\d[\d,]*(?:\.\d+)?)", q, re.I) if d <= case["as_of"]]
+    return [(set(re.findall(r"ad_\d+", m.group(1))), max(amts)[1])] if m and amts else []
+
+
 class Raw:
     def __init__(self):
         self.c = {n: con(n) for n in ["ads", "case_scopes", "delivery_report", "outcome_reports",
@@ -137,6 +146,10 @@ def verify_case(raw: Raw, case: dict, rec: dict) -> tuple[str, list[str]]:
             rate = num / den * 100 if den else None
             if rate is None or not ((rate <= lim_pct) if op == "<=" else (rate >= lim_pct)):
                 fails.append(f"{ad}/{sid}: secondary {rate} violates {op} {lim_pct}")
+    for ads_, cap_ in shared_caps(case):
+        used = sum(a["allocation_usd"] for a in allocs if a["ad_variant_id"] in ads_)
+        if used > cap_ + 1e-6:
+            fails.append(f"shared cap ${cap_:g} over {sorted(ads_)} exceeded: ${used:g} allocated")
     # 6 optimality certificate (greedy modes): no unfunded passing cell with room while budget is unallocated
     indivisible = any((raw.limit(a["scope"]["scope_id"], a["ad_variant_id"], as_of) or {}).get("reason", "")
                       .lower().find("indivisible") >= 0 or "full $" in (raw.limit(a["scope"]["scope_id"],
@@ -155,6 +168,9 @@ def verify_case(raw: Raw, case: dict, rec: dict) -> tuple[str, list[str]]:
             lim = raw.limit(k[1], k[0], as_of)
             if lim and lim["max_spend_usd"] == 0:
                 continue
+            if any(k[0] in ads_ and sum(a["allocation_usd"] for a in allocs if a["ad_variant_id"] in ads_) >= cap_ - 1e-6
+                   for ads_, cap_ in shared_caps(case)):
+                continue  # the shared cap is used up, so this cell has no room
             caps = [c for c in (sc["max_spend_usd"] - per_scope.get(k[1], 0) + funded.get(k, 0)
                                 if sc["max_spend_usd"] is not None else None,
                                 lim["max_spend_usd"] if lim and lim["max_spend_usd"] is not None else None)

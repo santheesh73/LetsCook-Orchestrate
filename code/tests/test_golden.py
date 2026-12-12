@@ -176,3 +176,31 @@ def test_block_explanations_case_54_projection_stated(agent):
     assert "floor(150 × 108 ÷ 1453.08)) projects 11" not in r.rationale  # wording check below
     assert "its $150 block projects 11 outcomes (floor(150 × 108 ÷ 1453.08))" in r.rationale
     assert "ad_42 in scope_336: its $71 block projects 7 outcomes" in r.rationale
+
+
+def test_shared_cap_82_second_ad_reduced(agent):
+    # "The shared cap covers ad_135 and ad_136 together ... is $110": the per-ad limits alone would allow 125.
+    row = agent.solve(case("case_82"))
+    shared = sum(v for (ad, _), v in alloc(row).items() if ad in ("ad_135", "ad_136"))
+    assert shared == 110
+    assert row.unallocated_budget_usd == 15
+    assert "shared cap of $110" in row.rationale
+
+
+def test_greedy_shared_group_room():
+    from letscook.planner import greedy
+    items = [{"ad": "a", "scope": "s1", "cap": 70, "score": 1.0, "headroom": 0, "outcomes": 5},
+             {"ad": "b", "scope": "s2", "cap": 60, "score": 2.0, "headroom": 0, "outcomes": 5}]
+    plan = greedy(items, {}, 200, groups=[{"ads": {"a", "b"}, "left": 100}])
+    assert [(i["ad"], amt) for i, amt in plan] == [("a", 70), ("b", 30)]
+
+
+def test_conditional_test_met_not_met_and_pending(agent):
+    # case_55: ad_46's eligible cohort (scope_338) is settled at zero -> exactly one proposed test, on ad_46.
+    r = agent.solve(case("case_55"))
+    assert [c["status"] for c in r.comparisons] == ["proposed"]
+    assert "settled count of zero" in r.rationale
+    # case_83: ad_75's count is still pending -> no proposed test, and the row says why.
+    r = agent.solve(case("case_83"))
+    assert not r.comparisons
+    assert "No follow-up test is recommended for ad_75" in r.rationale
