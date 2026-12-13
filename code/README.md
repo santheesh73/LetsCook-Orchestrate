@@ -18,7 +18,7 @@ The model/code boundary: a model never produces a number that reaches `output.cs
 ## Setup
 
 ```bash
-python3 -m pip install -r requirements.txt      # jsonschema, pytest, ruff, pillow; openai only if you enable it
+python3 -m pip install -r requirements.txt      # jsonschema, pytest, ruff, pillow, openai (openai is imported only for a call the replay cache does not hold)
 ```
 
 Python 3.11+. Environment variable names (values are never stored in the repo): `OPENAI_API_KEY` (required by `main.py`; the run stops before row 1 without it),
@@ -53,6 +53,10 @@ python3 tools/compare_samples.py output_sample.csv    # after `main.py --sample`
 python3 evaluation/gate.py                            # R3 gate lines from the run's own artifacts
 python3 -m pytest tests                               # unit, golden and adversarial tests
 ```
+
+Two tests (`test_docs.py` line citations, `test_llm.py` cache-dir path) assume the repository layout (folder named `code`, `DESIGN.md` at the root) and fail when run from the unzipped `code.zip`; the other 182 pass there.
+
+The evaluator is built for the full 500-row output. After a partial run (`--limit 5`) it still runs: it reports a contract error for each missing case and gives a verdict for the rows that exist.
 
 ## How it works
 

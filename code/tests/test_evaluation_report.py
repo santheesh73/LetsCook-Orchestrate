@@ -33,3 +33,11 @@ def test_holdout_score_counts_matches():
     labels = [{"case_id": "c1", "holdout": 1, "expected": {"allocations": [{"ad": "ad_1", "scope": "scope_1", "usd": 50}], "unallocated_usd": 10}},
               {"case_id": "c2", "holdout": 0, "expected": {"allocations": [], "unallocated_usd": 5}}]
     assert report.holdout_score(labels, {"c1": ROW}) == (1, 1)
+
+
+def test_holdout_score_skips_a_label_whose_row_is_not_in_a_partial_output():
+    # a `--limit 5` run writes 5 rows; the evaluator must report the holdout labels it can score instead of raising KeyError
+    labels = [{"case_id": "c1", "holdout": 1, "expected": {"allocations": [{"ad": "ad_1", "scope": "scope_1", "usd": 50}], "unallocated_usd": 10}},
+              {"case_id": "c9", "holdout": 1, "expected": {"allocations": [], "unallocated_usd": 5}}]
+    assert report.holdout_score(labels, {"c1": ROW}) == (1, 1)
+    assert report.holdout_score(labels, {}) == (0, 0)
