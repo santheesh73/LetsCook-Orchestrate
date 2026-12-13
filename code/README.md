@@ -8,6 +8,7 @@ code computes every number, applies every gate, plans the money and checks every
 |---|---|---|
 | PARSE | `parse.py` (+ `adapter.py`, `scanner.py` as independent checkers) | model reads the request into a contract; scanner and templates re-read it; a disagreement goes to one resolve call that must quote the request |
 | LOAD | `tools.py`, `media.py` | code: the only door to data; cutoff inside every loader; opened-records ledger; corrupt media to `evaluation/unread.csv` |
+| FIT | `fit.py` | when a question or a signed note states a requirement on the shipped creative, the model maps it to facets and judges each candidate with a quote; code checks every facet against the records (CTA, media kind, places, exact quotes) and a candidate that does not fit is not fundable (no fit: no spend). `LETSCOOK_FIT=off` disables it for tests |
 | INVESTIGATE | `investigate.py` | model opens evidence (cap 8 steps); code drops findings that cite unopened ids, downgrades unsafe pooling and peer verdicts, and opens anything the decision needs but the model skipped |
 | DECIDE | `evidence.py`, `metrics.py`, `planner.py`, `menu.py`, `optimality.py` | code only; an optimality certificate runs on every row |
 | WRITE | `wording.py`, `claims.py`, `renderer.py` | model rewords code-rendered text; code checks numbers, quotes, statuses and record ids; one retry, then the code text is kept and the row flagged |
@@ -35,7 +36,7 @@ PARSE_CONFLICT_POLICY=template_wins OPENAI_API_KEY=<your key> python3 main.py   
 ```
 
 With the shipped `cache/` every model call is a cache hit, so the command makes no paid call and gives a byte-identical `output.csv`; any key value works for a pure replay.
-`PARSE_CONFLICT_POLICY=template_wins` settles the few requests where the model's parse and the independent scanner disagree (3 of 500) in favour of the scanner. The shipped `output.csv` was produced this way (decision D-19: in a fresh no-cache run the default `model_resolve` let the model's reading win on one menu request, EX-10). The final `output.csv` has sha256 `29d29b551051af671031f4f67c4bcf0e9c6f69a546a3a818c8226d998e954a39`; two replays in a row gave the same bytes.
+`PARSE_CONFLICT_POLICY=template_wins` settles the few requests where the model's parse and the independent scanner disagree (3 of 500) in favour of the scanner. The shipped `output.csv` was produced this way (decision D-19: in a fresh no-cache run the default `model_resolve` let the model's reading win on one menu request, EX-10). The final `output.csv` has sha256 `9b6e47ccb5cdf86d820431524e8fbdae9d7b3a9bd6c457c0e2e2da297e9ae0e4`; two replays in a row gave the same bytes.
 Flags: `--input --cases --limit --no-cache --shuffle --workers N --offline` (`--offline` is for tests: it replays the cache, never writes the root `output.csv`).
 Exit codes: 0 ok, 1 a row failed, 2 refused (missing key, or `--offline` aimed at the root output), 3 cost guard, 4 the run failed its own validation and nothing was written.
 
@@ -154,5 +155,5 @@ never call or pay for a model.
 
 ## Known limits
 
-See `docs/EXCEPTIONS.md` (EX-1 to EX-10: asks read but not choosing outputs, ADAPT covers three facets, findings advisory, case_570 placement note,
+See `docs/EXCEPTIONS.md` (EX-1 to EX-10: asks read but not choosing outputs, ADAPT covers three facets, findings advisory, the placement-fit match being the model's judgement (case_75 pinned as no spend),
 5 rows hit the step cap, prompts do not yet delimit tool results, slot-inventory test cost, the cost guard projecting in-flight spend, a booking reading with no count) and `SOLUTION.md` ("Deviations and open decisions").

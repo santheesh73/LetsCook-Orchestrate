@@ -92,7 +92,10 @@ def spent_usd() -> float:
     pin, pout = prices()
     tot = 0.0
     for line in USAGE.read_text(encoding="utf-8").splitlines():
-        r = json.loads(line)
+        try:
+            r = json.loads(line)
+        except json.JSONDecodeError:  # a line another worker is still writing; it is counted on the next check
+            continue
         tot += r["input_tokens"] * pin / 1e6 + r["output_tokens"] * pout / 1e6
     return tot
 
