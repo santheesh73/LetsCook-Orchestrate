@@ -46,7 +46,7 @@ the row funds the right plan and proposes one test, but has no cost, available-b
 Pinned by `tests/test_golden.py::test_known_gap_ex8_slot_inventory_case_433_pins_current_behaviour`.
 If more such rows appear, the fix is a general slot-inventory term returned by the parse stage with its limit id (like the contribution term).
 
-## EX-9 Cost guard projects in-flight spend (found by the final no-cache run) - fix in EX-12, not shipped
+## EX-9 Cost guard projects in-flight spend (found by the final no-cache run) - FIXED and shipped (Block B)
 `llm.cost_guard` (`llm.py:107`, called from `main.py:103` after each finished case) divides the spend of every call made so far by
 the number of finished cases. With six workers the calls of cases still in flight are counted but their cases are not, so the early
 projection is high. In the final run it raised `CostGuard` ("projected $65.87 passes COST_GUARD_USD $60.00", exit 3) while the real
@@ -55,7 +55,7 @@ spend was about $17. The executor still drained every future, so all 500 checkpo
 Pinned by `tests/test_final_exceptions.py::test_ex9_cost_guard_projects_in_flight_spend_over_the_finished_cases`.
 Fix if reopened: project from finished cases only (record spend per finished case), or ignore the guard until a minimum number of cases is done.
 
-## EX-10 A booking reading with no count is supported by any exact quote (found by the final no-cache run) - fix in EX-12, not shipped
+## EX-10 A booking reading with no count is supported by any exact quote (found by the final no-cache run) - FIXED and shipped (Block B)
 In the parse stage `_need("booking", value)` (`parse.py:191-193`) returns no required numbers when `max_bookings` is null, so
 `quote_supports` (`parse.py:195`) accepts any exact piece of the request as support for that reading. For one request the model read a
 two-option menu as a single quoted block, the scanner read it correctly as a menu, the resolve call sided with the model and the row
@@ -72,7 +72,7 @@ Fix if reopened: for a booking reading with no count, require the quote to conta
 - **case_433** (EX-8): no cost, available-budget or deadline fields for the slot-inventory test.
 
 
-## EX-12 Fixes for EX-9 and EX-10 written, tested, and NOT shipped (final documentation round)
+## EX-12 Fixes for EX-9 and EX-10 - applied in Block B; the case_168 wording cell is now the regenerated variant
 Both fixes exist as a patch: `code/docs/patches/ex9_ex10_fix.patch` (EX-9: the cost guard waits for `GUARD_MIN_CASES` = 30 finished cases before it
 projects; EX-10: a booking reading with no count needs a quote with a booking cue). With the patch applied, pytest passes (226 tests, with the
 two EX tests rewritten) and the scored decisions are unchanged, but the shipped `output.csv` is NOT byte-identical: the run fingerprint covers
@@ -83,3 +83,12 @@ both are faithful rewrites of the same ad line). The rule for this round was byt
 Consequence to state plainly: the shipped `output.csv` reproduces byte for byte from the shipped checkpoints (`code/traces/`) with the README command; a
 regeneration from the cache alone after any code edit differs on that one wording cell. Affected rows: 1 of 500, wording only. Allocations, unallocated
 amounts, metrics, comparisons and citations are identical in both.
+
+### Status after Block B (measured run)
+The patch is applied in `letscook/llm.py` (`GUARD_MIN_CASES` = 30, chosen: in-flight inflation is at most 6/30 = 20%) and `letscook/parse.py`
+(`BOOKING_CUE`). Both have tests that failed first (`tests/test_final_exceptions.py`, `tests/test_llm.py`); pytest 233 passed, ruff clean.
+Regenerating from the cache after the patch gives output sha256 `e694e9f2...` with 0 differing rows from the pre-patch Block A output, so the
+patch changes no allocation, unallocated amount, metric or text. case_168's proposed line is the em-dash variant (three of three cache regenerations
+agree), so the shipped file now equals what the README command regenerates. Cold parse check without `template_wins` (`PARSE_CONFLICT_POLICY=model_resolve`,
+cache copy, `--no-cache`, three runs): case_293 books Seattle+Boston $60+$60 with $0 unallocated and case_442 books $58+$42 with $20 unallocated in 3 of 3
+runs (parse_status agreed, agreed, resolved).

@@ -173,6 +173,7 @@ def covered(field: str, value, fams: set[str]) -> bool | None:
     return bool(fams & ADAPT_FAMILY[field]) if field in ADAPT_FAMILY else None
 
 
+BOOKING_CUE = re.compile(r"block|reserv|option|bundle|menu|book|indivisible|package|slot", re.I)  # chosen: words a booking sentence uses; a reading with no count needs one (EX-10)
 WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
 
 
@@ -199,6 +200,8 @@ def quote_supports(field: str, value, quote: str, sources: list[str]) -> bool:
         return False
     have = {f"{float(x.replace(',', '')):g}" for x in NUMS.findall(quote)}
     have |= {f"{float(n):g}" for w, n in WORDS.items() if re.search(rf"\b{w}\b", quote, re.I)} if field == "booking" else set()
+    if field == "booking" and value and value["max_bookings"] is None and not BOOKING_CUE.search(quote):
+        return False
     if field == "conditional_test" and value and value["ad"] not in quote:
         return False
     if field == "per_ad_value" and not all(a in quote for a in (value or {})):
