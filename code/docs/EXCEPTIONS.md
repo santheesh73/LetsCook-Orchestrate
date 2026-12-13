@@ -46,7 +46,7 @@ the row funds the right plan and proposes one test, but has no cost, available-b
 Pinned by `tests/test_golden.py::test_known_gap_ex8_slot_inventory_case_433_pins_current_behaviour`.
 If more such rows appear, the fix is a general slot-inventory term returned by the parse stage with its limit id (like the contribution term).
 
-## EX-9 Cost guard projects in-flight spend (found by the final no-cache run)
+## EX-9 Cost guard projects in-flight spend (found by the final no-cache run) - fix in EX-12, not shipped
 `llm.cost_guard` (`llm.py:107`, called from `main.py:103` after each finished case) divides the spend of every call made so far by
 the number of finished cases. With six workers the calls of cases still in flight are counted but their cases are not, so the early
 projection is high. In the final run it raised `CostGuard` ("projected $65.87 passes COST_GUARD_USD $60.00", exit 3) while the real
@@ -55,7 +55,7 @@ spend was about $17. The executor still drained every future, so all 500 checkpo
 Pinned by `tests/test_final_exceptions.py::test_ex9_cost_guard_projects_in_flight_spend_over_the_finished_cases`.
 Fix if reopened: project from finished cases only (record spend per finished case), or ignore the guard until a minimum number of cases is done.
 
-## EX-10 A booking reading with no count is supported by any exact quote (found by the final no-cache run)
+## EX-10 A booking reading with no count is supported by any exact quote (found by the final no-cache run) - fix in EX-12, not shipped
 In the parse stage `_need("booking", value)` (`parse.py:191-193`) returns no required numbers when `max_bookings` is null, so
 `quote_supports` (`parse.py:195`) accepts any exact piece of the request as support for that reading. For one request the model read a
 two-option menu as a single quoted block, the scanner read it correctly as a menu, the resolve call sided with the model and the row
@@ -70,3 +70,16 @@ Fix if reopened: for a booking reading with no count, require the quote to conta
 - **case_75** (FIT, EX-5): the model found no verified match for the "ownership breakdown" visual facet, so the row books nothing ($130 unallocated). The compliant ad is expected to be ad_54 (CTA Learn More, art text "See spend by team, project or key"). Not fitted: tuning the stage to this one row would be fitting. Pinned by `tests/test_placement_fit.py::test_case_75_fails_closed_when_no_art_is_verified_to_show_the_breakdown`.
 - **case_162** (exact cost tie, checked): ad_75 and ad_76 both cost $6.33 per outcome in scope_1146. The tie is settled by secondary headroom (D-8: 14.0% vs 14.29% no-show), not by ad ID. The signed note (ad-limit_686, ad-limit_689) says the placement uses Learn More and needs a caption that asks how the exact trim fits a route; ad_75 (Learn More, caption asks about a route) fits and ad_76 (Book Now) does not, so the funded ad is the compliant one. But the FIT stage returned `none` (no verified facets) for this row, so the right answer comes from the headroom tie-break, not from the requirement. Not fitted; a cold re-run keeps the same allocation because headroom decides.
 - **case_433** (EX-8): no cost, available-budget or deadline fields for the slot-inventory test.
+
+
+## EX-12 Fixes for EX-9 and EX-10 written, tested, and NOT shipped (final documentation round)
+Both fixes exist as a patch: `code/docs/patches/ex9_ex10_fix.patch` (EX-9: the cost guard waits for `GUARD_MIN_CASES` = 30 finished cases before it
+projects; EX-10: a booking reading with no count needs a quote with a booking cue). With the patch applied, pytest passes (226 tests, with the
+two EX tests rewritten) and the scored decisions are unchanged, but the shipped `output.csv` is NOT byte-identical: the run fingerprint covers
+`letscook/*.py`, so any edit there makes the run regenerate every row from the cache instead of resuming from the shipped checkpoints, and that
+regeneration moves exactly one cell: case_168's `creative_recommendations_json.proposed_change` (cached wording
+"...unlimited plan. Bring four eligible phones." in the shipped file; "...unlimited plan—bring four eligible phones." in a cache regeneration;
+both are faithful rewrites of the same ad line). The rule for this round was byte-identical output, so the patch is not applied.
+Consequence to state plainly: the shipped `output.csv` reproduces byte for byte from the shipped checkpoints (`code/traces/`) with the README command; a
+regeneration from the cache alone after any code edit differs on that one wording cell. Affected rows: 1 of 500, wording only. Allocations, unallocated
+amounts, metrics, comparisons and citations are identical in both.
