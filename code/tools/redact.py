@@ -19,6 +19,7 @@ EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\*\.[A-Za-z0-9-]+)*\\*\.
 KEY = re.compile(r"(?<![A-Za-z0-9])(?:sk-[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|"
                  r"AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{30,}|xox[abprs]-[A-Za-z0-9-]{10,})")
 # the verification scan: any email-shaped string, or a key-shaped token starting at a word boundary
+CUT_KEY = re.compile(r"(?<![A-Za-z0-9])sk-[A-Za-z0-9_-]*\[redacted-key\][A-Za-z0-9_-]*")
 SCAN = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}|(?<![A-Za-z0-9])sk-[A-Za-z0-9]")
 
 
@@ -40,9 +41,11 @@ def redact_text(text: str, handles: set[str] | frozenset[str] = frozenset()) -> 
     out = EMAIL.sub("[redacted-email]", text)
     for h in sorted(handles, key=len, reverse=True):
         out = re.sub(rf"(?<![A-Za-z0-9]){re.escape(h)}(?![A-Za-z0-9])", "[redacted-email]", out)
+    out = CUT_KEY.sub("[redacted-key]", out)  # a key an older pass already cut: prefix + label + the tail that was left behind
+    out = KEY.sub("[redacted-key]", out)  # whole key shapes first: replacing a fragment first would break the shape and leave the tail
     for lit in filter(None, os.environ.get("REDACT_LITERALS", "").split(",")):  # fragments of revoked keys seen in earlier commands
         out = out.replace(lit, "[redacted-key]")
-    return KEY.sub("[redacted-key]", out)
+    return out
 
 
 def scan_text(text: str) -> list[str]:
