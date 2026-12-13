@@ -21,7 +21,7 @@ from letscook import flags, llm, media  # noqa: E402
 from letscook.agent import Agent  # noqa: E402
 from letscook.fingerprint import run_fingerprint  # noqa: E402
 from letscook.types import Row  # noqa: E402
-from letscook.writer import write_csv  # noqa: E402
+from letscook.writer import RunInvalid, write_csv  # noqa: E402
 
 CODE = Path(__file__).resolve().parent
 ROOT = next((b for b in (Path(os.environ["DATASET_ROOT"]) if os.environ.get("DATASET_ROOT") else CODE.parent, CODE.parent, CODE, Path.cwd())
@@ -141,7 +141,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"stopped by cost guard: {exc}", file=sys.stderr)
         return 3
     out.parent.mkdir(parents=True, exist_ok=True)
-    write_csv(rows, out)
+    try:
+        write_csv(rows, out, cases)
+    except RunInvalid as exc:
+        print(f"refused to write {out}: {exc}", file=sys.stderr)
+        return 4
     write_traces(rows, args)
     flags.write(args.flags)
     media.write_unread(args.unread)
