@@ -212,6 +212,9 @@ def analyzed(ev: Evidence, case: dict) -> tuple[list[dict], list[dict]]:
         out.append({"status": "analyzed", "comparison_id": cid, "arms": list(arms), "varied": varied,
                     "held_fixed": _fixed_list(rows[0]["held_fixed"]) or ["audience", "placement"],
                     "finding": "; ".join(parts) + f". Evidence level: {level}.{extra}"})
+        # REQ-C-CITE: the completed test is itself a source of this row's finding (worked plans cite the ab-test id)
+        refs.append({"source_id": cid, "detail": f"Completed A/B test, {' vs '.join(arms)}, reported {max(r['reported_on'] for r in rows)}; "
+                                                 "the arm results and evidence level in comparisons_json come from its deliveries."})
     return out, refs
 
 

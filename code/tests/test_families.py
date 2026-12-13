@@ -161,3 +161,21 @@ def test_invented_second_change_drops_isolation(tmp_path):
                               "WHERE a.comparison_id='ab-test_71' ORDER BY a.arm_id")]
     db = mutated_db(tmp_path, f"UPDATE ads SET cta='Invented new button' WHERE ad_id='{ids[1]}'")
     assert _level(solve(db, row)) == "supported comparison"
+
+
+# ---- REQ-C-CITE: a comparison the row analyzes is itself a cited source (problem_statement.md: "reports, comparisons, or creatives used") ----
+def test_analyzed_comparison_id_is_cited_in_evidence_refs(agent):
+    # worked plans cite the ab-test id (case_01 "ab-test_01", case_32 "ab-test_32"); ours named it in comparisons_json only
+    for cid in ("case_71", "case_80", "case_126"):
+        row = agent.solve(case(cid))
+        cmp_ids = [c["comparison_id"] for c in row.comparisons if c["status"] == "analyzed"]
+        assert cmp_ids, cid
+        refs = {r["source_id"]: r["detail"] for r in row.evidence_refs}
+        for cmp_id in cmp_ids:
+            assert cmp_id in refs and refs[cmp_id], (cid, cmp_id)
+
+
+def test_proposed_test_has_no_comparison_ref(agent):
+    # a proposed test has comparison_id null; nothing may be cited for it
+    row = agent.solve(case("case_121"))
+    assert all(c["comparison_id"] is None for c in row.comparisons) and not any(r["source_id"].startswith("ab-test") for r in row.evidence_refs)

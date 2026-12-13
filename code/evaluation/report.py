@@ -38,7 +38,7 @@ def holdout_score(labels: list[dict], rows: dict[str, dict]) -> tuple[int, int]:
     """(matches, total) on holdout rows: allocations and unallocated amount only."""
     ok = n = 0
     for lab in labels:
-        if not lab.get("holdout"):
+        if not lab.get("holdout") or lab["case_id"] not in rows:  # a partial run (--limit) has no row for some holdout labels
             continue
         r, exp = rows[lab["case_id"]], lab["expected"]
         got = sorted((a["ad_variant_id"], a["scope"]["scope_id"], a["allocation_usd"]) for a in json.loads(r["allocations_json"]))
