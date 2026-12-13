@@ -105,6 +105,7 @@ class Row:
     investigation: dict = field(default_factory=dict)  # internal: findings, dropped count, steps, cap flag (trace)
     optimality: dict = field(default_factory=dict)  # internal: run-time optimality certificate result (trace)
     parse: dict = field(default_factory=dict)  # internal: parse_status and both readings per field (trace)
+    fit: dict = field(default_factory=dict)  # internal: placement-fit verdict, facets and per-ad checks (trace)
     opened_records: list = field(default_factory=list)  # internal opened-records ledger (tools.py), written to the case trace
 
     def asdict(self) -> dict:

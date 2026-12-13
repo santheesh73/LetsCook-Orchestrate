@@ -24,6 +24,7 @@ def con(name):
     return c
 
 
+import placement_fit  # noqa: E402
 from asks import Tally  # noqa: E402
 
 TALLY = Tally()
@@ -167,6 +168,8 @@ def _check_optimality(raw, case, rec, allocs, metrics, as_of, budget, scopes, pe
             lim = raw.limit(k[1], k[0], as_of)
             if lim and lim["max_spend_usd"] == 0:
                 continue
+            if placement_fit.blocked(case["case_id"], k[0]):
+                continue  # the placement requirement keeps this creative out; placement_fit.check recomputes that verdict
             if any(k[0] in ads_ and sum(a["allocation_usd"] for a in allocs if a["ad_variant_id"] in ads_) >= cap_ - 1e-6
                    for ads_, cap_ in shared_caps(case)):
                 continue  # the shared cap is used up, so this cell has no room
@@ -310,6 +313,7 @@ def verify_case(raw: Raw, case: dict, rec: dict) -> tuple[str, list[str]]:
     fails += ask_errs
     from claims_check import check_row
     fails += check_row(case, rec)
+    fails += placement_fit.check(raw, case, allocs)
     # 9 execution vs decision
     if rec["rationale"].startswith("Execution failed"):
         fails.append("execution failure")

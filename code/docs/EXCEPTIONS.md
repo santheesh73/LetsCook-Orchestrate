@@ -12,10 +12,14 @@ feed WRITE (S7). They never add or remove funding: the gates and the planner sta
 allocation. Pooling and peer verdicts the model gets wrong are downgraded by code (`investigate._bind`). Pinned by
 `tests/test_decide.py::test_no_model_number_in_row`. Affected rows: none (allocations identical to bank-v0 on all 500).
 
-## EX-5 case_570 placement note (REQ-D24)
-A signed placement note (caption-only forbids attached video) decides the label's winner; the planner still ranks by the tie-break.
-The model can see the note through `get_limits` (pinned by `tests/test_investigate.py::test_placement_note_visible_to_model_case_570`) but
-no gate reads it yet. Estimated affected rows: 1 of 500 (the labelled case); not fitted.
+## EX-5 Placement requirement decides the funded creative (REQ-D24, REQ-PF1 to PF4) - CLOSED, with one pinned miss
+Closed by the FIT stage (`letscook/fit.py`, decision D-21): a creative requirement stated by the question or by a signed note in force makes a
+candidate fundable only if it fits. 32 of the 74 rows the stage looks at changed allocation or unallocated spend (listed in `docs/STATUS.md`); the other 468 rows are unchanged. The tie-break by ad ID now applies only after fit.
+Pinned miss: case_75 (expected ad_54: CTA Learn More, art text "See spend by team, project or key"). The model returned no verified match for
+the "ownership breakdown" visual facet on either ad, so the row books nothing ($130 unallocated). Fail closed by design; pinned by
+`tests/test_placement_fit.py::test_case_75_fails_closed_when_no_art_is_verified_to_show_the_breakdown`.
+Residual risk: the match of a copy or visual facet is the model's judgement (code verifies the quote, not the judgement), so a re-run with
+`--no-cache` can move a borderline row; the shipped replay cache pins this run. Rows with no candidate fitting: 71, 75, 192, 246, 513, 638.
 
 ## EX-6 Three rows hit the investigate step cap (R3)
 case_237, case_557 and case_595 used all 8 steps without finishing. They are flagged in `code/evaluation/flags.csv`; the completeness guard opened every
@@ -40,10 +44,6 @@ with a settled result by <date>" template; measured: 1 of 500 rows). A parser wr
 the row funds the right plan and proposes one test, but has no cost, available-budget, `fits_budget` or `fits_deadline` fields.
 Pinned by `tests/test_golden.py::test_known_gap_ex8_slot_inventory_case_433_pins_current_behaviour`.
 If more such rows appear, the fix is a general slot-inventory term returned by the parse stage with its limit id (like the contribution term).
-
-## EX-5 update
-`tests/test_golden.py::test_known_gap_ex5_placement_note_case_570_pins_current_behaviour` pins the current allocation (right ad, chosen by
-the tie-break) and the missing caption-only reason in the rationale.
 
 ## EX-9 Cost guard projects in-flight spend (found by the final no-cache run)
 `llm.cost_guard` (`llm.py:107`, called from `main.py:103` after each finished case) divides the spend of every call made so far by

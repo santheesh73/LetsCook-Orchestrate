@@ -27,3 +27,9 @@ Weakest: Interview (practice weight 30, not started). Practice estimate, not off
 ## Fix log
 - Fix 1 done (docs/INTERVIEW_PREP.md). Fix 2 done (ad-grounded test element, 53 rows). Fix 3 done (no function over 60 lines; code_shape 0 FAIL; output byte-identical to fix 2).
 - Practice estimates only; not official.
+
+## Placement-fit fix (2026-12-13, user-approved after the self-audit P0)
+- New output.csv sha256 `9b6e47ccb5cdf86d820431524e8fbdae9d7b3a9bd6c457c0e2e2da297e9ae0e4` (was `29d29b551051af671031f4f67c4bcf0e9c6f69a546a3a818c8226d998e954a39`), two full runs identical.
+- Changed allocation or unallocated (32 rows, all placement rows): 50, 61, 71, 75, 93, 101, 103, 132, 171, 188, 192, 236, 241, 242, 246, 267, 303, 391, 397, 409, 451, 452, 455, 513, 536, 572, 588, 599, 610, 614, 625, 638. Decision metrics identical on all 500.
+- Expected list: all match except case_75 (no spend; EX-5) and case_452 (ad_72 in scope_1297, evidence in D-21). The must-stay rows are unchanged.
+- Gate: samples 37/37 · 37/37 · 270/270; verifier 500 PASS; metamorphic and shuffle 0 violations; pytest 209 passed; ruff clean.

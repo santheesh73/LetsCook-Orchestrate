@@ -13,6 +13,7 @@ REASON_TEXT = {
     "min_outcomes": "it has {outcomes} confirmed outcomes, below the required minimum",
     "net_not_positive": "its net value is not positive",
     "no_cap": "no approved spend cap or limit is on record for it at the cutoff",
+    "creative_fit": "its creative does not fit the placement requirement",
 }
 
 

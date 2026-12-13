@@ -215,7 +215,7 @@ def test_known_gap_ex8_slot_inventory_case_433_pins_current_behaviour(agent):  #
     assert not {"estimated_cost_usd", "available_for_test_usd", "fits_budget", "fits_deadline"} & set(proposed[0])
 
 
-def test_known_gap_ex5_placement_note_case_570_pins_current_behaviour(agent):  # EX-5 / REQ-D24 (1 of 500 rows)
+def test_placement_note_case_570_is_decided_by_the_note(agent):  # EX-5 closed / REQ-D24: the caption-only note rules out the video version
     r = agent.solve(case("case_570"))
-    assert alloc(r) == {("ad_12", "scope_1335"): 130} and r.unallocated_budget_usd == 0  # right answer, reached by the tie-break
-    assert "caption" not in r.rationale.lower()  # the signed caption-only note is not yet stated as the reason
+    assert alloc(r) == {("ad_12", "scope_1335"): 130} and r.unallocated_budget_usd == 0
+    assert "ad_12 fits the placement requirement" in r.rationale and "ad_13 does not" in r.rationale

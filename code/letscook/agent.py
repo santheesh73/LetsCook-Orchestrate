@@ -5,7 +5,7 @@ import os
 import re
 
 from . import blocks as B
-from . import flags, investigate, llm, optimality, wording
+from . import fit, flags, investigate, llm, optimality, wording
 from . import metrics as M
 from . import planner as P
 from .claims import build_claims
@@ -151,6 +151,18 @@ class Agent:
             investigate.guard(self.tools, all_cells)
             return {"failed": type(exc).__name__}
 
+    def _fit(self, case: dict, all_cells: list) -> dict:
+        """FIT stage: the placement requirement (question clause or signed note in force) against each candidate creative."""
+        try:
+            with llm.context("fit", case["case_id"]):
+                res = fit.assess(case, self.tools, [c for c in all_cells if c.eligible])
+        except Exception as exc:  # noqa: BLE001 - fail closed: an unjudged requirement books nothing, and the row is flagged
+            flags.add(case["case_id"], "fit", f"{type(exc).__name__}: {exc}")
+            return {"status": "failed", "facets": [], "fits": {}}
+        if res["status"] == "unverified":
+            flags.add(case["case_id"], "fit", "placement requirement could not be verified; nothing is booked")
+        return res
+
     def _solve(self, case: dict) -> Row:
         all_cells = self.ev.cells(case)  # evidence first: the parse reads the limit reasons in force
         contract = self._parse(case, all_cells)
@@ -159,6 +171,7 @@ class Agent:
         row = Row(case["case_id"], unallocated_budget_usd=P.num(budget))
         row.parse = {"status": contract["parse_status"], "readings": contract.get("readings", {}), "asks": contract.get("asks_readings", {})}
         row.investigation = self._investigate(case, all_cells)
+        row.fit = self._fit(case, all_cells)
         if row.investigation and "failed" not in row.investigation:
             check_handoff("findings", row.investigation)
         hard = [c for c in contract["unresolved_clauses"] if c["severity"] == "hard"]
@@ -208,6 +221,8 @@ class Agent:
             cap = P.cap_of(c, budget, mode == "quoted_block")
             reason = _gate_reason(c, st, ok, cap, min_out)
             net, reason = _net_gate(objective, unit, st, incentive, mode, reason)
+            if reason is None and fit.blocks(row.fit, c.ad_id):
+                reason = "creative does not fit the placement requirement"
             if mode == "quoted_block":
                 self._block_row(row, block_rows, c, st, cap, unit, incentive, objective)
             cell_info.append({"ad": c.ad_id, "scope": c.scope_id, "reason": None, "pv": pv, "pu": pu, "pstatus": ps,
@@ -360,6 +375,19 @@ class Agent:
                     f"{names} passes the individual checks, but the cohort's worst case misses the limit, so nothing is booked.")
                 row.decision_reason = "no_feasible_allocation:gates"
             row.rationale += " " + tolerance_sentence(tol)
+        self._fit_sentence(row)
+
+    @staticmethod
+    def _fit_sentence(row) -> None:
+        """Say which creatives meet the placement requirement; when none does, replace the generic no-pass sentence."""
+        text = fit.sentence(row.fit)
+        generic = "Nothing is booked: no ad passed the eligibility, confirmed-outcome and secondary-limit checks at the cutoff."
+        if not text:
+            return
+        if text.startswith("No candidate creative") and generic in row.rationale:
+            row.rationale = row.rationale.replace(generic, "Nothing is booked: " + text[0].lower() + text[1:].replace(", so nothing is booked", "", 1))
+        else:
+            row.rationale += " " + text
 
     def _free_rationale(self, case, row, plan, items, cell_info, mode):
         names = self._names(case)
@@ -408,7 +436,7 @@ class Agent:
             return "primary_pending" if st["outcomes"] is None else "primary_zero"
         if reason == "secondary limit not met or pending":
             return {"pending": "secondary_pending", "unavailable": "secondary_unavailable"}.get(st["sec_status"], "secondary_fail")
-        return {"below minimum confirmed outcomes": "min_outcomes", "net value not positive": "net_not_positive",
+        return {"creative does not fit the placement requirement": "creative_fit", "below minimum confirmed outcomes": "min_outcomes", "net value not positive": "net_not_positive",
                 "no spend cap": "no_cap"}.get(reason, "no_cap")
 
     @staticmethod
