@@ -20,3 +20,11 @@ no gate reads it yet. Estimated affected rows: 1 of 500 (the labelled case); not
 ## EX-6 Three rows hit the investigate step cap (R3)
 case_237, case_557 and case_595 used all 8 steps without finishing. They are flagged in `code/evaluation/flags.csv`; the completeness guard opened every
 record the decision needs by code, so no spend lacks evidence and their allocations match bank-v0. Affected rows: 3 of 500 (0.6%).
+
+## EX-7 Tool results and drafts are not wrapped in delimiters in the investigate and write prompts (REQ-A19)
+Data never enters a system prompt (pinned by `tests/adversarial/test_injection.py`), the parse prompt wraps the request in `<request>` tags, and planted
+instructions cannot move a decision because findings are advisory and every number comes from code. But the investigate transcript and the write drafts
+are plain user text, not `<data>` blocks; `tests/adversarial/test_injection.py::test_tool_results_are_delimited_as_untrusted_data` is an expected failure that
+pins this. The fix changes every investigate and write prompt, so it invalidates the replay cache and needs one live run (about $15) that would pass the $30
+spend cap; it was written, tested and deliberately not applied. Affected rows: 0 changed decisions in the injection tests; the exposure is the model's wording
+and evidence choice only.

@@ -42,3 +42,11 @@ that ledger. An independent verifier, which shares no code with the agent, re-de
 Wall time: 2,670 s (44.5 min, 6 workers) for the first full run with investigate live; a replay plus 31 retries took 141 s. Parse and write were replayed from cache in that first run, so a fully cold run would take longer.
 Measured: 497 of 500 parses agreed across model, scanner and ADAPT (99.4%), 3 were resolved by a quoted span, 0 unresolved. 31 investigate answers came back empty on the first pass and were retried with a larger budget; 3 rows still hit the 8-step cap and are flagged (case_237, case_557, case_595). Of 4,348 cited records, 223 (5.1%) were opened only by code, so the model is doing the investigating.
 Honest limit: investigation findings never move an allocation (EX-4), so the model's measurable effect is on which evidence is cited and on the text, not on the decision.
+
+## What was measured, rejected and why (final)
+- **ADAPT/scanner agreement with the model's parse:** 497 of 500 requests agreed on every facet (99.4%); 3 were resolved by a quoted span; 0 unresolved.
+- **Noise floor:** a cold rerun of the 37 worked plans changed 0 rows in allocations, unallocated, metrics and refs; only wording moved (code/evaluation/noise.md).
+- **Optimality:** the certificate passes on 500 of 500 rows; the verifier gives PASS on 500 of 500.
+- **Holdout:** 5 of 5 on allocation and unallocated, scored once.
+- **Rejected:** letting investigation findings choose funding (a model verdict must not move money, EX-4); raising the step cap to clear 3 flagged rows (cost and no evidence it changes a decision); the `PARSE_CONFLICT_POLICY` experiment (cannot meet its keep rule, D-15); a single holistic judge (failed calibration, replaced by decomposed checks).
+- **Limits to state plainly:** the model's measurable effect is on which evidence is cited and on the wording, not on the decision; judge calibration is optimistic; pairwise it still prefers the worked plans on most samples; case_570's placement note is visible to the model but no gate reads it (EX-5); 10 requirement tests are not written yet.

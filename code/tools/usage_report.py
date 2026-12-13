@@ -35,7 +35,7 @@ def usage() -> None:
     paid = sum(1 for c in calls if not c["cached"])
     lines += ["", f"Total cost (upper bound): **${tot:.4f}** of the $100 credit. Paid calls: {paid}. Cached replays: {len(calls) - paid}.",
               f"Average per scored request (500): ${tot / 500:.5f}.", "",
-              "Phases: vision digests (88 assets, one call each), creative-reason wording, whole-rationale wording (about 500 drafts, three prompt versions), "
+              "Phases: vision digests (88 assets, one call each), request parsing and resolve calls, the investigate tool loop (R3 full run), creative-reason wording, whole-rationale wording (about 500 drafts, three prompt versions), "
               "judge calibration (one holistic and two decomposed versions) and 60-case scored runs. Logged calls also include cached replays from tests and reruns.",
               "A rerun with the cache present makes zero paid calls and reproduces `output.csv` byte for byte."]
     (EV / "usage_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
