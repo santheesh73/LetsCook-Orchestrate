@@ -27,3 +27,16 @@ optimality, and checks every number and ID in any model text against the claim l
 Failure rules: missing key stops the run; failed model call or loop cap flags the row (`code/evaluation/flags.csv`) and fails closed;
 unresolved parse leaves the affected scope unallocated; corrupt media goes to `unread.csv`; data is never placed in a system prompt.
 Full gap list and step plan: `RECONSTRUCTION.md`. Requirements and tests: `REQUIREMENTS.md`.
+
+## As built after R2 (S1 to S8)
+| Stage | Module | Who decides |
+|---|---|---|
+| PARSE | parse.py (+ adapter.py, scanner.py as checkers) | model reads the request; scanner and ADAPT check it; a resolve call must quote the source |
+| LOAD | tools.py, media.py | code: cutoff inside loaders, opened-records ledger, unread register |
+| INVESTIGATE | investigate.py | model opens evidence (cap 8 steps); code binds findings, downgrades unsafe verdicts, guards completeness |
+| DECIDE | metrics.py, gates.py logic in agent.py, planner.py, optimality.py | code only; certificate runs on every row |
+| WRITE | wording.py | model rewords code-rendered text; code checks numbers, quotes, ids; one retry then flag |
+| CHECK | writer.py (run time), evaluation/ (offline) | code: refuses to write a bad run |
+
+Known limits (docs/EXCEPTIONS.md): findings do not gate funding (EX-4); case_570 placement note (EX-5); 10 requirement test names are
+marked NOT WRITTEN YET in REQUIREMENTS.md (adversarial and label tests belong to R4/R5).
