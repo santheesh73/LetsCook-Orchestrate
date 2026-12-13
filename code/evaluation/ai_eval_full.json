@@ -1,0 +1,2828 @@
+{
+ "samples": {
+  "case_01": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_02": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_03": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_04": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_05": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_06": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_07": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_08": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_09": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_10": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_11": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_12": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_13": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_14": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_15": {
+   "verdict": "FAIL",
+   "asks": 1,
+   "fails": {
+    "number_binding": [
+     "19.23%"
+    ]
+   }
+  },
+  "case_16": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_17": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_18": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_19": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_20": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_21": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_22": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_23": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_24": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_25": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_26": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_27": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_28": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_29": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_30": {
+   "verdict": "PASS",
+   "asks": 3,
+   "fails": {}
+  },
+  "case_31": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_32": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_33": {
+   "verdict": "PASS",
+   "asks": 3,
+   "fails": {}
+  },
+  "case_34": {
+   "verdict": "FAIL",
+   "asks": 2,
+   "fails": {
+    "ask_coverage": [
+     {
+      "family": "decision",
+      "ask": "Say what to fund or book, where, and for how much.",
+      "answered": false,
+      "quote": "Nothing is booked."
+     }
+    ]
+   }
+  },
+  "case_35": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_636": {
+   "verdict": "FAIL",
+   "asks": 2,
+   "fails": {
+    "number_binding": [
+     "$50"
+    ]
+   }
+  },
+  "case_637": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  }
+ },
+ "pairwise": {
+  "ours": 3,
+  "worked": 32,
+  "tie": 2,
+  "per_case": {
+   "case_01": "ours",
+   "case_02": "tie",
+   "case_03": "worked",
+   "case_04": "ours",
+   "case_05": "worked",
+   "case_06": "worked",
+   "case_07": "worked",
+   "case_08": "worked",
+   "case_09": "worked",
+   "case_10": "worked",
+   "case_11": "ours",
+   "case_12": "worked",
+   "case_13": "worked",
+   "case_14": "worked",
+   "case_15": "worked",
+   "case_16": "worked",
+   "case_17": "worked",
+   "case_18": "worked",
+   "case_19": "tie",
+   "case_20": "worked",
+   "case_21": "worked",
+   "case_22": "worked",
+   "case_23": "worked",
+   "case_24": "worked",
+   "case_25": "worked",
+   "case_26": "worked",
+   "case_27": "worked",
+   "case_28": "worked",
+   "case_29": "worked",
+   "case_30": "worked",
+   "case_31": "worked",
+   "case_32": "worked",
+   "case_33": "worked",
+   "case_34": "worked",
+   "case_35": "worked",
+   "case_636": "worked",
+   "case_637": "worked"
+  }
+ },
+ "scored": {
+  "case_36": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_37": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_38": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_41": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_43": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_44": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_46": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_47": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_48": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_49": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_50": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_52": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_54": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_55": {
+   "verdict": "PASS",
+   "asks": 3,
+   "fails": {}
+  },
+  "case_57": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_58": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_59": {
+   "verdict": "FAIL",
+   "asks": 2,
+   "fails": {
+    "number_binding": [
+     "$135 (ad_102 block)"
+    ]
+   }
+  },
+  "case_60": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_61": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_62": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_63": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_64": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_65": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_67": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_68": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_70": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_71": {
+   "verdict": "FAIL",
+   "asks": 2,
+   "fails": {
+    "ask_coverage": [
+     {
+      "family": "decision",
+      "ask": "Say what to fund or book, where, and for how much.",
+      "answered": false,
+      "quote": "Nothing is booked; $150 stays unallocated."
+     }
+    ]
+   }
+  },
+  "case_72": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_73": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_74": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_75": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_76": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_77": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_78": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_80": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_81": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_82": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_83": {
+   "verdict": "PASS",
+   "asks": 3,
+   "fails": {}
+  },
+  "case_85": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_86": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_87": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_88": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_89": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_90": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_91": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_93": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_94": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_99": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_100": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_101": {
+   "verdict": "FAIL",
+   "asks": 1,
+   "fails": {
+    "status_honesty": 1
+   }
+  },
+  "case_102": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_103": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_106": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_107": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_109": {
+   "verdict": "PASS",
+   "asks": 3,
+   "fails": {}
+  },
+  "case_111": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_112": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_113": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_114": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_115": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_116": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_117": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_118": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_119": {
+   "verdict": "PASS",
+   "asks": 3,
+   "fails": {}
+  },
+  "case_121": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_122": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_123": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_124": {
+   "verdict": "PASS",
+   "asks": 3,
+   "fails": {}
+  },
+  "case_126": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_127": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_128": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_129": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_131": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_132": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_133": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_134": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_135": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_138": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_139": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_140": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_141": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_142": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_143": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_145": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_147": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_148": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_149": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_150": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_151": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_152": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_153": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_155": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_156": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_157": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_158": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_160": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_161": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_162": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_164": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_165": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_166": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_168": {
+   "verdict": "PASS",
+   "asks": 3,
+   "fails": {}
+  },
+  "case_169": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_170": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_171": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_172": {
+   "verdict": "PASS",
+   "asks": 3,
+   "fails": {}
+  },
+  "case_173": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_175": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_176": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_177": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_178": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_179": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_180": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_182": {
+   "verdict": "FAIL",
+   "asks": 2,
+   "fails": {
+    "number_binding": [
+     "$60"
+    ]
+   }
+  },
+  "case_183": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_184": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_188": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_189": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_190": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_191": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_192": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_193": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_195": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_196": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_197": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_198": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_199": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_200": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_201": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_202": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_205": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_207": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_208": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_209": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_210": {
+   "verdict": "PASS",
+   "asks": 3,
+   "fails": {}
+  },
+  "case_211": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_212": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_213": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_214": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_215": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_216": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_217": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_218": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_219": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_221": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_222": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_224": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_225": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_226": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_227": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_228": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_229": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_231": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_232": {
+   "verdict": "PASS",
+   "asks": 3,
+   "fails": {}
+  },
+  "case_233": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_234": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_235": {
+   "verdict": "PASS",
+   "asks": 3,
+   "fails": {}
+  },
+  "case_236": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_237": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_238": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_240": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_241": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_242": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_243": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_244": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_245": {
+   "verdict": "FAIL",
+   "asks": 2,
+   "fails": {
+    "number_binding": [
+     "$150"
+    ]
+   }
+  },
+  "case_246": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_247": {
+   "verdict": "FAIL",
+   "asks": 2,
+   "fails": {
+    "ask_coverage": [
+     {
+      "family": "block_values",
+      "ask": "State each complete block's projected outcomes and value, and which block wins.",
+      "answered": false,
+      "quote": "ad_131 in scope_451: its $53 block projects 12 outcomes (floor(53 × 140 ÷ 590.1)). ad_132 in scope_451: its $107 block projects 17 outcomes (floor(107 × 98 ÷ 590.1)). Booked ad_132 in scope_451 ($107): it gives the most projected outcomes among the bookable blocks ahead of ad_131 (12 projected outcomes)."
+     }
+    ]
+   }
+  },
+  "case_249": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_250": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_251": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_253": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_254": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_255": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_256": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_257": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_258": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_260": {
+   "verdict": "PASS",
+   "asks": 3,
+   "fails": {}
+  },
+  "case_261": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_263": {
+   "verdict": "PASS",
+   "asks": 3,
+   "fails": {}
+  },
+  "case_264": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_265": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_266": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_267": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_268": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_270": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_272": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_273": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_274": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_275": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_276": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_277": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_281": {
+   "verdict": "PASS",
+   "asks": 3,
+   "fails": {}
+  },
+  "case_282": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_283": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_285": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_287": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_288": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_289": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_290": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_291": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_293": {
+   "verdict": "FAIL",
+   "asks": 1,
+   "fails": {
+    "status_honesty": 1
+   }
+  },
+  "case_294": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_295": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_296": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_297": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_298": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_299": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_300": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_302": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_303": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_304": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_305": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_306": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_307": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_308": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_309": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_311": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_312": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_313": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_314": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_315": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_316": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_317": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_318": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_319": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_320": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_322": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_323": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_325": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_326": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_327": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_328": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_329": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_330": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_331": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_332": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_333": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_334": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_335": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_336": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_337": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_339": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_340": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_342": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_343": {
+   "verdict": "FAIL",
+   "asks": 2,
+   "fails": {
+    "number_binding": [
+     "$160"
+    ]
+   }
+  },
+  "case_346": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_347": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_348": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_349": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_350": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_351": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_352": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_353": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_354": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_355": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_358": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_359": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_360": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_361": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_362": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_364": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_365": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_366": {
+   "verdict": "PASS",
+   "asks": 3,
+   "fails": {}
+  },
+  "case_367": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_370": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_371": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_372": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_374": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_375": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_376": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_377": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_378": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_379": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_380": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_382": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_383": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_384": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_385": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_386": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_387": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_388": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_389": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_390": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_391": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_392": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_393": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_394": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_395": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_396": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_397": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_398": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_399": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_400": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_401": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_402": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_404": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_406": {
+   "verdict": "PASS",
+   "asks": 3,
+   "fails": {}
+  },
+  "case_407": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_408": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_409": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_411": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_412": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_413": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_414": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_415": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_416": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_417": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_418": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_419": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_421": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_422": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_423": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_424": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_425": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_426": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_427": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_429": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_430": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_431": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_432": {
+   "verdict": "PASS",
+   "asks": 3,
+   "fails": {}
+  },
+  "case_433": {
+   "verdict": "PASS",
+   "asks": 3,
+   "fails": {}
+  },
+  "case_434": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_435": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_436": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_437": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_438": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_440": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_441": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_442": {
+   "verdict": "FAIL",
+   "asks": 1,
+   "fails": {
+    "status_honesty": 1
+   }
+  },
+  "case_443": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_444": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_446": {
+   "verdict": "FAIL",
+   "asks": 2,
+   "fails": {
+    "number_binding": [
+     "$54"
+    ]
+   }
+  },
+  "case_447": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_448": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_449": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_450": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_451": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_452": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_453": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_454": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_455": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_456": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_457": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_458": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_459": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_460": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_461": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_462": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_463": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_464": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_465": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_466": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_467": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_468": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_469": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_470": {
+   "verdict": "FAIL",
+   "asks": 2,
+   "fails": {
+    "ask_coverage": [
+     {
+      "family": "block_values",
+      "ask": "State each complete block's projected outcomes and value, and which block wins.",
+      "answered": false,
+      "quote": "ad_101 in scope_564: its $135 block projects 19 outcomes (floor(135 × 144 ÷ 988.47)), so net value (signed limit ad-limit_740) is 19 × ($5.85 − $0.60) − $135 = −$35.25. ad_102 in scope_564: its $135 block projects 14 outcomes (floor(135 × 108 ÷ 988.47)), so net value (signed limit ad-limit_742) is 14 × ($7.10 − $0.60) − $135 = −$44.00."
+     }
+    ]
+   }
+  },
+  "case_471": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_472": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_473": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_474": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_477": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_479": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_480": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_481": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_482": {
+   "verdict": "PASS",
+   "asks": 3,
+   "fails": {}
+  },
+  "case_483": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_484": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_485": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_486": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_487": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_488": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_490": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_491": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_492": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_494": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_495": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_497": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_498": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_499": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_500": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_501": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_502": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_503": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_505": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_507": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_510": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_512": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_513": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_514": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_515": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_516": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_517": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_518": {
+   "verdict": "FAIL",
+   "asks": 2,
+   "fails": {
+    "number_binding": [
+     "$160"
+    ]
+   }
+  },
+  "case_519": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_520": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_521": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_522": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_523": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_525": {
+   "verdict": "PASS",
+   "asks": 3,
+   "fails": {}
+  },
+  "case_526": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_528": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_529": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_531": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_532": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_533": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_534": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_535": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_536": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_537": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_538": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_539": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_541": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_542": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_543": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_544": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_545": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_546": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_547": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_548": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_550": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_551": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_552": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_553": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_554": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_555": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_556": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_557": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_559": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_561": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_562": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_565": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_567": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_568": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_569": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_570": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_571": {
+   "verdict": "PASS",
+   "asks": 3,
+   "fails": {}
+  },
+  "case_572": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_573": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_574": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_575": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_576": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_577": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_578": {
+   "verdict": "PASS",
+   "asks": 3,
+   "fails": {}
+  },
+  "case_579": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_580": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_581": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_582": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_584": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_585": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_586": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_587": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_588": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_589": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_590": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_591": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_592": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_593": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_595": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_596": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_597": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_598": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_599": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_600": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_601": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_602": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_603": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_604": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_605": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_606": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_607": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_608": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_609": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_610": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_611": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_612": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_613": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_614": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_617": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_618": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_619": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_620": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_621": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_622": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_624": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_625": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_626": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_627": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_628": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_629": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_631": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_632": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_634": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_635": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_638": {
+   "verdict": "FAIL",
+   "asks": 2,
+   "fails": {
+    "ask_coverage": [
+     {
+      "family": "decision",
+      "ask": "Say what to fund or book, where, and for how much.",
+      "answered": false,
+      "quote": "Nothing is booked; $150 stays unallocated."
+     }
+    ]
+   }
+  },
+  "case_639": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  },
+  "case_640": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_641": {
+   "verdict": "PASS",
+   "asks": 1,
+   "fails": {}
+  },
+  "case_642": {
+   "verdict": "FAIL",
+   "asks": 2,
+   "fails": {
+    "ask_coverage": [
+     {
+      "family": "worst_case",
+      "ask": "State the worst-case failure count and whether the cohort can still pass the limit.",
+      "answered": false,
+      "quote": "Best-case rate is 0% and worst-case rate is 2% of 100, which meets the 2% limit; the option can tolerate 2 more failures."
+     }
+    ],
+    "status_honesty": 1
+   }
+  },
+  "case_643": {
+   "verdict": "PASS",
+   "asks": 2,
+   "fails": {}
+  }
+ }
+}
