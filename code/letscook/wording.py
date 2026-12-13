@@ -17,6 +17,33 @@ NUM = re.compile(r"\d+(?:[.,:]\d+)*")
 CAUSAL = re.compile(r"\b(because|caused?|causing|drove|driven|due to|led to|leads to|proves?|proven|guarantee\w*|therefore)\b", re.I)
 KEEP = re.compile(r"(?:ad|scope|video-segment|delivery)_\d+|[“\"][^”\"]+[”\"]")
 STATUS = re.compile(r"\b(confirmed|settled|validated)\b", re.I)
+REC_ID = re.compile(r"\b(?:ad|scope|delivery|outcome-report|secondary-report|ad-limit|ab-test|video-segment)_\d+\b")
+RETRY_NOTE = ("\nYour previous answer broke a rule: use only the numbers and IDs that appear in the draft, keep every figure "
+              "and quote, and add no claim. Keep it under 450 characters and stay closer to the draft.")
+
+
+def ids_ok(draft: str, out: str, opened: set[str] | None) -> bool:
+    """Every record id in the text is in the draft (claim ledger) or the opened-records ledger."""
+    if opened is None:
+        return True
+    return all(i in draft or i in opened for i in REC_ID.findall(out))
+
+
+def _write(system: str, draft: str, version: str, ok, max_out: int = 300) -> str:
+    """Ask the model; if the answer breaks a check, retry once, then flag the row and keep the code text."""
+    for attempt in range(2):
+        try:
+            out = llm.call_json(system, f"Draft: {draft}" + (RETRY_NOTE if attempt else ""), SCHEMA, MODEL,
+                                version=version, max_out=max_out * (3 if attempt else 1))["reason"].strip()  # chosen: reasoning models can spend a small budget before answering
+        except llm.CallFailed:
+            continue  # empty or unparseable answer: the retry gets a larger output budget
+        except Exception as exc:  # noqa: BLE001 - a failed call fails closed to the code text and flags the row
+            flags.add(llm.current()[1], llm.current()[0] or "write", f"{type(exc).__name__}: {exc}")
+            return draft
+        if ok(out):
+            return out
+    flags.add(llm.current()[1], llm.current()[0] or "write", "model text failed the number/id checks twice; code text kept")
+    return draft
 
 
 def valid(draft: str, out: str) -> bool:
@@ -31,13 +58,13 @@ def valid(draft: str, out: str) -> bool:
     return not (STATUS.search(out) and not STATUS.search(draft))
 
 
-def refine(draft: str) -> str:
-    try:
-        out = llm.call_json(SYSTEM, f"Draft: {draft}", SCHEMA, MODEL, version=os.environ.get("PROMPT_VERSION", "v1"), max_out=300)["reason"].strip()
-    except Exception as exc:  # noqa: BLE001 - a failed call fails closed to the code template and flags the row
-        flags.add(llm.current()[1], llm.current()[0] or "write", f"{type(exc).__name__}: {exc}")
-        return draft
-    return out if valid(draft, out) else draft
+def refine(draft: str, opened: set[str] | None = None) -> str:
+    return _write(SYSTEM, draft, os.environ.get("PROMPT_VERSION", "v1"), lambda out: valid(draft, out) and ids_ok(draft, out, opened))
+
+
+def refine_text(draft: str, opened: set[str] | None = None) -> str:
+    """Comparison findings and decision rules: same binding checks as creative reasons."""
+    return _write(SYSTEM, draft, "txt-v1", lambda out: valid(draft, out) and ids_ok(draft, out, opened))
 
 
 RATIONALE_SYSTEM = (
@@ -55,14 +82,14 @@ def _norm(nums) -> set[str]:
     return {f"{float(x.replace(',', '')):g}" for x in nums}
 
 
-def valid_rationale(draft: str, out: str, must_numbers, must_tokens) -> bool:
+def valid_rationale(draft: str, out: str, must_numbers, must_tokens, opened: set[str] | None = None) -> bool:
     if not out or "\n" in out or len(out) > min(460, len(draft)):
         return False
     if _norm(NUM.findall(out)) - _norm(NUM.findall(draft)):  # no new numbers
         return False
     if any(f"{float(n):g}" not in _norm(NUM.findall(out)) for n in must_numbers):  # key facts kept
         return False
-    if any(t not in out for t in must_tokens):
+    if any(t not in out for t in must_tokens) or not ids_ok(draft, out, opened):
         return False
     if any(t not in out for t in KEEP.findall(draft) if t.startswith(("“", '"'))):
         return False
@@ -71,10 +98,5 @@ def valid_rationale(draft: str, out: str, must_numbers, must_tokens) -> bool:
     return not (STATUS.search(out) and not STATUS.search(draft))
 
 
-def refine_rationale(draft: str, must_numbers=(), must_tokens=()) -> str:
-    try:
-        out = llm.call_json(RATIONALE_SYSTEM, f"Draft: {draft}", SCHEMA, MODEL, version="rat-v3", max_out=300)["reason"].strip()
-    except Exception as exc:  # noqa: BLE001 - a failed call fails closed to the code-rendered text and flags the row
-        flags.add(llm.current()[1], llm.current()[0] or "write", f"{type(exc).__name__}: {exc}")
-        return draft
-    return out if valid_rationale(draft, out, must_numbers, must_tokens) else draft
+def refine_rationale(draft: str, must_numbers=(), must_tokens=(), opened: set[str] | None = None) -> str:
+    return _write(RATIONALE_SYSTEM, draft, "rat-v3", lambda out: valid_rationale(draft, out, must_numbers, must_tokens, opened))

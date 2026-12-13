@@ -282,7 +282,10 @@ class Agent:
         refs += vrefs
         if os.environ.get("LETSCOOK_WORDING", "1") == "1":
             for c_ in row.creative_recommendations:
-                c_["reason"] = reword_reason(c_.get("reason"))
+                c_["reason"] = reword_reason(c_.get("reason"), self.tools.opened_ids())
+            for cm in row.comparisons:
+                if cm.get("status") == "analyzed" and cm.get("finding"):
+                    cm["finding"] = wording.refine_text(cm["finding"], self.tools.opened_ids())
         return cond_note
 
     @staticmethod
@@ -343,7 +346,7 @@ class Agent:
             must_n = [a["allocation_usd"] for a in row.allocations] + [c["pv"] for c in fcells if c["pv"] is not None] \
                 + ([float(row.unallocated_budget_usd)] if float(row.unallocated_budget_usd) > 0 and row.allocations else [])
             must_t = re.findall(r"\bad_\d+\b", row.rationale) + [names.get(a["scope"]["scope_id"], "") for a in row.allocations]
-            row.rationale = wording.refine_rationale(row.rationale, must_n, sorted({t for t in must_t if t}))
+            row.rationale = wording.refine_rationale(row.rationale, must_n, sorted({t for t in must_t if t}), opened=self.tools.opened_ids())
             row.rationale = " ".join([row.rationale] + test_sentences(row))  # test sentences stay code-rendered
         if not plan:
             row.decision_reason = "no_feasible_allocation:objective" if items else "no_feasible_allocation:gates"
@@ -396,12 +399,12 @@ class Agent:
                 f"available by {case['as_of']}; ${row.unallocated_budget_usd} is left unallocated.")
 
 
-def reword_reason(reason: str | None) -> str | None:
+def reword_reason(reason: str | None, opened: set[str] | None = None) -> str | None:
     """LLM rewords only the statistics sentence; the digest-quoted sentence stays verbatim (the verifier checks it)."""
     if not reason:
         return reason
     for marker in (" The frame at ", " It shows ", " What the shot"):
         i = reason.find(marker)
         if i > 0:
-            return refine(reason[:i]) + reason[i:]
+            return refine(reason[:i], opened) + reason[i:]
     return reason
