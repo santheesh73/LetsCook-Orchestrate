@@ -4,36 +4,36 @@ All line numbers are in `code/letscook/` unless a path says otherwise. Figures a
 
 ## 1. Design story in six points
 1. **Problem.** 500 requests: decide which ad variants to fund, in which scope, how much, using only evidence dated on or before `as_of`; leave unsupported money unallocated.
-2. **Code decides, model never produces a number.** Every dollar and metric comes from SQLite via `evidence.py` and `planner.py`; each carries a citation (`claims.py`, `ordering.py`). A technical failure is `execution_status: failed`, never a business decision (`agent.py:46-55`).
+2. **Code decides, model never produces a number.** Every dollar and metric comes from SQLite via `evidence.py` and `planner.py`; each carries a citation (`claims.py`, `ordering.py`). A technical failure is `execution_status: failed`, never a business decision (`agent.py:107-117`).
 3. **Evidence authority.** Outcome reports and ad limits have tiers (signed beats plain; dashboard exports excluded; provisional loses to signed). This flips a funded ad in `case_323`.
-4. **Planner by mode.** Greedy fill by cost per outcome (`planner.py:32`), net value, volume, quoted-block enumeration (`planner.py:50`), menu enumeration (`menu.py:57`), shared caps and worst-case cohorts (`tolerance.py`). Unresolved hard rules fail closed.
-5. **Words.** Sentences are rendered by code from claims (`renderer.py`); `gpt-6.1-sol` may only shorten the rationale, accepted only if it adds no number and keeps IDs, places and key figures (`wording.py:58`), else the code text is used.
+4. **Planner by mode.** Greedy fill by cost per outcome (`planner.py:32`), net value, volume, quoted-block enumeration (`planner.py:50`), menu enumeration (`menu.py:89`), shared caps and worst-case cohorts (`tolerance.py`). Unresolved hard rules fail closed.
+5. **Words.** Sentences are rendered by code from claims (`renderer.py`); `gpt-6.1-sol` may only shorten the rationale, accepted only if it adds no number and keeps IDs, places and key figures (`wording.py:87`), else the code text is used.
 6. **Proof.** An independent verifier (`code/evaluation/`, imports nothing from `letscook/`) checks budget identity, caps, limits, citations, re-derived funded cells, and ask coverage; a metamorphic suite (late report, dashboard export, other-campaign noise, ineligible scope, tightened cap, raised budget, row shuffle) and a calibrated decomposed judge sit on top.
 
 ## 2. Constants sheet (what, value, why, where)
 | Constant | Value | Provenance | Where |
 |---|---|---|---|
-| Excluded outcome definitions | start with "operational dashboard export" or "dashboard placeholder" | data: rolling exports include duplicates (e.g. `delivery_1061`: 27) | evidence.py:8 |
-| Signed tier prefixes | signed, final, reconciled | data: measurement_definition wording | evidence.py:9, :14-19 |
-| Excluded ad-limit reasons | "next allocation window", "next release for", "next-cycle", "not approved for the current booking" | data: those limits do not apply to the booking | evidence.py:10-11, :22-29 |
-| Limit tier | provisional/earlier = 2 (loses), signed/current/approved/updated/revised = 1; latest within best tier | kickoff contract, verified on data | evidence.py:22-29, :100-108 |
-| Report usability | `reported_on <= as_of`; ad limit also `effective_on <= as_of` | problem statement (no future evidence) | evidence.py:66-77, :95-108 |
-| Limit comparison | rate compared unrounded, inclusive at the limit | kickoff 3.3; worked plans | metrics.py:29 |
-| Metric rounding | 2 dp, Python `round` | matches worked plans on .xx5 values | metrics.py:8 |
+| Excluded outcome definitions | start with "operational dashboard export" or "dashboard placeholder" | data: rolling exports include duplicates (e.g. `delivery_1061`: 27) | evidence.py:9 |
+| Signed tier prefixes | signed, final, reconciled | data: measurement_definition wording | evidence.py:10, :15-20 |
+| Excluded ad-limit reasons | "next allocation window", "next release for", "next-cycle", "not approved for the current booking" | data: those limits do not apply to the booking | evidence.py:11-12, :23-30 |
+| Limit tier | provisional/earlier = 2 (loses), signed/current/approved/updated/revised = 1; latest within best tier | kickoff contract, verified on data | evidence.py:23-30, :93-104 |
+| Report usability | `reported_on <= as_of`; ad limit also `effective_on <= as_of` | problem statement (no future evidence) | evidence.py:63-77, :93-104 |
+| Limit comparison | rate compared unrounded, inclusive at the limit | kickoff 3.3; worked plans | metrics.py:26-29 |
+| Metric rounding | 2 dp, Python `round` | matches worked plans on .xx5 values | metrics.py:7-8 |
 | Uncapped cell | no scope cap and no ad limit: budget is the cap | participant decision, 58 cells in 44 cases, none has an ad_limits row | planner.py:17-24 |
-| Block projection | floor(price x outcomes / spend + 1e-9) | question text; epsilon guards float error | planner.py:86, blocks.py:20 |
+| Block projection | floor(price x outcomes / spend + 1e-9) | question text; epsilon guards float error | planner.py:85-86, blocks.py:20 |
 | Block net value | projected x (signed contribution - incentive) - price | question text; contribution from the signed limit | blocks.py:17-26, planner.py:10 |
 | Greedy order | score, then headroom, outcomes, ad, scope | kickoff 3.5 tie-break | planner.py:27-29 |
 | Min confirmed outcomes | "at least N confirmed outcomes before funding" | scanner family (40 scored questions) | scanner.py:9 |
 | At most N bookings | at most / no more than / up to N + block or booking | scanner | scanner.py:10 |
 | Block wording trigger | complete block, no partial block, full-budget alternative, reservation price | scanner | scanner.py:6 |
-| Menu cap pattern | "N% ... cap in every funded market" | the 2 menu questions | menu.py:67-68 |
+| Menu cap pattern | "N% ... cap in every funded market" | the 2 menu questions | menu.py:99-100 |
 | Tolerance | each unresolved item adds at most one failure; worst case compared with `+1e-9` | tolerance.py docstring | tolerance.py:1, :34 |
 | Template near-match | difflib ratio >= 0.9 with identical slot set | design choice, flagged needs_check | adapter.py:107 |
 | Wording limits | at most 460 chars and no longer than the draft; no new number | measured median 207 chars vs worked 171 | wording.py:58 |
-| Test element keywords | opening/hook -> opening shot; copy/headline -> copy wording; CTA; image; language; video | sample proposals' vocabulary | comparisons.py:40-45 |
-| Default held-fixed | audience, placement, offer, CTA, spend per arm | kickoff 3.6 | comparisons.py:46 |
-| LLM price and cap | $2.00 in / $10.00 out per 1M tokens, cap $30 (`LLM_BUDGET_USD`) | participant confirmed | code/config.example.env, llm.py:18-42 |
+| Test element keywords | opening/hook -> opening shot; copy/headline -> copy wording; CTA; image; language; video | sample proposals' vocabulary | comparisons.py:41-46 |
+| Default held-fixed | audience, placement, offer, CTA, spend per arm | kickoff 3.6 | comparisons.py:47 |
+| LLM price and cap | $2.00 in / $10.00 out per 1M tokens, cap $30 (`LLM_BUDGET_USD`) | participant confirmed | code/config.example.env, llm.py:28, :89-104 |
 | Judge trust rule | detection >= 0.9, false alarms <= 0.1, n >= 10 | kickoff 3.11 | code/evaluation/judge.py |
 | Models | gpt-6.1-sol (wording), gpt-6.2-sol (vision digests, judge) | participant provided, listed on the account | code/config.example.env |
 
@@ -52,12 +52,12 @@ All line numbers are in `code/letscook/` unless a path says otherwise. Figures a
 
 ## 5. Likely questions (short answers)
 1. *Why no model-driven agent loop?* Money must be reproducible and auditable; a loop picking tools would add variance with nothing to gain, since the decision is an optimisation over known records.
-2. *Where can the model change a number?* Nowhere. It can only shorten text, and `wording.py:58` rejects any draft that adds a number or drops a key figure or ID.
+2. *Where can the model change a number?* Nowhere. It can only shorten text, and `wording.py:87` rejects any draft that adds a number or drops a key figure or ID.
 3. *How do you stop future leakage?* Every query filters `reported_on <= as_of` (and `effective_on` for limits); the metamorphic "late report" mutation must leave the row unchanged (0 violations on 125 cases).
-4. *How do you pick among conflicting outcome reports?* Drop dashboard exports and placeholders, prefer signed/final/reconciled, take the latest in the tier (`evidence.py:66-77`).
+4. *How do you pick among conflicting outcome reports?* Drop dashboard exports and placeholders, prefer signed/final/reconciled, take the latest in the tier (`evidence.py:63-77`).
 5. *What is greedy's guarantee?* Caps are laminar (cell, scope, shared group), so filling by unit value is optimal for linear objectives; the verifier checks a certificate that no passing cell with room is left unfunded.
 6. *How are blocks handled?* Enumerate every feasible set of whole blocks, project floor(price x outcomes / spend), value by objective, tie-break lower cost (`planner.py:50`).
-7. *What does fail closed mean here?* An unresolved hard rule allocates nothing, states why and marks `decision_status: unresolved`; technical failure is `execution_status: failed` (`agent.py:46-55`).
+7. *What does fail closed mean here?* An unresolved hard rule allocates nothing, states why and marks `decision_status: unresolved`; technical failure is `execution_status: failed` (`agent.py:107-117`).
 8. *Why are 58 cells budget-bounded?* No scope cap and no ad-limit row exist for them and the questions treat the budget as the bound; the participant decided this; it is documented in the README.
 9. *Is the rationale model-written?* Code renders it from claims; the model may shorten it under binding checks; on any failure the code text is used.
 10. *How do you know the verifier is not just agreeing with the agent?* It shares no code with `letscook/`, re-derives funded cells from raw SQLite with its own tier logic, and caught 100% of 9 kinds of corrupted rows with 0 false alarms on 500 clean rows.

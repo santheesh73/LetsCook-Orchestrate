@@ -12,7 +12,7 @@ Phase: build done, test-fix measured, self-score done. Waiting for the participa
 ## Self-score (practice estimate, not official: the weights are not published in problem_statement.md, README.md or SUBMISSION.md)
 | Signal | Weight (practice, not official) | Pass/total (est.) | UNKNOWN | Weakest evidence |
 |---|---|---|---|---|
-| Code ZIP | 30 | about 17/28 | 3 | no model-driven tool loop; 5 long functions (code_shape); agent.py:57 _solve 214 lines |
+| Code ZIP | 30 | about 17/28 | 3 | no model-driven tool loop; 5 long functions (code_shape); _solve was 214 lines before Fix 3; no function is over 40 lines now (code_shape 0 FAIL) |
 | Output CSV | 30 | about 5/7 | 1 | 111 proposed tests have generic arms; sample accuracy 37/37 but wording differs from worked plans (pairwise 2 win, 33 loss, 2 tie) |
 | Chat transcript | 10 | about 4/5 | 0 | tool= value mixed (Claude Code vs Claude Code (cloud session)); timestamps approximate |
 | Interview | 30 | 0/5 | 5 | no CONSTANTS.md, no mock run, no interview-notes |
