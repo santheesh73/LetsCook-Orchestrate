@@ -54,8 +54,6 @@ python3 evaluation/gate.py                            # R3 gate lines from the r
 python3 -m pytest tests                               # unit, golden and adversarial tests
 ```
 
-Two tests (`test_docs.py` line citations, `test_llm.py` cache-dir path) assume the repository layout (folder named `code`, `DESIGN.md` at the root) and fail when run from the unzipped `code.zip`; the other 182 pass there.
-
 The evaluator is built for the full 500-row output. After a partial run (`--limit 5`) it still runs: it reports a contract error for each missing case and gives a verdict for the rows that exist.
 
 ## How it works
