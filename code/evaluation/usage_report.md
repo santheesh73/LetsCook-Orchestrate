@@ -48,5 +48,5 @@ Stages: `parse` (model-first contract), `resolve` (disagreement call), `investig
 ## Placement-fit stage (added after the freeze; measured, run, from `traces/llm_usage.jsonl`)
 
 - Stage `fit` (decision D-21): 376 paid calls to `gpt-6.1-sol` (526,679 input and 158,556 output tokens, $2.64 at $2.00 / $10.00 per 1M) while the stage was developed and tuned on the 74 rows that carry a requirement, plus 790 cache hits in later replays (1,166 logged `fit` calls in all).
-- Rows other than those 74 make no `fit` call. Write-stage calls for the 32 rows that changed are in the per-stage totals above only if they were paid; the final output.csv (sha256 `114b179e...`) is a byte-identical replay of the cache (two full runs in a row).
+- Rows other than those 74 make no `fit` call. Write-stage calls for the 32 rows that changed are in the per-stage totals above only if they were paid; the final output.csv (sha256 `6afd0a1a...`) is a byte-identical replay of the cache (two full runs in a row).
 - The logged paid total across all stages is 10,804 calls and $39.78 at those rates (all logged calls in the file, including development runs; nothing beyond the file is estimated).

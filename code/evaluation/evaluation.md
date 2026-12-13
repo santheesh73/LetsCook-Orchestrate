@@ -525,16 +525,38 @@ Verdicts: PASS 500 | WARN 0 | FAIL 0
 
 ## AI judge notes (advisory; deterministic verdicts above stay primary)
 
-Decomposed judge checks on 60 scored cases (see ai_eval.md for calibration; only calibrated checks are trusted).
+Decomposed judge checks on 500 scored cases (see ai_eval.md for calibration; only calibrated checks are trusted).
 
 | case_id | ask_coverage (unanswered asks) | number_binding | status_honesty | causal_overreach |
 |---|---|---|---|---|
-| case_100 | 1 | 0 | 0 | 0 |
-| case_121 | 1 | 0 | 0 | 0 |
-| case_161 | 0 | 0 | 1 | 0 |
+| case_101 | 0 | 0 | 1 | 0 |
+| case_145 | 0 | 1 | 0 | 0 |
+| case_210 | 1 | 0 | 0 | 0 |
+| case_232 | 1 | 0 | 0 | 0 |
+| case_235 | 1 | 0 | 0 | 0 |
+| case_245 | 0 | 1 | 0 | 0 |
+| case_247 | 1 | 0 | 0 | 0 |
+| case_260 | 1 | 0 | 0 | 0 |
+| case_263 | 1 | 0 | 0 | 0 |
+| case_281 | 0 | 0 | 1 | 0 |
 | case_291 | 0 | 1 | 0 | 0 |
+| case_293 | 0 | 0 | 1 | 0 |
+| case_343 | 0 | 1 | 0 | 0 |
+| case_346 | 0 | 1 | 0 | 0 |
 | case_366 | 1 | 0 | 0 | 0 |
+| case_406 | 1 | 0 | 0 | 0 |
+| case_432 | 1 | 0 | 0 | 0 |
+| case_442 | 0 | 0 | 1 | 0 |
+| case_470 | 1 | 0 | 0 | 0 |
+| case_482 | 0 | 0 | 1 | 0 |
+| case_518 | 0 | 1 | 0 | 0 |
+| case_525 | 1 | 0 | 0 | 0 |
+| case_570 | 1 | 0 | 0 | 0 |
+| case_59 | 0 | 1 | 0 | 0 |
+| case_626 | 0 | 1 | 0 | 0 |
 | case_642 | 1 | 0 | 1 | 0 |
+| case_71 | 1 | 0 | 0 | 0 |
+| case_83 | 1 | 0 | 0 | 0 |
 
 ## Sample scores (37 worked plans, `score.py`)
 

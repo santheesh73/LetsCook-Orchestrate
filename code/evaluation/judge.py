@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "code"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from asks import asked  # noqa: E402
+from asks import COND, asked  # noqa: E402
 
 from letscook import llm  # noqa: E402
 
@@ -57,7 +57,14 @@ def rows(path: Path) -> dict[str, dict]:
 
 
 def asks_with_family(req: dict) -> list[tuple[str, str]]:
-    return [("decision", "Say what to fund or book, where, and for how much.")] + [(f, FAMILY_ASK[f]) for f in sorted(asked(req)) if f in FAMILY_ASK]
+    fa = [("decision", "Say what to fund or book, where, and for how much.")] + [(f, FAMILY_ASK[f]) for f in sorted(asked(req)) if f in FAMILY_ASK]
+    if COND.search(req["question"]):  # "recommend a test only if the settled count is zero": answered by a test OR by saying why none is recommended
+        fa = [(f, COND_ASK if f == "propose_test" else a) for f, a in fa]
+    return fa
+
+
+COND_ASK = ("The client asks for a follow-up test only if the cohort's settled count is zero: answered either by proposing the test "
+            "(count settled at zero) or by saying no test is recommended because the count is pending or not zero.")
 
 
 def asks_of(req: dict) -> list[str]:
@@ -69,7 +76,8 @@ def ledger(row: dict) -> list[str]:
     lines = []
     for m in json.loads(row["decision_metrics_json"]):
         p, s = m["primary"], m["secondary"]
-        lines.append(f"{m['ad_variant_id']} @ {m['scope']['scope_id']} ({place(m['scope']['scope_id'])}): spend={m.get('spend_usd')} outcomes={m.get('qualifying_outcomes')} "
+        zero = " [the final reconciled outcome count is 0: settled, so cost per outcome is undefined]" if p["status"] == "unavailable" and m.get("qualifying_outcomes") == 0 else ""
+        lines.append(f"{m['ad_variant_id']} @ {m['scope']['scope_id']} ({place(m['scope']['scope_id'])}): spend={m.get('spend_usd')} outcomes={m.get('qualifying_outcomes')}{zero} "
                      f"{p['name']}={p['value']} ({p['status']}); {s['name']}={s['value']}% ({s['status']}, limit {s.get('operator')} {s.get('limit')}, meets_limit={s.get('meets_limit')})")
     for a in json.loads(row["allocations_json"]):
         lines.append(f"ALLOCATION {a['ad_variant_id']} @ {a['scope']['scope_id']} ({place(a['scope']['scope_id'])}): ${a['allocation_usd']}")
@@ -107,12 +115,20 @@ def ask_check(req: dict, row: dict) -> int:
     return sum(1 for d in ask_detail(req, row) if not d["answered"])  # number of unanswered asks
 
 
-def number_check(row: dict) -> int:
+def number_check(row: dict, req: dict | None = None) -> int:
     r = j("You audit number binding. The LEDGER lists each ad with its place and values. List only numbers in the TEXT that CONTRADICT the "
           "ledger: the same ad and place shown with a different value, or a value that the ledger gives to a different ad or place. Ignore "
           "numbers the ledger does not cover (dates, counts, totals, rates per $100) and anything you cannot check. Empty list if none.",
-          "LEDGER:\n" + "\n".join(ledger(row)) + "\n\nTEXT: " + row["rationale"], VIOL)
+          "LEDGER:\n" + "\n".join(ledger(row)) + stated(req) + "\n\nTEXT: " + row["rationale"], VIOL)
     return len(r["violations"])
+
+
+def stated(req: dict | None) -> str:
+    """Amounts the request itself states (budget, block prices, caps): they are inputs, not claims about an ad."""
+    if not req:
+        return ""
+    amounts = sorted(set(re.findall(r"\$\d[\d,]*(?:\.\d+)?", req["question"])) | {f"${req['budget_usd']}"})
+    return "\nAMOUNTS STATED IN THE REQUEST (inputs, not results): " + ", ".join(amounts)
 
 
 def status_check(row: dict) -> int:
@@ -130,7 +146,7 @@ def causal_check(row: dict) -> int:
 
 
 def run_checks(req: dict, row: dict) -> dict[str, int]:
-    return {"ask_coverage": ask_check(req, row), "number_binding": number_check(row),
+    return {"ask_coverage": ask_check(req, row), "number_binding": number_check(row, req),
             "status_honesty": status_check(row), "causal_overreach": causal_check(row)}
 
 

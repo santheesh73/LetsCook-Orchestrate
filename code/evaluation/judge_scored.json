@@ -32,7 +32,7 @@
  "case_107": {
   "ask_coverage": 0,
   "causal_overreach": 0,
-  "number_binding": 0,
+  "number_binding": 5,
   "status_honesty": 0
  },
  "case_109": {
@@ -44,7 +44,7 @@
  "case_111": {
   "ask_coverage": 0,
   "causal_overreach": 0,
-  "number_binding": 0,
+  "number_binding": 7,
   "status_honesty": 0
  },
  "case_112": {
@@ -212,7 +212,7 @@
  "case_145": {
   "ask_coverage": 0,
   "causal_overreach": 0,
-  "number_binding": 1,
+  "number_binding": 0,
   "status_honesty": 0
  },
  "case_147": {
@@ -392,7 +392,7 @@
  "case_182": {
   "ask_coverage": 0,
   "causal_overreach": 0,
-  "number_binding": 0,
+  "number_binding": 1,
   "status_honesty": 0
  },
  "case_183": {
@@ -516,7 +516,7 @@
   "status_honesty": 0
  },
  "case_210": {
-  "ask_coverage": 1,
+  "ask_coverage": 0,
   "causal_overreach": 0,
   "number_binding": 0,
   "status_honesty": 0
@@ -630,7 +630,7 @@
   "status_honesty": 0
  },
  "case_232": {
-  "ask_coverage": 1,
+  "ask_coverage": 0,
   "causal_overreach": 0,
   "number_binding": 0,
   "status_honesty": 0
@@ -648,7 +648,7 @@
   "status_honesty": 0
  },
  "case_235": {
-  "ask_coverage": 1,
+  "ask_coverage": 0,
   "causal_overreach": 0,
   "number_binding": 0,
   "status_honesty": 0
@@ -774,7 +774,7 @@
   "status_honesty": 0
  },
  "case_260": {
-  "ask_coverage": 1,
+  "ask_coverage": 0,
   "causal_overreach": 0,
   "number_binding": 0,
   "status_honesty": 0
@@ -786,7 +786,7 @@
   "status_honesty": 0
  },
  "case_263": {
-  "ask_coverage": 1,
+  "ask_coverage": 0,
   "causal_overreach": 0,
   "number_binding": 0,
   "status_honesty": 0
@@ -867,7 +867,7 @@
   "ask_coverage": 0,
   "causal_overreach": 0,
   "number_binding": 0,
-  "status_honesty": 1
+  "status_honesty": 0
  },
  "case_282": {
   "ask_coverage": 0,
@@ -914,7 +914,7 @@
  "case_291": {
   "ask_coverage": 0,
   "causal_overreach": 0,
-  "number_binding": 1,
+  "number_binding": 0,
   "status_honesty": 0
  },
  "case_293": {
@@ -1190,7 +1190,7 @@
  "case_346": {
   "ask_coverage": 0,
   "causal_overreach": 0,
-  "number_binding": 1,
+  "number_binding": 0,
   "status_honesty": 0
  },
  "case_347": {
@@ -1296,7 +1296,7 @@
   "status_honesty": 0
  },
  "case_366": {
-  "ask_coverage": 1,
+  "ask_coverage": 0,
   "causal_overreach": 0,
   "number_binding": 0,
   "status_honesty": 0
@@ -1512,7 +1512,7 @@
   "status_honesty": 0
  },
  "case_406": {
-  "ask_coverage": 1,
+  "ask_coverage": 0,
   "causal_overreach": 0,
   "number_binding": 0,
   "status_honesty": 0
@@ -1662,7 +1662,7 @@
   "status_honesty": 0
  },
  "case_432": {
-  "ask_coverage": 1,
+  "ask_coverage": 0,
   "causal_overreach": 0,
   "number_binding": 0,
   "status_honesty": 0
@@ -1742,7 +1742,7 @@
  "case_446": {
   "ask_coverage": 0,
   "causal_overreach": 0,
-  "number_binding": 0,
+  "number_binding": 1,
   "status_honesty": 0
  },
  "case_447": {
@@ -1959,7 +1959,7 @@
   "ask_coverage": 0,
   "causal_overreach": 0,
   "number_binding": 0,
-  "status_honesty": 1
+  "status_honesty": 0
  },
  "case_483": {
   "ask_coverage": 0,
@@ -2178,7 +2178,7 @@
   "status_honesty": 0
  },
  "case_525": {
-  "ask_coverage": 1,
+  "ask_coverage": 0,
   "causal_overreach": 0,
   "number_binding": 0,
   "status_honesty": 0
@@ -2412,7 +2412,7 @@
   "status_honesty": 0
  },
  "case_570": {
-  "ask_coverage": 1,
+  "ask_coverage": 0,
   "causal_overreach": 0,
   "number_binding": 0,
   "status_honesty": 0
@@ -2750,7 +2750,7 @@
  "case_626": {
   "ask_coverage": 0,
   "causal_overreach": 0,
-  "number_binding": 1,
+  "number_binding": 0,
   "status_honesty": 0
  },
  "case_627": {
@@ -2802,7 +2802,7 @@
   "status_honesty": 0
  },
  "case_638": {
-  "ask_coverage": 0,
+  "ask_coverage": 1,
   "causal_overreach": 0,
   "number_binding": 0,
   "status_honesty": 0
@@ -2934,7 +2934,7 @@
   "status_honesty": 0
  },
  "case_83": {
-  "ask_coverage": 1,
+  "ask_coverage": 0,
   "causal_overreach": 0,
   "number_binding": 0,
   "status_honesty": 0

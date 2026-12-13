@@ -46,3 +46,6 @@ Raw: 472 of 500 rows (94.4%) clean on all four checks. Flagged: ask_coverage 15 
 | causal_overreach | 0 | 0 | trusted check, no finding |
 
 After adjudication, 499 of 500 rows are free of judge-detected defects. The judge's precision on this run is low (1 real of 28 flagged), as the calibration already warned for the advisory checks. Real gap found: 9 creative recommendations carry the placeholder "Test one rewritten version of this line" instead of a concrete wording (1 of them answers an explicit "suggest one wording change").
+
+### After the fixes (same day, `judge.py scored 500` again)
+Judge fixes: a conditional test ask ("only if the settled count is zero") is answered by a test or by saying none is recommended; the ledger lists the amounts the request states and marks a final count of 0. Output fix: D-23 (concrete replacement lines on 9 rows). Result: 484 of 500 rows clean (96.8%), ask_coverage 5, number_binding 8, status_honesty 4, causal_overreach 0. Read by hand, every remaining flag is a false alarm (nothing-booked decisions in 71 and 638, block values in 247 and 470, worst-case in 642, request-stated block prices and test costs in the number flags, projected menu counts in 293 and 442). No real defect is left that the judge can see.
