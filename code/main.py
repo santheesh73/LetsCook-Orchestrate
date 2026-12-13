@@ -114,7 +114,8 @@ def write_traces(rows: list[Row], args: argparse.Namespace) -> None:
                                 "decision_reason": r.decision_reason,
                                 "cap_notes": r.cap_notes,
                                 "allocations": r.allocations,
-                                "unallocated": r.unallocated_budget_usd}, ensure_ascii=False) + "\n")
+                                "unallocated": r.unallocated_budget_usd, "parse": r.parse,
+                                "investigation": r.investigation, "opened_records": r.opened_records}, ensure_ascii=False) + "\n")
 
 
 def main(argv: list[str] | None = None) -> int:

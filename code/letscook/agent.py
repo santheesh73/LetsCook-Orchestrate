@@ -5,7 +5,7 @@ import os
 import re
 
 from . import blocks as B
-from . import llm, wording
+from . import flags, investigate, llm, wording
 from . import metrics as M
 from . import planner as P
 from .claims import build_claims
@@ -124,12 +124,25 @@ class Agent:
         with llm.context("parse", case["case_id"]):
             return parse_case(case, self.tools, reasons)
 
+    def _investigate(self, case: dict, all_cells: list) -> dict:
+        """INVESTIGATE stage: the model opens evidence through tools; a failed loop flags the row and code opens the records."""
+        if not investigate.enabled():
+            return {}
+        try:
+            with llm.context("investigate", case["case_id"]):
+                return investigate.run(case, self.tools, self.ev, all_cells)
+        except Exception as exc:  # noqa: BLE001 - findings are advisory: flag, let code open the records, decide as before
+            flags.add(case["case_id"], "investigate", f"{type(exc).__name__}: {exc}")
+            investigate.guard(self.tools, all_cells)
+            return {"failed": type(exc).__name__}
+
     def _solve(self, case: dict) -> Row:
         all_cells = self.ev.cells(case)  # evidence first: the parse reads the limit reasons in force
         contract = self._parse(case, all_cells)
         budget = float(case["budget_usd"])
         row = Row(case["case_id"], unallocated_budget_usd=P.num(budget))
         row.parse = {"status": contract["parse_status"], "readings": contract.get("readings", {}), "asks": contract.get("asks_readings", {})}
+        row.investigation = self._investigate(case, all_cells)
         hard = [c for c in contract["unresolved_clauses"] if c["severity"] == "hard"]
         if contract["allocation"]["mode"] == "menu":
             res = solve_menu(case, self.ev)
