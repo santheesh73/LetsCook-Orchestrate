@@ -1,0 +1,5 @@
+{
+  "case_75": {"ex": "EX-5/EX-11", "why": "FIT found no verified match for the ownership-breakdown visual, so nothing is booked; ad_54 is the expected compliant ad"},
+  "case_162": {"ex": "EX-11", "why": "FIT returned no facets; the compliant ad is funded through the secondary-headroom tie-break, not the requirement"},
+  "case_433": {"ex": "EX-8", "why": "signed slot inventory: no test cost, available-budget or deadline fields"}
+}

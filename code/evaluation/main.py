@@ -7,19 +7,22 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import review_codes  # noqa: E402
 from checks import ROOT, TALLY, Raw, contract_checks, verify_case  # noqa: E402
 
 
-def _tail(rows: list[dict], verdicts: list) -> list[str]:
+def _traces() -> dict:
+    import json as _json
+    tp = ROOT / "code" / "traces" / "scored.jsonl"
+    return {t["case_id"]: t for t in map(_json.loads, tp.read_text(encoding="utf-8").splitlines()) if t} if tp.exists() else {}
+
+
+def _tail(rows: list[dict], verdicts: list, traces: dict) -> list[str]:
     """Sample scores, holdout number, fixes tried, and one Evidence / Reasoning / Decision section per case."""
     import json as _json
 
     import report
     here = Path(__file__).resolve().parent
-    traces = {}
-    tp = ROOT / "code" / "traces" / "scored.jsonl"
-    if tp.exists():
-        traces = {t["case_id"]: t for t in map(_json.loads, tp.read_text(encoding="utf-8").splitlines()) if t}
     out = ["", "## Sample scores (37 worked plans, `score.py`)", ""]
     sp = here / "baselines" / "bank-v0.json"
     if sp.exists():
@@ -49,7 +52,12 @@ def main() -> int:
         cases = {r["case_id"]: r for r in csv.DictReader(f)}
     errs = contract_checks(rows, header, list(cases.values()))
     raw = Raw()
-    verdicts = [(r["case_id"], *verify_case(raw, cases[r["case_id"]], r)) for r in rows]
+    traces, gaps = _traces(), review_codes.load_gaps()
+    verdicts = []
+    for r in rows:
+        v, notes = verify_case(raw, cases[r["case_id"]], r)
+        found = review_codes.codes(r["case_id"], r, traces.get(r["case_id"]), gaps)
+        verdicts.append((r["case_id"], *review_codes.combine(v, notes, found)))
     tally = Counter(v for _, v, _ in verdicts)
     lines = ["# Evaluation report", "",
              f"Input: `{a.csv.name}` vs `{a.requests.name}`. Verifier shares no code with `letscook/`.", "",
@@ -57,8 +65,9 @@ def main() -> int:
              "Ask coverage by family (each detected ask must be answered by a matching field):", "",
              *TALLY.table(), "",
              f"Verdicts: PASS {tally['PASS']} | WARN {tally['WARN']} | FAIL {tally['FAIL']}", "",
+             *review_codes.summary(verdicts),
              "| case_id | verdict | reasons |", "|---|---|---|"]
-    lines += [f"| {c} | {v} | {'; '.join(n)[:300]} |" for c, v, n in verdicts]
+    lines += [f"| {c} | {v} | {'; '.join(n)[:400]} |" for c, v, n in verdicts]
     jp = Path(__file__).resolve().parent / "judge_scored.json"
     if jp.exists():  # AI judge notes: advisory, never change a verdict
         import json as _json
@@ -68,7 +77,7 @@ def main() -> int:
                   "| case_id | ask_coverage (unanswered asks) | number_binding | status_honesty | causal_overreach |", "|---|---|---|---|---|"]
         lines += [f"| {c} | {r['ask_coverage']} | {r['number_binding']} | {r['status_honesty']} | {r['causal_overreach']} |"
                   for c, r in sorted(js.items()) if any(r.values())]
-    lines += _tail(rows, verdicts)
+    lines += _tail(rows, verdicts, traces)
     a.report.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"contract_errors={len(errs)} {dict(tally)}")
     return 1 if errs or tally["FAIL"] else 0

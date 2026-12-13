@@ -1,0 +1,98 @@
+diff --git a/code/letscook/llm.py b/code/letscook/llm.py
+index 14f7303..79e16e8 100644
+--- a/code/letscook/llm.py
++++ b/code/letscook/llm.py
+@@ -107,9 +107,13 @@ def check_budget(est_in: int = 3000, est_out: int = 1500) -> None:
+         raise BudgetExceeded(f"LLM budget ${cap:.2f} would be exceeded (spent ${spent_usd():.4f})")
+ 
+ 
++GUARD_MIN_CASES = 30  # chosen: spend includes cases still in flight; with 6 workers the inflation is at most 6/30 = 20% (the final run's guard tripped at 1 finished case)
++
++
+ def cost_guard(spent: float, done: int, total: int) -> None:
+-    """Stop when spend so far, projected linearly over all cases, passes COST_GUARD_USD (chosen: 60, leaves reruns inside $100)."""
+-    if done <= 0:
++    """Stop when spend so far, projected linearly over all cases, passes COST_GUARD_USD (chosen: 60, leaves reruns inside $100).
++    Waits for GUARD_MIN_CASES finished cases first; LLM_BUDGET_USD still caps the real spend from the first call."""
++    if done < GUARD_MIN_CASES:
+         return
+     cap = float(os.environ.get("COST_GUARD_USD") or 60.0)
+     if spent / done * total > cap:
+diff --git a/code/letscook/parse.py b/code/letscook/parse.py
+index 7fabac4..9ec2880 100644
+--- a/code/letscook/parse.py
++++ b/code/letscook/parse.py
+@@ -173,6 +173,7 @@ def covered(field: str, value, fams: set[str]) -> bool | None:
+     return bool(fams & ADAPT_FAMILY[field]) if field in ADAPT_FAMILY else None
+ 
+ 
++BOOKING_CUE = re.compile(r"block|reserv|option|bundle|menu|book|indivisible|package|slot", re.I)  # chosen: words a booking sentence uses; a reading with no count needs one (EX-10)
+ WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
+ 
+ 
+@@ -199,6 +200,8 @@ def quote_supports(field: str, value, quote: str, sources: list[str]) -> bool:
+         return False
+     have = {f"{float(x.replace(',', '')):g}" for x in NUMS.findall(quote)}
+     have |= {f"{float(n):g}" for w, n in WORDS.items() if re.search(rf"\b{w}\b", quote, re.I)} if field == "booking" else set()
++    if field == "booking" and value and value["max_bookings"] is None and not BOOKING_CUE.search(quote):
++        return False
+     if field == "conditional_test" and value and value["ad"] not in quote:
+         return False
+     if field == "per_ad_value" and not all(a in quote for a in (value or {})):
+diff --git a/code/tests/test_final_exceptions.py b/code/tests/test_final_exceptions.py
+index 285fbdf..7381554 100644
+--- a/code/tests/test_final_exceptions.py
++++ b/code/tests/test_final_exceptions.py
+@@ -5,21 +5,23 @@ from letscook import llm
+ from letscook.parse import quote_supports
+ 
+ 
+-def test_ex9_cost_guard_projects_in_flight_spend_over_the_finished_cases():
+-    # EX-9: spend counts calls of workers still mid-case, so after 1 finished case of 500 the projection is wildly high
+-    # and the guard raises although the real total is far lower. Pinned as current behaviour; the run still drains every
+-    # future, so every checkpoint is written before the process exits 3.
+-    with pytest.raises(llm.CostGuard):
+-        llm.cost_guard(spent=2.5, done=1, total=500)
+-    llm.cost_guard(spent=2.5, done=100, total=500)  # 12.50 projected: under the 60.00 default, no raise
++def test_ex9_cost_guard_ignores_the_projection_until_enough_cases_have_finished():
++    # EX-9 fixed: spend counts calls of workers still mid-case, so the first projections are inflated. The guard now waits for
++    # MIN_CASES finished cases (in-flight share is then at most workers / MIN_CASES) before it projects.
++    llm.cost_guard(spent=2.5, done=1, total=500)  # real total far lower: must not raise
++    llm.cost_guard(spent=2.5, done=llm.GUARD_MIN_CASES - 1, total=500)
++    llm.cost_guard(spent=2.5, done=100, total=500)  # 12.50 projected: under the 60.00 default
++    with pytest.raises(llm.CostGuard):  # a genuine overrun is still stopped once the projection is trustworthy
++        llm.cost_guard(spent=30.0, done=llm.GUARD_MIN_CASES, total=500)
+ 
+ 
+-def test_ex10_quote_for_a_booking_without_a_count_is_accepted_when_it_is_any_exact_piece_of_the_request():
+-    # EX-10: when the model reads a booking but names no max_bookings, _need("booking") asks for no number, so ANY exact
+-    # sentence of the request "supports" it. An invented request: the quote below says nothing about booking.
+-    source = "Acme runs two ad variants. Choose the best placement for the budget. Report the result."
+-    reading = {"mode": "quoted_block", "max_bookings": None, "allow_partial": False}
+-    assert quote_supports("booking", reading, "Report the result.", [source]) is True
++def test_ex10_a_booking_reading_without_a_count_needs_a_quote_with_a_booking_cue():
++    # EX-10 fixed: when the model reads a booking but names no max_bookings, the quote must still carry a booking cue
++    # (block, reservation, option, bundle, menu, book...). An invented request: the first quote says nothing about booking.
++    source = "Acme runs two ad variants. Choose the best placement for the budget. Report the result. Each option can be booked at most once."
++    reading = {"mode": "menu", "max_bookings": None, "allow_partial": False}
++    assert quote_supports("booking", reading, "Report the result.", [source]) is False
++    assert quote_supports("booking", reading, "Each option can be booked at most once.", [source]) is True
+     assert quote_supports("booking", reading, "A sentence that is not in the request.", [source]) is False
+     # with a count the quote must carry it (the guard that does work)
+     counted = {"mode": "quoted_block", "max_bookings": 1, "allow_partial": False}
+diff --git a/code/tests/test_llm.py b/code/tests/test_llm.py
+index 6e4a761..fa24910 100644
+--- a/code/tests/test_llm.py
++++ b/code/tests/test_llm.py
+@@ -89,9 +89,9 @@ def test_offline_never_calls_the_model(tmp_path, monkeypatch):
+ 
+ def test_cost_guard_projects(monkeypatch):
+     monkeypatch.setenv("COST_GUARD_USD", "60")
+-    llm.cost_guard(spent=1.0, done=20, total=500)  # projects $25
++    llm.cost_guard(spent=1.0, done=30, total=500)  # projects about $17
+     with pytest.raises(llm.CostGuard):
+-        llm.cost_guard(spent=3.0, done=20, total=500)  # projects $75
++        llm.cost_guard(spent=4.0, done=30, total=500)  # projects about $67
+     llm.cost_guard(spent=0.0, done=0, total=500)  # nothing run yet: no projection
+ 
+ 
