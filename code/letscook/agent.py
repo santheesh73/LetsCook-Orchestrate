@@ -5,7 +5,7 @@ import os
 import re
 
 from . import blocks as B
-from . import flags, investigate, llm, wording
+from . import flags, investigate, llm, optimality, wording
 from . import metrics as M
 from . import planner as P
 from .claims import build_claims
@@ -222,6 +222,7 @@ class Agent:
         plan: list[tuple[dict, float]] = []
         shared_groups: list[dict] = []
         if hard:
+            row.optimality = {"checked": False, "reason": "unresolved hard clause: nothing is allocated"}
             row.decision_status = "unresolved"
             row.rationale = ("No allocation: " + hard[0]["span"] + " cannot be evaluated reliably; "
                              "the full budget is left unallocated.")
@@ -229,10 +230,14 @@ class Agent:
             best = P.quoted_block(items, budget, contract["allocation"]["max_bookings"], case["objective"],
                                   incentive, caps)
             plan = [(i, i["price"]) for i in best]
+            row.optimality = {"checked": True, "ok": True, "method": "exhaustive enumeration"}
         else:
             groups = [{"ads": set(c["ads"]), "left": float(c["value"]), "cap": float(c["value"])}
                       for c in contract["constraints"] if c["type"] == "shared_cap"]
             plan = P.greedy(items, dict(caps), budget, groups)
+            row.optimality = optimality.certify(items, plan, caps, [{"ads": g["ads"], "cap": g["cap"]} for g in groups], budget)
+            if not row.optimality["ok"]:
+                flags.add(case["case_id"], "optimality", row.optimality["why"])
             shared_groups = groups
         row.allocations = [{"ad_variant_id": i["ad"], "scope": {"scope_id": i["scope"]},
                             "allocation_usd": P.num(a)} for i, a in plan]
@@ -369,6 +374,7 @@ class Agent:
     @staticmethod
     def _menu_row(case, row, res, budget) -> Row:
         best, allocs, metrics, refs, orders = res
+        row.optimality = {"checked": True, "ok": True, "method": "exhaustive enumeration"}
         row.allocations = [{"ad_variant_id": a, "scope": {"scope_id": s}, "allocation_usd": P.num(v)}
                            for (a, s), v in sorted(allocs.items())]
         row.unallocated_budget_usd = P.num(budget - sum(allocs.values()))
