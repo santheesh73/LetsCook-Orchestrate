@@ -11,7 +11,7 @@ import threading
 import time
 from pathlib import Path
 
-CACHE = Path(__file__).resolve().parents[1] / "cache"
+CACHE = Path(os.environ.get("LETSCOOK_CACHE_DIR") or Path(__file__).resolve().parents[1] / "cache")  # noise runs use a fresh dir so the banked cache stays replayable
 USAGE = Path(__file__).resolve().parents[1] / "traces" / "llm_usage.jsonl"
 _CTX: contextvars.ContextVar[tuple[str, str]] = contextvars.ContextVar("lc_ctx", default=("", ""))
 _LOCK = threading.Lock()

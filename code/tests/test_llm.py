@@ -142,3 +142,15 @@ def test_unparseable_output_is_negative_cached(tmp_path, monkeypatch):
         with pytest.raises(llm.CallFailed):
             llm.call_json("s", "u", {"type": "object"}, "m", client=Client)
     assert len(calls) == 2  # first run: one try plus one parse retry; the second run replays the failure for free
+
+
+def test_cache_dir_override_keeps_the_main_cache_untouched(monkeypatch, tmp_path):  # REQ-A17 noise runs
+    import importlib
+    monkeypatch.setenv("LETSCOOK_CACHE_DIR", str(tmp_path / "noise"))
+    importlib.reload(llm)
+    try:
+        assert llm.CACHE == tmp_path / "noise"
+    finally:
+        monkeypatch.delenv("LETSCOOK_CACHE_DIR")
+        importlib.reload(llm)
+    assert llm.CACHE.name == "cache" and llm.CACHE.parent.name == "code"
