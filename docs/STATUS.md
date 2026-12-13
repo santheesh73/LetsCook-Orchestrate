@@ -2,7 +2,7 @@
 
 Phase: build, test-fix, self-audit, placement-fit, wording and documentation rounds done. Nothing submitted; the participant uploads.
 Final `output.csv` sha256 `6afd0a1a1d3cf34db03669ec723a04a72febf8db5973512656f73fb082280967`. Verifier PASS 500 (see `code/evaluation/evaluation.md` for the PASS/WARN/FAIL breakdown). Worked plans 37/37 · 37/37 · 270/270. 218 tests pass; ruff clean.
-Spend (all calls in `code/traces/llm_usage.jsonl`): $42.21 of $100 = gpt-6.1-sol $39.80 + gpt-6.2-sol $2.41. Final no-cache run: $17.01.
+Spend (all calls in `code/traces/llm_usage.jsonl`): $43.30 of $100 = gpt-6.1-sol $40.89 + gpt-6.2-sol $2.41. Final no-cache run: $17.01.
 Known debt, not changed to protect the byte-identical output (the EX-9 and EX-10 fixes are now applied, see EX-12): seven functions in `code/letscook/` are over 40 lines (comparisons.analyzed 66, renderer.render 55, blocks.render 48, parse.model_facets 47, scanner.scan 44, agent._enrich 43, parse.decide 41) and two evaluator scripts exceed 60 lines. Open gaps: `code/docs/EXCEPTIONS.md` (EX-1 to EX-11).
 
 (The sections below are the history of earlier rounds; where a figure differs from this header, this header is current.)

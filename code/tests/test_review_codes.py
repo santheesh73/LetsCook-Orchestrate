@@ -53,3 +53,19 @@ def test_combine_upgrades_pass_to_warn_but_never_hides_a_fail():
 def test_summary_counts_codes_and_explains_warn():
     md = "\n".join(review_codes.summary([("c1", "WARN", ["W-FIT: x"]), ("c2", "WARN", ["W-FIT: y", "W-CAP: z"]), ("c3", "PASS", ["ok"])]))
     assert "W-FIT 2" in md and "W-CAP 1" in md and "rests on model judgement" in md
+
+
+def test_fit_row_reports_how_many_runs_agreed():
+    t = _trace(fit="ok", fits={"ad_1": {"fits": True}})
+    t["fit"]["votes"] = [["ad_1"], ["ad_1"], []]
+    out = review_codes.codes("c1", FUNDED, t, {})
+    assert "2 of 3 runs agreed" in out[0][1]
+    t["fit"]["votes"] = [["ad_1"], ["ad_1"], ["ad_1"]]
+    assert "3 of 3 runs agreed" in review_codes.codes("c1", FUNDED, t, {})[0][1]
+
+
+def test_unstable_fit_vote_gets_its_own_code():
+    t = _trace(fit="unstable", fits={"ad_1": {"fits": False}})
+    t["fit"]["votes"] = [["ad_1"], [], ["ad_1"]]
+    out = review_codes.codes("c1", EMPTY, t, {})
+    assert [c for c, _ in out] == ["W-FIT-UNSTABLE"] and "not stable" in out[0][1]
