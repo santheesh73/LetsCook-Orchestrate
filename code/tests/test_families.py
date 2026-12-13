@@ -120,3 +120,44 @@ def test_testable_sentence_names_ad_and_measured_result():
     s = recs[0]["proposed_change"]
     assert "ad_9" in s and "$3.62" in s and "5.88%" in s and recs[0]["source_id"] == "delivery_1"
     assert testable_sentence(dict(case, question="no ask"), "ad_9", "scope_1", {"pv": 1, "pstatus": "confirmed"}, 1) == ([], [])
+
+
+# ---- REQ-C-ISO: "isolated attribution" is verified from the arms' ads, never taken from the data's changed_element note ----
+def _level(row) -> str:
+    return next(c for c in row.comparisons if c["status"] == "analyzed")["finding"].split("Evidence level: ")[1].split(".")[0]
+
+
+def test_isolated_needs_one_catalog_difference_playback_window_only(agent):
+    # ab-test_71: same ad copy, CTA and media file; the arms play different parts of the clip (400-4400 vs 31700-35800 ms)
+    assert _level(agent.solve(case("case_71"))) == "isolated attribution"
+
+
+def test_two_catalog_differences_are_not_isolated(agent):
+    # case_80: ad copy AND CTA differ between the arms (the data's note names only the CTA)
+    a = next(c for c in agent.solve(case("case_80")).comparisons if c["status"] == "analyzed")
+    assert "supported comparison" in a["finding"] and "isolated attribution" not in a["finding"]
+    assert a["varied"] == ["ad copy", "CTA label"]
+    assert "cannot be credited to a single element" in a["finding"]
+
+
+def test_note_that_admits_a_cta_difference_is_not_isolated(agent):
+    # case_246: CTA and media file differ; case_127: CTA and playback window differ; the note itself says "also reports a CTA difference"
+    for cid in ("case_246", "case_127"):
+        assert _level(agent.solve(case(cid))) == "supported comparison", cid
+
+
+def test_language_branch_does_not_force_isolated_when_cta_also_differs(agent):
+    # case_641: Telugu vs English copy, but the CTA also changed
+    a = next(c for c in agent.solve(case("case_641")).comparisons if c["status"] == "analyzed")
+    assert "isolated attribution" not in a["finding"]
+
+
+def test_invented_second_change_drops_isolation(tmp_path):
+    # invented: give arm_02's ad a different CTA than arm_01's on an otherwise single-change comparison (case_71)
+    from tests.adversarial.helpers import mutated_db, solve
+    row = case("case_71")
+    db = mutated_db(tmp_path)
+    ids = [r["ad_id"] for r in db.q("SELECT d.ad_id FROM ab_tests a JOIN delivery_report d ON d.delivery_id=a.delivery_id "
+                              "WHERE a.comparison_id='ab-test_71' ORDER BY a.arm_id")]
+    db = mutated_db(tmp_path, f"UPDATE ads SET cta='Invented new button' WHERE ad_id='{ids[1]}'")
+    assert _level(solve(db, row)) == "supported comparison"

@@ -149,6 +149,14 @@ class Tools:
         self._log("ab_tests", {"case_id": case_id}, rows, ("comparison_id", "delivery_id"))
         return rows
 
+    def delivery_window(self, delivery_id: str, as_of: str) -> tuple[int, int] | None:
+        """Playback window (min start, max end ms) the delivery's video segments cover by the cutoff; None for no segments."""
+        rows = self._q("SELECT MIN(segment_start_ms) AS lo, MAX(segment_end_ms) AS hi FROM video_segment_metrics "
+                       "WHERE delivery_id=? AND reported_on<=?", delivery_id, self.cut(as_of))
+        self._log("delivery_window", {"delivery_id": delivery_id}, [], "delivery_id")
+        r = rows[0] if rows else {}
+        return (r["lo"], r["hi"]) if r.get("lo") is not None else None
+
     def video_segments(self, case_id: str, ad_id: str, as_of: str) -> list[dict]:
         rows = self._q("SELECT v.* FROM video_segment_metrics v JOIN delivery_report d ON d.delivery_id=v.delivery_id "
                        "JOIN case_scopes s ON s.scope_id=d.scope_id WHERE s.case_id=? AND d.ad_id=? AND v.reported_on<=? "

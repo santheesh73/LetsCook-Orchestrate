@@ -32,3 +32,9 @@ A cold rerun of the 37 worked plans (fresh cache, all stages live) changed 0 row
 
 ## D-16 R4 holdout, scored once
 The 5 holdout rows (case_70, case_207, case_189, case_68, case_90) were scored once, on allocations and unallocated amount only: 5 of 5 match their hand-derived labels. Facts about peers, tests and creative detail are not machine-scored; the case_68 peer-comparability gap is a known text gap (labels.json), not an allocation error. They were not used to tune anything.
+
+## D-17 Isolated attribution is verified from the catalog
+- Problem (MODE: ATTACK, run in Session B): 47 of the comparisons were credited to one element from the data's `changed_element` text. In 12 the arms' ads differ in two fields (copy+CTA 4, CTA+media 4, CTA+playback window 4); the note itself says "also reports a CTA difference" in 8 of them.
+- Rule: the differing set D is read from `ads.sqlite` (copy, CTA, media file) plus, for the same media file, the arms' playback windows from `video_segment_metrics` (reported by the cutoff). `isolated attribution` needs randomized, settled, the note's one-change reading and |D| = 1. |D| >= 2 caps the level at `supported comparison`, sets `varied` to the real fields and says so in the finding. An unreadable ad or |D| = 0 also caps the level.
+- Effect (measured, run): 12 of 500 rows change, in `comparisons_json` and `rationale` only; allocations, unallocated amounts and metrics are identical to bank-v0. 35 comparisons stay isolated; the 8 playback-window-only ones are verified by the window and stay isolated.
+- Cost note: the finding text changed, so the wording cache missed on those 12 rows and the $30 cap blocked the rewrite; they carry the code-rendered text and are flagged `BudgetExceeded` in `flags.csv`. Refreshing them needs about 12 small calls.

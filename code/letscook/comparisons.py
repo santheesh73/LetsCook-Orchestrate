@@ -112,6 +112,31 @@ def _lang_info(ev: Evidence, arms: dict[str, list[dict]]) -> dict | None:
     return info
 
 
+CATALOG_FIELDS = (("ad_copy", "ad copy"), ("cta", "CTA label"), ("media_path", "media asset"))
+
+
+def catalog_diff(ev: Evidence, arms: dict[str, list[dict]], as_of: str) -> list[str] | None:
+    """What really differs between the arms' ads: copy, CTA, media file, and (same file only) the playback window.
+    Read from ads.sqlite and video_segment_metrics, never from the data's own changed_element note (a claim).
+    None when an arm's ad cannot be read (then no single-element credit can be verified)."""
+    seen = []
+    for rs in arms.values():
+        d = ev.tools.delivery(rs[0]["delivery_id"])
+        ad = ev.tools.ad(d["ad_id"]) if d else None
+        if ad is None:
+            return None
+        seen.append((ad, ev.tools.delivery_window(rs[0]["delivery_id"], as_of)))
+    first = seen[0]
+    diff: list[str] = []
+    for ad, win in seen[1:]:
+        for key, label in CATALOG_FIELDS:
+            if (ad.get(key) or "") != (first[0].get(key) or "") and label not in diff:
+                diff.append(label)
+        if (ad.get("media_path") or "") == (first[0].get("media_path") or "") and win != first[1] and "playback window" not in diff:
+            diff.append("playback window")
+    return diff
+
+
 def _fixed_list(text: str) -> list[str]:
     m = re.search(r"shared ([^.]+)\.", text)
     if not m:
@@ -172,6 +197,15 @@ def analyzed(ev: Evidence, case: dict) -> tuple[list[dict], list[dict]]:
                          f"{lang[mismatch[0]]['scope_lang']}, so the result cannot be credited to the translation alone.")
             else:
                 extra = " Copy language matches the audience language setting in the scope."
+        diff = catalog_diff(ev, arms, case["as_of"])
+        if diff is None or len(diff) != 1:
+            one_change = False
+            if diff:
+                varied = [varied[0] if (lang and d == "ad copy") else d for d in diff]
+                extra += (f" The arms' ads differ in {' and '.join(diff)}, so the result cannot be credited to a single element.")
+            else:
+                extra += (" The ad catalog and playback windows show no single verifiable difference between the arms, "
+                          "so the changed element is not confirmed.")
         settled = all(not s["pending"] for s in pooled)
         level = ("isolated attribution" if randomized and settled and one_change else
                  "supported comparison" if randomized and settled else "descriptive")
