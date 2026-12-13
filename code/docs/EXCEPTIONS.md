@@ -31,6 +31,7 @@ The fix is built and tested behind one switch: with `LETSCOOK_DELIMIT=1` the inv
 would stop replaying (`test_delimiting_is_off_by_default_so_the_banked_cache_still_replays`). Turning it on needs one live run (estimate about $15 from
 the logged token counts, not measured) that would pass the $30 spend cap. Until then, affected rows: 0 changed decisions in the injection tests; the exposure
 is the model's wording and evidence findings only.
+The brief in `get_case` (`LETSCOOK_BRIEF=1`, REQ-D27) is switched off for the same reason and should be turned on in the same refresh: the investigate system prompt already says `get_case` returns the brief.
 
 ## EX-8 Signed slot inventory for a priced test (REQ-D20)
 `ad_limits.reason` can carry a free-text test inventory (slot prices, users needed per arm, deliveries per day, review days, approved

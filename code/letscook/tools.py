@@ -5,9 +5,10 @@ from __future__ import annotations
 
 import contextlib
 import contextvars
+import re
 from typing import Any
 
-from .db import DB
+from .db import DATASET, DB
 
 _OPENED_BY: contextvars.ContextVar[str] = contextvars.ContextVar("lc_opened_by", default="code")
 
@@ -20,6 +21,33 @@ def opened_by(who: str):
         yield
     finally:
         _OPENED_BY.reset(tok)
+
+
+_BRIEFS: dict[str, dict] = {}
+
+
+def _field(text: str, label: str) -> str:
+    m = re.search(r"\*\*" + label + r"\*\*\s*([^\n]+)", text)
+    return m.group(1).strip() if m else ""
+
+
+def _money(text: str) -> float | None:
+    m = re.search(r"USD\s*([\d,]+(?:\.\d+)?)", text)
+    return float(m.group(1).replace(",", "")) if m else None
+
+
+def _briefs() -> dict[str, dict]:
+    if not _BRIEFS:
+        for f in sorted((DATASET / "campaign_briefs").glob("*.md")):
+            t = f.read_text(encoding="utf-8")
+            cid = re.search(r"`(campaign_\d+)`", t)
+            if cid:
+                _BRIEFS[cid.group(1)] = {"campaign_id": cid.group(1), "title": t.splitlines()[0].lstrip("# ").strip(),
+                                         "primary_metric": _field(t, "Primary metric"), "qualifying_outcome": _field(t, "Qualifying outcome"),
+                                         "total_budget_usd": _money(_field(t, "Total budget")),
+                                         "testing_allowance_usd": _money(_field(t, "Testing allowance")),
+                                         "decision_deadline": _field(t, "Decision deadline")}
+    return _BRIEFS
 
 
 class Tools:
@@ -64,6 +92,12 @@ class Tools:
         rows = self._q("SELECT * FROM ads WHERE ad_id=?", ad_id) if ad_id else []
         self._log("ad", {"ad_id": ad_id}, rows, "ad_id")
         return rows[0] if rows else None
+
+    def brief(self, campaign_id: str) -> dict | None:
+        """The client's campaign brief (dataset/campaign_briefs): budget, testing allowance, deadline, metric. Undated, like the catalog."""
+        b = _briefs().get(campaign_id)
+        self._log("brief", {"campaign_id": campaign_id}, [{"id": f"brief_{campaign_id}"}] if b else [], "id")
+        return dict(b) if b else None
 
     def brands(self) -> list[str]:
         rows = self._q("SELECT DISTINCT brand FROM ads ORDER BY brand")

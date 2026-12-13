@@ -36,6 +36,21 @@ def _contribution(cell, terms: dict) -> float | None:
     return terms.get(cell.limit["limit_id"]) if cell.limit else None
 
 
+def _brief_conflicts(case: dict, brief: dict | None, all_cells: list) -> list[dict]:
+    """Hard clauses that make the request unsafe to plan: a budget above the client brief's total, or a limit in force whose
+    contribution term states two different values (never guessed)."""
+    out = []
+    total = (brief or {}).get("total_budget_usd")
+    if total is not None and float(case["budget_usd"]) > total:
+        out.append({"span": f"the request budget ${P.num(float(case['budget_usd']))} exceeds the client brief's total budget ${P.num(total)}",
+                    "severity": "hard"})
+    for c in all_cells:
+        if case["objective"] == "net_value" and c.eligible and c.limit and len(P.contribution_values(c.limit["reason"])) > 1:
+            out.append({"span": f"limit {c.limit['limit_id']} states two different contribution values", "severity": "hard"})
+            break
+    return out
+
+
 def _metric_entry(case, c, st, primary, ok, op, limit) -> dict:
     pv, pu, ps = primary
     return {"ad_variant_id": c.ad_id, "scope": {"scope_id": c.scope_id},
@@ -147,7 +162,10 @@ class Agent:
         if row.investigation and "failed" not in row.investigation:
             check_handoff("findings", row.investigation)
         hard = [c for c in contract["unresolved_clauses"] if c["severity"] == "hard"]
-        if contract["allocation"]["mode"] == "menu":
+        brief = self.tools.brief(case["campaign_id"])  # the client's own record: total budget and testing allowance bind
+        conflict = _brief_conflicts(case, brief, all_cells)
+        hard += conflict
+        if contract["allocation"]["mode"] == "menu" and not conflict:
             res = solve_menu(case, self.ev)
             if res is not None:
                 done = self._menu_row(case, row, res, budget)
@@ -309,7 +327,8 @@ class Agent:
 
     def _propose(self, case, row, refs, test_ad, terms=None):
         ad_rows = [a for a in [self.tools.ad(test_ad)] if a]
-        prop = proposed(case, test_ad, row.allocations, float(case["budget_usd"]), ad_rows[0] if ad_rows else None, terms)
+        allowance = (self.tools.brief(case["campaign_id"]) or {}).get("testing_allowance_usd")
+        prop = proposed(case, test_ad, row.allocations, float(case["budget_usd"]), ad_rows[0] if ad_rows else None, terms, allowance)
         row.comparisons.append(prop)
         generic = not any(re.search(rx_, case["question"], re.I) for rx_, _ in ELEMENTS)
         if generic and ad_rows and ad_rows[0].get("media_path") and prop["varied"][0] in ("opening shot", "image"):

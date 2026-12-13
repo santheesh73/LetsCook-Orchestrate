@@ -67,6 +67,12 @@ def _comparison(case, tools) -> dict:
     return {"comparisons": out}
 
 
+def brief_enabled() -> bool:
+    """LETSCOOK_BRIEF=1 puts the client brief into get_case. Off by default for the same reason as LETSCOOK_DELIMIT: it changes the
+    tool result every investigate prompt carries, so the banked cache would stop replaying (EX-7); turn both on with a refreshed cache."""
+    return os.environ.get("LETSCOOK_BRIEF") == "1"
+
+
 def dispatch(name: str, args: dict, case: dict, tools: Tools, ev, cells: list) -> tuple[dict, list[str]]:
     """Run one tool as the model; returns (result, record ids opened by this call)."""
     start = len(tools.ledger)
@@ -78,8 +84,11 @@ def dispatch(name: str, args: dict, case: dict, tools: Tools, ev, cells: list) -
 def _run_tool(name, a, case, tools, cells) -> dict:
     cid, as_of = case["case_id"], case["as_of"]
     if name == "get_case":
-        return {"question": case["question"], "scopes": [{k: s[k] for k in ("scope_id", "country", "audience", "eligible") if k in s}
+        out = {"question": case["question"], "scopes": [{k: s[k] for k in ("scope_id", "country", "audience", "eligible") if k in s}
                                                        for s in tools.scopes(cid)]}
+        if brief_enabled():
+            out["brief"] = tools.brief(case["campaign_id"])
+        return out
     if name == "query_performance":
         rows = tools.deliveries(a.get("scope_id") or "", case["campaign_id"], as_of)
         out = []
