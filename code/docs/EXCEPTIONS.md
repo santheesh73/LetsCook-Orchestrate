@@ -21,9 +21,10 @@ the "ownership breakdown" visual facet on either ad, so the row books nothing ($
 Residual risk: the match of a copy or visual facet is the model's judgement (code verifies the quote, not the judgement), so a re-run with
 `--no-cache` can move a borderline row; the shipped replay cache pins this run. Rows with no candidate fitting: 71, 75, 192, 246, 513, 638.
 
-## EX-6 Three rows hit the investigate step cap (R3)
-case_237, case_557 and case_595 used all 8 steps without finishing. They are flagged in `code/evaluation/flags.csv`; the completeness guard opened every
-record the decision needs by code, so no spend lacks evidence and their allocations match bank-v0. Affected rows: 3 of 500 (0.6%).
+## EX-6 Five rows hit the investigate step cap (final run)
+case_237, case_246, case_268, case_426 and case_454 used all 8 steps without finishing (`code/evaluation/flags.csv`, `evaluation/hybrid_proof.md`). The
+completeness guard opened every record the decision needs by code, so no spend lacks evidence and findings never move an allocation (EX-4).
+Affected rows: 5 of 500 (1.0%). (An earlier version of this entry listed three rows from the R3 run; the final no-cache run has these five.)
 
 ## EX-7 Tool results and drafts are not wrapped in delimiters in the investigate and write prompts (REQ-A19) - fix built, switched off
 Data never enters a system prompt (pinned by `tests/adversarial/test_injection.py`), the parse prompt wraps the request in `<request>` tags, and planted
@@ -63,3 +64,9 @@ funded one ad ($62, $58 unallocated) instead of the two-option plan ($120). The 
 reading by setting `PARSE_CONFLICT_POLICY=template_wins` for that one case (a config switch, logged), with no code edit after the freeze.
 Pinned by `tests/test_final_exceptions.py::test_ex10_quote_for_a_booking_without_a_count_is_accepted_when_it_is_any_exact_piece_of_the_request`.
 Fix if reopened: for a booking reading with no count, require the quote to contain a booking cue (block, reservation, option, bundle, menu).
+
+
+## EX-11 Known misses stated plainly (final documentation round)
+- **case_75** (FIT, EX-5): the model found no verified match for the "ownership breakdown" visual facet, so the row books nothing ($130 unallocated). The compliant ad is expected to be ad_54 (CTA Learn More, art text "See spend by team, project or key"). Not fitted: tuning the stage to this one row would be fitting. Pinned by `tests/test_placement_fit.py::test_case_75_fails_closed_when_no_art_is_verified_to_show_the_breakdown`.
+- **case_162** (exact cost tie, checked): ad_75 and ad_76 both cost $6.33 per outcome in scope_1146. The tie is settled by secondary headroom (D-8: 14.0% vs 14.29% no-show), not by ad ID. The signed note (ad-limit_686, ad-limit_689) says the placement uses Learn More and needs a caption that asks how the exact trim fits a route; ad_75 (Learn More, caption asks about a route) fits and ad_76 (Book Now) does not, so the funded ad is the compliant one. But the FIT stage returned `none` (no verified facets) for this row, so the right answer comes from the headroom tie-break, not from the requirement. Not fitted; a cold re-run keeps the same allocation because headroom decides.
+- **case_433** (EX-8): no cost, available-budget or deadline fields for the slot-inventory test.
