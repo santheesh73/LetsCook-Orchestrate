@@ -185,7 +185,10 @@ def _peer_check(f: dict, case: dict, ev) -> dict:
 def model_step(case: dict, transcript: list[dict]) -> dict:
     user = f"<data>{json.dumps({'case_id': case['case_id'], 'question': case['question'], 'as_of': case['as_of']})}</data>\n" \
            f"Steps so far: {json.dumps(transcript)[:9000]}\nSteps left: {MAX_STEPS - len(transcript)}"
-    return llm.call_json(SYSTEM, user, STEP_SCHEMA, MODEL, version=VERSION, max_out=900)
+    try:
+        return llm.call_json(SYSTEM, user, STEP_SCHEMA, MODEL, version=VERSION, max_out=900)
+    except llm.CallFailed:  # empty answer: reasoning models can spend a small budget before answering (measured: 31 of 500 cases)
+        return llm.call_json(SYSTEM, user, STEP_SCHEMA, MODEL, version=VERSION, max_out=2700, cache_extra="big")
 
 
 def run(case: dict, tools: Tools, ev, cells: list, step: Callable[[list[dict]], dict] | None = None) -> dict:

@@ -31,3 +31,14 @@ that ledger. An independent verifier, which shares no code with the agent, re-de
 - The AI judge calibrates on easy controls and crude mutants, so its trust is optimistic.
 - Known wrong or thin outputs found while labelling: slot-inventory test cost and deadline (case_433), peer window mismatch
   (case_68), brief without a borrowed detail (case_275), placement note behind a tie (case_570).
+
+## After R3: where the model is called, what it decides, what code checks (measured on the full 500-row run)
+| Stage | Model decides | Code checks | Calls / cost (this run) |
+|---|---|---|---|
+| PARSE | reads each request into a contract (booking style, minimums, shared caps, per-ad values, test price, contribution terms) | scanner and ADAPT re-parse independently; disagreement goes to one resolve call that must quote the source; unresolved fails closed | 6,041 calls, $2.58 (5,353 replayed from cache) |
+| INVESTIGATE | which records to open (up to 8 steps) and which claims, pooling and peer verdicts to report | findings must cite ledger ids or are dropped; pooling needs a quote from the assignment note; peer verdicts are checked against goal, audience, placement, window | 7,753 calls, $14.77 |
+| DECIDE | nothing | gates, planner, optimality certificate (500/500 pass) | none |
+| WRITE | wording of rationale, creative reasons and comparison findings | numbers, quotes, statuses and record ids must come from the draft or the ledgers; one retry, then flag | 7,869 calls, $0.24 (mostly cached) |
+Wall time: 2,670 s (44.5 min, 6 workers) for the first full run with investigate live; a replay plus 31 retries took 141 s. Parse and write were replayed from cache in that first run, so a fully cold run would take longer.
+Measured: 497 of 500 parses agreed across model, scanner and ADAPT (99.4%), 3 were resolved by a quoted span, 0 unresolved. 31 investigate answers came back empty on the first pass and were retried with a larger budget; 3 rows still hit the 8-step cap and are flagged (case_237, case_557, case_595). Of 4,348 cited records, 223 (5.1%) were opened only by code, so the model is doing the investigating.
+Honest limit: investigation findings never move an allocation (EX-4), so the model's measurable effect is on which evidence is cited and on the text, not on the decision.

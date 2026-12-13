@@ -111,3 +111,16 @@ def test_placement_note_visible_to_model_case_570(db):  # REQ-D24 (known gap: ra
     tools, ev, cells = _setup(db, case)
     res, _ = investigate.dispatch("get_limits", {"scope_id": cells[0].scope_id, "ad_id": cells[0].ad_id}, case, tools, ev, cells)
     assert any("reason" in r for r in res["limits"])
+
+
+def test_empty_step_retried_with_larger_budget(monkeypatch):  # REQ-A9, REQ-A18
+    seen = []
+
+    def fake(system, user, schema, model, **k):
+        seen.append(k["max_out"])
+        if len(seen) == 1:
+            raise investigate.llm.CallFailed("unparseable model output")
+        return {"action": "finish", "args": {}, "findings": []}
+    monkeypatch.setattr(investigate.llm, "call_json", fake)
+    out = investigate.model_step({"case_id": "c", "question": "q", "as_of": "2026-01-01"}, [])
+    assert out["action"] == "finish" and seen == [900, 2700]
