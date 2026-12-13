@@ -36,7 +36,7 @@ PARSE_CONFLICT_POLICY=template_wins OPENAI_API_KEY=<your key> python3 main.py   
 ```
 
 With the shipped `cache/` every model call is a cache hit, so the command makes no paid call and gives a byte-identical `output.csv`; any key value works for a pure replay.
-`PARSE_CONFLICT_POLICY=template_wins` settles the few requests where the model's parse and the independent scanner disagree (3 of 500) in favour of the scanner. The shipped `output.csv` was produced this way (decision D-19: in a fresh no-cache run the default `model_resolve` let the model's reading win on one menu request, EX-10). The final `output.csv` has sha256 `114b179e65f64ad89a6caf97d41ff9d3fa27fcb64f19d6883a41a77662f8397f`; two replays in a row gave the same bytes.
+`PARSE_CONFLICT_POLICY=template_wins` settles the few requests where the model's parse and the independent scanner disagree (3 of 500) in favour of the scanner. The shipped `output.csv` was produced this way (decision D-19: in a fresh no-cache run the default `model_resolve` let the model's reading win on one menu request, EX-10). The final `output.csv` has sha256 `6afd0a1a1d3cf34db03669ec723a04a72febf8db5973512656f73fb082280967`; two replays in a row gave the same bytes.
 Flags: `--input --cases --limit --no-cache --shuffle --workers N --offline` (`--offline` is for tests: it replays the cache, never writes the root `output.csv`).
 Exit codes: 0 ok, 1 a row failed, 2 refused (missing key, or `--offline` aimed at the root output), 3 cost guard, 4 the run failed its own validation and nothing was written.
 

@@ -2,7 +2,7 @@
 
 Each REQ has an owning stage and a test. `(new, S#)` means the test is written first in that R2 step and shown failing before the implementation. Session B (builder) never reviews its own work: reviews run in Session R. Sources: PS = `problem_statement.md`, OJ = `dataset/output_json.md`, SUB = `SUBMISSION.md`, PROMPT 1 = the reconstruction prompt, labels = `code/evaluation/labels.json`.
 
-72 requirements. [known gap] marks a requirement the bank-v0 code does not meet yet (found while labelling).
+73 requirements. [known gap] marks a requirement the bank-v0 code does not meet yet (found while labelling).
 
 | REQ | Rule | Source | Stage | Test | Check type |
 |---|---|---|---|---|---|
@@ -78,3 +78,4 @@ Each REQ has an owning stage and a test. `(new, S#)` means the test is written f
 | REQ-PF2 | CTA, media kind, place, copy and visual facets are each checked by code against ads.sqlite and the digest; a quote the model gives must be an exact piece of the ad | invented ads per facet | 4 DECIDE (FIT) | tests/test_placement_fit.py::test_a_quote_not_in_the_ad_does_not_fit | made-up case |
 | REQ-PF3 | A requirement that cannot be verified, or a failed fit call, fails closed and flags the row | fit.verify | 4 DECIDE (FIT) | tests/test_placement_fit.py::test_a_facet_not_quoted_from_the_source_is_dropped_and_an_unverifiable_requirement_fails_closed | made-up case |
 | REQ-PF4 | The evaluator recomputes every recorded fit check without importing letscook/ | evaluation/placement_fit.py | 6 CHECK | tests/test_placement_evaluator.py | made-up case |
+| REQ-W1 | A recommendation to rewrite a line carries one concrete replacement line built only from the ad's own words; any failed check keeps the placeholder | invented ads | 5 WRITE | tests/test_line_proposal.py | made-up case |
