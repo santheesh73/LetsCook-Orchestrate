@@ -28,6 +28,23 @@ def _first(rx: re.Pattern, q: str) -> re.Match | None:
     return None
 
 
+def _extra_constraints(case: dict, q: str) -> list[dict]:
+    """Shared cap across ads and the conditional test, when the request states them."""
+    extra: list[dict] = []
+    sa = SHARED_ADS_RE.search(q)
+    amts = [(d, float(v.replace(",", ""))) for d, v in SHARED_AMT_RE.findall(q) if d <= case["as_of"]]
+    if sa and amts:
+        eff, amount = max(amts)  # the latest cap published and effective at or before the cutoff binds
+        extra.append({"type": "shared_cap", "operator": "<=", "value": amount, "scope": "portfolio",
+                      "ads": re.findall(r"ad_\d+", sa.group(1)), "effective_on": eff, "applies_when": "always",
+                      "span": sa.group(0), "source_type": "scanner"})
+    mc = COND_TEST_RE.search(q)
+    if mc:
+        extra.append({"type": "conditional_test", "operator": "==", "value": 0, "scope": "candidate", "ad": mc.group(1),
+                      "applies_when": "settled_count_zero", "span": mc.group(0), "source_type": "scanner"})
+    return extra
+
+
 def scan(case: dict) -> dict:
     q = case["question"]
     objective = case["objective"]
@@ -48,18 +65,7 @@ def scan(case: dict) -> dict:
     elif re.search(r"one (?:more |complete )?(?:\$\d+ )?block|one complete", q, re.I):
         max_bookings = 1
     unresolved = []
-    extra = []
-    sa = SHARED_ADS_RE.search(q)
-    amts = [(d, float(v.replace(",", ""))) for d, v in SHARED_AMT_RE.findall(q) if d <= case["as_of"]]
-    if sa and amts:
-        eff, amount = max(amts)  # the latest cap published and effective at or before the cutoff binds
-        extra.append({"type": "shared_cap", "operator": "<=", "value": amount, "scope": "portfolio",
-                      "ads": re.findall(r"ad_\d+", sa.group(1)), "effective_on": eff, "applies_when": "always",
-                      "span": sa.group(0), "source_type": "scanner"})
-    mc = COND_TEST_RE.search(q)
-    if mc:
-        extra.append({"type": "conditional_test", "operator": "==", "value": 0, "scope": "candidate", "ad": mc.group(1),
-                      "applies_when": "settled_count_zero", "span": mc.group(0), "source_type": "scanner"})
+    extra = _extra_constraints(case, q)
     return {
         "parse_status": "fallback",
         "unresolved_clauses": unresolved,
