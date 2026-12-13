@@ -1,4 +1,16 @@
 case_id,stage,reason
+case_127,write,BudgetExceeded: LLM budget $30.00 would be exceeded (spent $30.0033)
 case_237,investigate,loop cap of 8 steps reached without finishing
+case_246,write,BudgetExceeded: LLM budget $30.00 would be exceeded (spent $30.0033)
+case_249,write,BudgetExceeded: LLM budget $30.00 would be exceeded (spent $30.0033)
+case_294,write,BudgetExceeded: LLM budget $30.00 would be exceeded (spent $30.0033)
+case_347,write,BudgetExceeded: LLM budget $30.00 would be exceeded (spent $30.0033)
+case_376,write,BudgetExceeded: LLM budget $30.00 would be exceeded (spent $30.0033)
+case_379,write,BudgetExceeded: LLM budget $30.00 would be exceeded (spent $30.0033)
+case_394,write,BudgetExceeded: LLM budget $30.00 would be exceeded (spent $30.0033)
+case_536,write,BudgetExceeded: LLM budget $30.00 would be exceeded (spent $30.0033)
 case_557,investigate,loop cap of 8 steps reached without finishing
 case_595,investigate,loop cap of 8 steps reached without finishing
+case_612,write,BudgetExceeded: LLM budget $30.00 would be exceeded (spent $30.0033)
+case_641,write,BudgetExceeded: LLM budget $30.00 would be exceeded (spent $30.0033)
+case_80,write,BudgetExceeded: LLM budget $30.00 would be exceeded (spent $30.0033)

@@ -64,7 +64,8 @@ python3 -m pytest tests                               # unit, golden and adversa
 3. **Planner** (`planner.py`, `menu.py`): greedy by unit cost for linear objectives (caps are laminar, so greedy is
    optimal); exhaustive enumeration for signed block bookings and for booking menus defined in the question.
 4. **Comparisons** (`comparisons.py`): completed A/B tests available by `as_of` are pooled per arm, both metrics and
-   the limit check are reported, and the evidence level (descriptive / supported / isolated) is stated. Proposed
+   the limit check are reported, and the evidence level (descriptive / supported / isolated) is stated. Single-element credit is verified from the arms' ads
+   (copy, CTA, media file, and the playback window of the same file), never taken from the data's change note. Proposed
    tests vary one element, list what is held fixed, state the switch rule, and include cost, available budget,
    fit and shortfall when the request gives prices. `unallocated_budget_usd` never includes test costs.
 5. **Creative** (`creative.py`): video openings are chosen from segment CTA clicks per 100 playbacks with exact
