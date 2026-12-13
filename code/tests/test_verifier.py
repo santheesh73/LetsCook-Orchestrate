@@ -44,3 +44,15 @@ def test_verifier_accepts_request_and_own_scope_citations_and_rejects_foreign_on
         fails = []
         _check_citations(raw, bad, case["as_of"], fails, [])
         assert fails, sid
+
+
+DRIVERS = {"metamorphic.py", "live_eval.py", "sample_accuracy.py", "judge.py"}  # these RUN the agent or its model adapter; they never produce a verdict
+
+
+def test_verifier_is_independent():  # REQ-A26: every verdict-producing evaluation module is free of agent imports
+    import re
+    ev = Path(__file__).resolve().parents[1] / "evaluation"
+    pat = re.compile(r"^\s*(from|import)\s+letscook\b", re.M)
+    offenders = {p.name for p in ev.glob("*.py") if pat.search(p.read_text(encoding="utf-8"))}
+    assert offenders == DRIVERS, f"verdict modules must not import the agent; the driver list changed: {offenders ^ DRIVERS}"
+    assert not (offenders & {"checks.py", "main.py", "asks.py", "report.py", "optimality.py", "gate.py"})

@@ -62,3 +62,45 @@ def test_no_model_number_in_row(monkeypatch):  # REQ-A12
     assert row.allocations == base.allocations and row.decision_metrics == base.decision_metrics
     assert row.unallocated_budget_usd == base.unallocated_budget_usd
     assert "999999" not in json.dumps(row.asdict()) and "777" not in json.dumps(row.asdict())
+
+
+def test_volume_mode_ranks_outcomes_per_dollar():  # REQ-D10 (invented numbers): more outcomes per dollar is funded first
+    mk = lambda ad, scope, o, s: {"ad": ad, "scope": scope, "cap": 50, "score": -(o / s), "headroom": 1.0, "outcomes": o}  # noqa: E731
+    items = [mk("a1", "s1", 10, 100), mk("a2", "s2", 30, 100), mk("a3", "s3", 20, 100)]  # 0.1, 0.3, 0.2 outcomes per dollar
+    plan = P.greedy(items, {"s1": 50, "s2": 50, "s3": 50}, 80)
+    assert [(i["ad"], a) for i, a in plan] == [("a2", 50), ("a3", 30)]
+
+
+def test_volume_mode_sample_case_03():  # REQ-D10: the one volume worked plan (a tuning-set row, not a holdout row)
+    case = _case(n=0)
+    case = next(r for r in csv.DictReader(open(DATASET / "sample_marketing_requests.csv", encoding="utf-8")) if r["case_id"] == "case_03")
+    assert case["objective"] == "max_confirmed_outcomes"
+    row = Agent().solve(case)
+    want = next(r for r in csv.DictReader(open(DATASET / "sample_output.csv", encoding="utf-8")) if r["case_id"] == "case_03")
+    got = sorted((a["ad_variant_id"], a["scope"]["scope_id"], a["allocation_usd"]) for a in row.allocations)
+    exp = sorted((a["ad_variant_id"], a["scope"]["scope_id"], a["allocation_usd"]) for a in json.loads(want["allocations_json"]))
+    assert got == exp and row.unallocated_budget_usd == float(want["unallocated_budget_usd"])
+
+
+def test_min_outcomes_gate_binds_on_any_cell_below_it_and_is_inert_otherwise():  # REQ-D15 (invented cells)
+    from letscook.agent import _gate_reason
+    cell = type("C", (), {"limit": None})()
+    st = {"outcomes": 4}
+    assert _gate_reason(cell, st, True, 60, 5) == "below minimum confirmed outcomes"
+    assert _gate_reason(cell, st, True, 60, 4) is None  # at the minimum: passes (inclusive)
+    assert _gate_reason(cell, st, True, 60, None) is None  # no clause: inert
+
+
+def test_min_outcomes_both_readings_agree_case_43(monkeypatch):  # REQ-D15: removing the clause changes nothing when it does not bind
+    from letscook import parse
+    row = Agent().solve(next(r for r in csv.DictReader(open(DATASET / "marketing_requests.csv", encoding="utf-8")) if r["case_id"] == "case_43"))
+    mins = [m["qualifying_outcomes"] for m in row.decision_metrics]
+    base = parse.scanner_reading
+    def no_min(case, lr):
+        r, s = base(case, lr)
+        r["min_confirmed"] = None
+        return r, s
+    monkeypatch.setattr(parse, "scanner_reading", no_min)
+    other = Agent().solve(next(r for r in csv.DictReader(open(DATASET / "marketing_requests.csv", encoding="utf-8")) if r["case_id"] == "case_43"))
+    assert other.allocations == row.allocations and other.unallocated_budget_usd == row.unallocated_budget_usd
+    assert mins  # the row had candidate cells to compare

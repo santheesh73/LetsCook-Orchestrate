@@ -23,7 +23,7 @@ python3 -m pip install -r requirements.txt      # jsonschema, pytest, ruff, pill
 
 Python 3.11+. Environment variable names (values are never stored in the repo): `OPENAI_API_KEY` (required by `main.py`; the run stops before row 1 without it),
 `OPENAI_MODEL_TEXT` (gpt-6.1-sol), `OPENAI_MODEL_VISION_JUDGE` (gpt-6.2-sol), `PRICE_IN_PER_M`, `PRICE_OUT_PER_M`, `LLM_BUDGET_USD` (default 30), `COST_GUARD_USD` (default 60),
-`PARSE_CONFLICT_POLICY` (`model_resolve` default or `template_wins`), `LETSCOOK_CACHE_DIR`, `DATASET_ROOT`. `ffmpeg` is needed only to build vision digests for new media.
+`PARSE_CONFLICT_POLICY` (`model_resolve` default or `template_wins`), `LETSCOOK_DELIMIT` (`1` wraps tool results and drafts in `<data>` tags; default off), `LETSCOOK_CACHE_DIR`, `DATASET_ROOT`. `ffmpeg` is needed only to build vision digests for new media.
 
 ## Reproduce `output.csv` (one command)
 
@@ -98,7 +98,7 @@ measures the gap to the worked plans (`evaluation/richness_gap_before.md` and `_
 Models never produce a number. They read requests (parse), choose which evidence to open (investigate), describe media once into
 `letscook/digests.json`, and reword code-rendered text (write); every rewording passes binding checks (no new numbers, record ids
 must come from the claim ledger or the opened-records ledger, quotes kept, no causal words, no status upgrade) or falls back to the code text.
-Data never enters a system prompt, and the parse prompt delimits the request as untrusted `<request>` data; the investigate and write prompts do not yet delimit tool results and drafts (EX-7), and `tests/adversarial/` pins that.
+Data never enters a system prompt, and the parse prompt delimits the request as untrusted `<request>` data; the investigate and write prompts can delimit tool results and drafts too (`LETSCOOK_DELIMIT=1`, built and tested, off by default because it changes every prompt and so the banked cache; EX-7).
 The models used (`OPENAI_MODEL_TEXT` = gpt-6.1-sol, `OPENAI_MODEL_VISION_JUDGE` = gpt-6.2-sol) reject temperature 0,
 so exact replay comes from the content-addressed cache in `cache/` (shipped in `code.zip`): with the cache present a
 run makes zero paid calls and, with or without a key, gives a byte-identical `output.csv`. Every call is logged to
@@ -137,5 +137,5 @@ never call or pay for a model.
 
 ## Known limits
 
-See `docs/EXCEPTIONS.md` (EX-1 to EX-7: asks read but not choosing outputs, ADAPT covers three facets, findings advisory, case_570 placement note,
+See `docs/EXCEPTIONS.md` (EX-1 to EX-8: asks read but not choosing outputs, ADAPT covers three facets, findings advisory, case_570 placement note,
 3 rows hit the step cap, prompts do not yet delimit tool results) and `SOLUTION.md` ("Deviations and open decisions").

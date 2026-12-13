@@ -109,3 +109,19 @@ def test_madeup_case_future_report_and_null_count():
     db.con.execute("INSERT INTO outcome_reports VALUES ('ox_8','dx_1','evt_x','outcome',777,'2026-01-09',NULL,'Operational dashboard export of rolling counts')")
     row2 = Agent(db).solve(case)
     assert (row2.allocations, row2.decision_metrics, row2.unallocated_budget_usd) == (row.allocations, row.decision_metrics, row.unallocated_budget_usd)
+
+
+def test_peer_ad_never_funded(db):  # REQ-D4: only ad_source='campaign' ads of the request's campaign are funded
+    import csv as _csv
+    agent = Agent(db)
+    cases = list(_csv.DictReader(open(DATASET / "sample_marketing_requests.csv", encoding="utf-8")))
+    cases += list(_csv.DictReader(open(DATASET / "marketing_requests.csv", encoding="utf-8")))[::7]
+    assert len(cases) > 80
+    funded = 0
+    for case in cases:
+        row = agent.solve(case)
+        for a in row.allocations:
+            ad = db.q("SELECT campaign_id, ad_source FROM ads WHERE ad_id = ?", a["ad_variant_id"])[0]
+            funded += 1
+            assert ad["ad_source"] == "campaign" and ad["campaign_id"] == case["campaign_id"], (case["case_id"], a)
+    assert funded > 50

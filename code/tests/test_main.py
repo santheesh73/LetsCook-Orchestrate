@@ -55,3 +55,25 @@ def test_missing_key_stops_run_before_row_1(tmp_path, monkeypatch):
     out = tmp_path / "o.csv"
     assert lc_main.main(["--sample", "--limit", "1", "--out", str(out), "--trace-dir", str(tmp_path / "t")]) == 2
     assert not out.exists()
+
+
+def test_flags_survive_a_resumed_run(tmp_path):  # a case replayed from its checkpoint keeps the flags it raised when it was computed
+    from letscook import flags
+    from letscook.types import Row
+
+    class Fake:
+        def solve(self, case):
+            flags.add(case["case_id"], "investigate", "loop cap of 8 steps reached without finishing")
+            return Row(case["case_id"], unallocated_budget_usd=5)
+
+    case = {"case_id": "case_flagged"}
+    lc_main._LOCAL.agent = Fake()
+    try:
+        flags.reset()
+        lc_main.solve_case(case, tmp_path, "fp1", True)  # computed: raises the flag and writes the checkpoint
+        assert [r["case_id"] for r in flags.rows()] == ["case_flagged"]
+        flags.reset()
+        lc_main.solve_case(case, tmp_path, "fp1", True)  # resumed from the checkpoint
+        assert [(r["case_id"], r["stage"]) for r in flags.rows()] == [("case_flagged", "investigate")]
+    finally:
+        del lc_main._LOCAL.agent

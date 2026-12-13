@@ -1,6 +1,6 @@
 # Let's Cook: design (written from the code as it is, 2026-12-12)
 
-Entry: `python3 code/main.py` -> `output.csv`. Per case, `letscook/agent.py:46 Agent.solve` runs the stages below and never raises (failure -> `execution_status: failed`, budget left unallocated).
+Entry: `python3 code/main.py` -> `output.csv`. Per case, `letscook/agent.py:107 Agent.solve` runs the stages below and never raises (failure -> `execution_status: failed`, budget left unallocated).
 
 1. **Understand** (`adapter.py`, `scanner.py`, `compiler.py`): sentences are normalised and matched to `templates.json`; a regex scanner extracts rule families into a contract. `compiler.py` can send residual clauses to the model but was not needed on this data, so no number or rule comes from a model.
 2. **Evidence** (`evidence.py`, `db.py`, `metrics.py`): SQLite read in memory with total ORDER BY. Outcome-report and ad-limit authority tiers; everything dated after `as_of` is ignored.

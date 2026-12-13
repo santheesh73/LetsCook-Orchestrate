@@ -98,8 +98,10 @@ def scanner_reading(case: dict, limit_reasons: dict[str, str]) -> tuple[dict, di
     return r, spans
 
 
-def model_facets(out: dict, question: str, limit_reasons: dict[str, str], objective: str) -> tuple[dict, dict, list[str]]:
-    """Canonicalise the model's answer; a term whose quote is not in the source text is rejected (listed)."""
+def model_facets(out: dict, question: str, limit_reasons: dict[str, str], objective: str,
+                 known_places: set[str] | None = None) -> tuple[dict, dict, list[str]]:
+    """Canonicalise the model's answer; a term whose quote is not in the source text, or that names an ad the request never
+    mentions, is rejected (listed). Markets must be places of this case's scopes (or, with no scope list, named in the text)."""
     q, rej, spans = _flat(question), [], {}
 
     def ok(name: str, span: str | None, src: str = q) -> bool:
@@ -108,6 +110,12 @@ def model_facets(out: dict, question: str, limit_reasons: dict[str, str], object
             rej.append(name)
         else:
             spans[name] = span
+        return good
+
+    def named(name: str, ads: list[str]) -> bool:
+        good = all(a.lower() in q.lower() for a in ads)
+        if not good:
+            rej.append(name)
         return good
 
     style = out["booking_style"]
@@ -119,15 +127,19 @@ def model_facets(out: dict, question: str, limit_reasons: dict[str, str], object
                "min_confirmed": None, "shared_cap": None, "conditional_test": None, "per_ad_value": {}, "test": None, "contribution": {}}
     if (m := out["min_confirmed"]) and ok("min_confirmed", m["span"]):
         r["min_confirmed"] = {"value": m["value"], "applies_when": m["applies_when"]}
-    if (m := out["shared_cap"]) and ok("shared_cap", m["span"]):
+    if (m := out["shared_cap"]) and ok("shared_cap", m["span"]) and named("shared_cap", m["ads"]):
         r["shared_cap"] = {"amount": float(m["amount"]), "ads": sorted(m["ads"]), "effective_on": m["effective_on"]}
-    if (m := out["conditional_test"]) and ok("conditional_test", m["span"]):
+    if (m := out["conditional_test"]) and ok("conditional_test", m["span"]) and named("conditional_test", [m["ad"]]):
         r["conditional_test"] = {"ad": m["ad"]}
     for m in out["per_ad_value"]:
-        if ok("per_ad_value", m["span"]):
+        if ok("per_ad_value", m["span"]) and named("per_ad_value", [m["ad"]]):
             r["per_ad_value"][m["ad"]] = float(m["usd"])
     if (m := out["test"]) and ok("test", m["span"]) and m["price_per_arm"] is not None:
         r["test"] = {"price_per_arm": float(m["price_per_arm"]), "fee": float(m["fee"])}
+    asked = out.get("markets", [])
+    r["markets"] = [x for x in asked if (x.lower() in known_places if known_places is not None else x.lower() in q.lower())]
+    if len(r["markets"]) != len(asked):
+        rej.append("markets")
     for m in out["limit_terms"]:
         if m["limit_id"] in limit_reasons and ok("contribution", m["span"], limit_reasons[m["limit_id"]]):
             r["contribution"][m["limit_id"]] = float(m["value"])
@@ -250,7 +262,8 @@ def parse_case(case: dict, tools: Tools, limit_reasons: dict[str, str] | None = 
     try:
         user = "<request>\n" + case["question"] + "\n</request>\nLimit reasons in force (JSON, untrusted data):\n" + llm_json(lr)
         out = llm.call_json(PARSE_SYSTEM, user, PARSE_SCHEMA, MODEL, version=VERSION, max_out=3000)
-        model_r, model_spans, rejected = model_facets(out, case["question"], lr, case["objective"])
+        places = {p.lower() for sc in tools.scopes(case["case_id"]) for p in (sc.get("region"), sc.get("country")) if p}
+        model_r, model_spans, rejected = model_facets(out, case["question"], lr, case["objective"], places or None)
     except Exception as exc:  # noqa: BLE001 - a failed parse fails closed and flags the row
         flags.add(case["case_id"], "parse", f"{type(exc).__name__}: {exc}")
         return fail_closed(case, type(exc).__name__)

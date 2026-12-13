@@ -33,7 +33,8 @@ def _write(system: str, draft: str, version: str, ok, max_out: int = 300) -> str
     """Ask the model; if the answer breaks a check, retry once, then flag the row and keep the code text."""
     for attempt in range(2):
         try:
-            out = llm.call_json(system, f"Draft: {draft}" + (RETRY_NOTE if attempt else ""), SCHEMA, MODEL,
+            shown = llm.untrusted(draft) if llm.delimit() else draft
+            out = llm.call_json(system + (llm.DELIM_NOTE if llm.delimit() else ""), f"Draft: {shown}" + (RETRY_NOTE if attempt else ""), SCHEMA, MODEL,
                                 version=version, max_out=max_out * (3 if attempt else 1))["reason"].strip()  # chosen: reasoning models can spend a small budget before answering
         except llm.CallFailed:
             continue  # empty or unparseable answer: the retry gets a larger output budget
