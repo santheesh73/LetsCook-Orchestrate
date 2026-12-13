@@ -55,6 +55,7 @@ def main() -> int:
     ap.add_argument("--run-start")
     ap.add_argument("--run-end")
     ap.add_argument("--requests", type=int, default=500)
+    ap.add_argument("--note", action="append", default=[], help="a sentence about how the run was assembled (repeatable)")
     ap.add_argument("--out", type=Path, default=ROOT / "code" / "evaluation" / "usage_report.md")
     a = ap.parse_args()
     rows = [json.loads(x) for x in (ROOT / LOG).read_text(encoding="utf-8").splitlines() if x.strip()][a.from_row:]
@@ -76,7 +77,7 @@ def main() -> int:
          f"- Models (config `code/config.example.env`): {', '.join(sorted(by_model))}.",
          f"- Rates (borrowed: confirmed by the user): ${PIN:.2f} per 1M input tokens, ${POUT:.2f} per 1M output tokens.",
          f"- Scored requests: {n}; distinct case ids in this run's log rows: {len(cases)}.",
-         "- Command: `python3 code/main.py --no-cache --workers 6` (source: shell history of this run, `code/docs/INTERVIEW.md`).",
+         "- Command: `python3 code/main.py --no-cache --workers 6` (the launch command recorded in `log.txt`).",
          f"- Start / end (UTC): {a.run_start or 'not measured'} / {a.run_end or 'not measured'}; "
          f"wall time: {f'{a.wall_seconds:.0f} s ({a.wall_seconds / 60:.1f} min)' if a.wall_seconds else 'not measured'} (source: the run's own exit line).", "",
          "## Totals", "",
@@ -92,6 +93,8 @@ def main() -> int:
                                                   by_stage, lambda k: f"{k[0]} / {k[1]}") + [
          "", "Stages: `parse` (model-first contract), `resolve` (disagreement call), `investigate` (tool loop), `write` (wording of the text), "
          "`unstaged` (calls made outside a case, e.g. vision digests). A stage that does not appear made no call in this run."]
+    if a.note:
+        L += ["", "## How this run was assembled", ""] + [f"- {x}" for x in a.note]
     a.out.write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"wrote {a.out} rows={len(rows)} total=${total:.4f}")
     return 0

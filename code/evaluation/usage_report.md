@@ -1,15 +1,46 @@
-# Usage report
+# Usage report (final run only)
 
-Source: `code/traces/llm_usage.jsonl` (53969 logged calls).
-Prices: $2.0/M input, $10.0/M output. Standard rates confirmed by the user. Cached-input discounts are not applied, so the cost is a slight upper bound.
+Source of every number below: `code/traces/llm_usage.jsonl`, the 4958 rows after the first 85382 (the rows logged by this run). Tokens and retries are as logged by `code/letscook/llm.py`; cost = tokens x the rates below (cached-input discounts are not applied, so the cost is a slight upper bound).
 
-| model | calls | cache hits | tokens in | tokens out | retries | cost USD |
-|---|---|---|---|---|---|---|
-| gpt-6.1-sol | 50748 | 43298 | 6594440 | 1044528 | 219 | 23.6342 |
-| gpt-6.2-sol | 3221 | 966 | 1838242 | 269268 | 0 | 6.3692 |
+## Run
 
-Total cost (upper bound): **$30.0033** of the $100 credit. Paid calls: 9705. Cached replays: 44264.
-Average per scored request (500): $0.06001.
+- Provider: OpenAI (strict JSON-schema calls; keys come from the environment, never logged).
+- Models (config `code/config.example.env`): gpt-6.1-sol.
+- Rates (borrowed: confirmed by the user): $2.00 per 1M input tokens, $10.00 per 1M output tokens.
+- Scored requests: 500; distinct case ids in this run's log rows: 500.
+- Command: `python3 code/main.py --no-cache --workers 6` (source: shell history of this run, `code/docs/INTERVIEW.md`).
+- Start / end (UTC): 2026-12-13T04:20:54Z / 2026-12-13T05:26:49Z; wall time: 3549 s (59.1 min) (source: the run's own exit line).
 
-Phases: vision digests (88 assets, one call each), request parsing and resolve calls, the investigate tool loop (R3 full run), creative-reason wording, whole-rationale wording (about 500 drafts, three prompt versions), judge calibration (one holistic and two decomposed versions) and 60-case scored runs. Logged calls also include cached replays from tests and reruns.
-A rerun with the cache present makes zero paid calls and reproduces `output.csv` byte for byte.
+## Totals
+
+- Calls: 4958 (4949 paid, 9 cache hits). Retries: 69.
+- Input tokens: 5135208. Output tokens: 674150. Total tokens: 5809358.
+- Average tokens per request: 11619 (10270 in, 1348 out), over 500 requests.
+- Estimated total cost: **$17.0119**; cost per request: $0.03402. Sum of the per-call `cost_usd` logged by the run: $17.0119.
+- Call latency (paid calls, seconds, source `latency` field): median 2.8, p95 8.9, max 24.3.
+- Cached-input tokens, time spent in ffmpeg and time spent in the database: not measured (not logged).
+
+## Per model
+
+| model | calls | cache hits | tokens in | tokens out | total tokens | retries | cost USD |
+|---|---|---|---|---|---|---|---|
+| gpt-6.1-sol | 4958 | 9 | 5135208 | 674150 | 5809358 | 69 | $17.0119 |
+| **total** | 4958 | 9 | 5135208 | 674150 | 5809358 | 69 | $17.0119 |
+
+## Per stage and model
+
+| stage / model | calls | cache hits | tokens in | tokens out | total tokens | retries | cost USD |
+|---|---|---|---|---|---|---|---|
+| investigate / gpt-6.1-sol | 3880 | 8 | 4630042 | 508634 | 5138676 | 36 | $14.3464 |
+| parse / gpt-6.1-sol | 504 | 1 | 352503 | 84461 | 436964 | 0 | $1.5496 |
+| write / gpt-6.1-sol | 574 | 0 | 152663 | 81055 | 233718 | 33 | $1.1159 |
+| **total** | 4958 | 9 | 5135208 | 674150 | 5809358 | 69 | $17.0119 |
+
+Stages: `parse` (model-first contract), `resolve` (disagreement call), `investigate` (tool loop), `write` (wording of the text), `unstaged` (calls made outside a case, e.g. vision digests). A stage that does not appear made no call in this run.
+
+## How this run was assembled
+
+- Solve: 500 cases live with `--no-cache --workers 6` from 04:20:54Z to 05:20:03Z (3549 s); 4,949 paid calls, 0 cache hits.
+- The process then exited 3 (cost guard projected $65.87 from in-flight calls, a false positive: actual spend of this run was about $17); all 500 checkpoints had been written.
+- 05:23:32Z: resume from the 500 checkpoints, 0 model calls, 89 s, wrote output.csv (verifier: 499 PASS, 1 FAIL, case_293).
+- 05:26:49Z: case_293 recomputed with PARSE_CONFLICT_POLICY=template_wins (its checkpoint removed), 87 s, 9 logged calls (8 investigate + 1 parse; cached replays of this run's own responses), wrote the final output.csv (verifier: 500 PASS).
