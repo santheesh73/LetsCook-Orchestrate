@@ -244,7 +244,7 @@ def ad_element(ad: dict | None) -> tuple[str, str]:
 
 
 def proposed(case: dict, base_ad: str | None, allocations: list[dict], budget: float, ad_row: dict | None = None,
-             terms: dict | None = None) -> dict:
+             terms: dict | None = None, allowance: float | None = None) -> dict:
     q = case["question"]
     element = next((name for rx, name in ELEMENTS if re.search(rx, q, re.I)), None)
     seen = ""
@@ -264,6 +264,8 @@ def proposed(case: dict, base_ad: str | None, allocations: list[dict], budget: f
     if price is not None:
         cost = C.test_cost(price, 2, fee)
         avail = C.available_for_test(budget, [a["allocation_usd"] for a in allocations])
+        if allowance is not None:  # the brief's testing allowance caps test money whatever the rollout leaves unallocated
+            avail = min(avail, allowance)
         out.update({"estimated_cost_usd": num(cost), "available_for_test_usd": num(avail),
                     "fits_budget": C.fits_budget(cost, avail)})
         if not out["fits_budget"]:

@@ -84,3 +84,14 @@ def quoted_block(items: list[dict], budget: float, max_bookings: int | None, obj
 
 def block_projection(price: float, spend: float, outcomes: int) -> int:
     return math.floor(price * outcomes / spend + 1e-9) if spend else 0
+
+
+def contribution_values(reason: str) -> set[float]:
+    return {float(v) for v in CONTRIB_RE.findall(reason or "")}
+
+
+def contribution_of(reason: str) -> float | None:
+    """Signed per-outcome contribution a limit reason states. None when it states none, or two different values:
+    an ambiguous term is never guessed (fail closed)."""
+    vals = contribution_values(reason)
+    return next(iter(vals)) if len(vals) == 1 else None

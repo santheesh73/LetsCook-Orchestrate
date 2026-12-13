@@ -18,6 +18,8 @@ PEER = re.compile(r"\bpeer\b|competitor|similar compan", re.I)
 TESTABLE = re.compile(r"testable (?:sentence|claim|statement)|claim we can (?:make|test)", re.I)
 BRIEF = re.compile(r"\bbrief for (?:one|a|an|the)?\s*(?:new|next)\b|new (?:still-image |video |creative )", re.I)
 BLOCK = re.compile(r"complete block|no partial block|full-budget alternative|reservation price|indivisible|partial placement", re.I)
+# own copy of the negation guard (the verifier shares no code with letscook/): a block phrase the sentence rules out is not an ask
+NEGATED = re.compile(r"\b(?:do(?:es)? not|don'?t|need not|no need to|never)\s+(?:want|need|require|treat|book|insist on|apply)\b[^.;!?]*$", re.I)
 WORST = re.compile(r"worst-case", re.I)
 ORD = re.compile(r"\b(first|second|third|last)\s+(?:sentence|line)\b", re.I)
 
@@ -38,7 +40,7 @@ def asked(case: dict) -> set[str]:
         out.add("testable_sentence")
     if BRIEF.search(q):
         out.add("creative_brief")
-    if BLOCK.search(q):
+    if any(not NEGATED.search(q[max(q.rfind(c, 0, m.start()) for c in ".!?") + 1:m.start()]) for m in BLOCK.finditer(q)):
         out.add("block_values")
     if WORST.search(q):
         out.add("worst_case")

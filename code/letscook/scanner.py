@@ -13,21 +13,34 @@ SHARED_ADS_RE = re.compile(r"shared cap covers ((?:ad_\d+(?:,\s*|\s+and\s+)?)+) 
 SHARED_AMT_RE = re.compile(r"shared cap published and effective on (\d{4}-\d{2}-\d{2}) (?:is|was) \$(\d[\d,]*(?:\.\d+)?)", re.I)
 COND_TEST_RE = re.compile(r"recommend a follow-up creative test for (ad_\d+) only if the current cohort has a settled count of zero", re.I)
 WORDS = {"one": 1, "two": 2, "three": 3}
+# A mention the asker rules out ("do not want a complete block booking") is not a rule. Only verbs that withdraw a requirement
+# count: "does not allow partial placement" still states the block rule. chosen (why): short list, same sentence only.
+NEG_RE = re.compile(r"(?:\b(?:do(?:es)? not|don'?t|need not|no need to|not required to|never)\s+"
+                    r"(?:want|need|require|treat|book|insist on|apply|enforce|impose|use|ask for)\b|\bwithout (?:requiring|any|a)\b)[^.;!?]*$", re.I)
+
+
+def _first(rx: re.Pattern, q: str) -> re.Match | None:
+    """First match of rx that its own sentence does not negate."""
+    for m in rx.finditer(q):
+        start = max(q.rfind(c, 0, m.start()) for c in ".!?") + 1
+        if not NEG_RE.search(q[start:m.start()]):
+            return m
+    return None
 
 
 def scan(case: dict) -> dict:
     q = case["question"]
     objective = case["objective"]
-    block = bool(BLOCK_RE.search(q))
-    menu = bool(MENU_RE.search(q)) and "$" in q and "option" in q.lower()
+    block = _first(BLOCK_RE, q) is not None
+    menu = _first(MENU_RE, q) is not None and "$" in q and "option" in q.lower()
     mode = {"cost_per_outcome": "greedy", "net_value": "net_value",
             "max_confirmed_outcomes": "volume"}[objective]
     if block:
         mode = "quoted_block"
     if menu:
         mode = "menu"
-    m = MIN_OUT_RE.search(q)
-    mb = AT_MOST_RE.search(q) or (re.search(r"at most (one)\b", q, re.I) if block else None)
+    m = _first(MIN_OUT_RE, q)
+    mb = _first(AT_MOST_RE, q) or (re.search(r"at most (one)\b", q, re.I) if block else None)
     max_bookings = None
     if mb:
         g = mb.group(1).lower()

@@ -12,7 +12,7 @@ from . import flags, llm
 from .adapter import adapt, family_of
 from .comparisons import ANALYZED_ASK, PROPOSE_ASK, price_terms
 from .creative import BRIEF_ASK, PEER_ASK, VIDEO_ASK
-from .planner import CONTRIB_RE
+from .planner import contribution_of
 from .scanner import scan
 from .tools import Tools
 
@@ -84,7 +84,7 @@ def scanner_reading(case: dict, limit_reasons: dict[str, str]) -> tuple[dict, di
                "min_confirmed": None, "shared_cap": None, "conditional_test": None,
                "per_ad_value": dict(c["financial_terms"]["per_ad_value"]),
                "test": {"price_per_arm": price, "fee": fee} if price is not None else None,
-               "contribution": {k: float(m.group(1)) for k, v in limit_reasons.items() if (m := CONTRIB_RE.search(v))}}
+               "contribution": {k: v for k, r in limit_reasons.items() if (v := contribution_of(r)) is not None}}
     spans = {k: x["span"] for k, x in find.items()}
     if "min_confirmed_outcomes" in find:
         x = find["min_confirmed_outcomes"]
@@ -141,7 +141,8 @@ def model_facets(out: dict, question: str, limit_reasons: dict[str, str], object
     if len(r["markets"]) != len(asked):
         rej.append("markets")
     for m in out["limit_terms"]:
-        if m["limit_id"] in limit_reasons and ok("contribution", m["span"], limit_reasons[m["limit_id"]]):
+        if (m["limit_id"] in limit_reasons and contribution_of(limit_reasons[m["limit_id"]]) is not None
+                and ok("contribution", m["span"], limit_reasons[m["limit_id"]])):
             r["contribution"][m["limit_id"]] = float(m["value"])
     return r, spans, rej
 
