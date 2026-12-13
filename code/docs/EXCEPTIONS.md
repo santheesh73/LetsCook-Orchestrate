@@ -44,3 +44,22 @@ If more such rows appear, the fix is a general slot-inventory term returned by t
 ## EX-5 update
 `tests/test_golden.py::test_known_gap_ex5_placement_note_case_570_pins_current_behaviour` pins the current allocation (right ad, chosen by
 the tie-break) and the missing caption-only reason in the rationale.
+
+## EX-9 Cost guard projects in-flight spend (found by the final no-cache run)
+`llm.cost_guard` (`llm.py:107`, called from `main.py:103` after each finished case) divides the spend of every call made so far by
+the number of finished cases. With six workers the calls of cases still in flight are counted but their cases are not, so the early
+projection is high. In the final run it raised `CostGuard` ("projected $65.87 passes COST_GUARD_USD $60.00", exit 3) while the real
+spend was about $17. The executor still drained every future, so all 500 checkpoints were written; the run was resumed from them with
+0 model calls. Rows affected: none (no row changed). Left as is after the freeze; it can only stop a run early, never change a row.
+Pinned by `tests/test_final_exceptions.py::test_ex9_cost_guard_projects_in_flight_spend_over_the_finished_cases`.
+Fix if reopened: project from finished cases only (record spend per finished case), or ignore the guard until a minimum number of cases is done.
+
+## EX-10 A booking reading with no count is supported by any exact quote (found by the final no-cache run)
+In the parse stage `_need("booking", value)` (`parse.py:191-193`) returns no required numbers when `max_bookings` is null, so
+`quote_supports` (`parse.py:195`) accepts any exact piece of the request as support for that reading. For one request the model read a
+two-option menu as a single quoted block, the scanner read it correctly as a menu, the resolve call sided with the model and the row
+funded one ad ($62, $58 unallocated) instead of the two-option plan ($120). The verifier caught it (499 PASS, 1 FAIL). Rows affected:
+1 of 500 in a fresh no-cache run; the earlier replayed runs were correct. The shipped `output.csv` took that row from the scanner
+reading by setting `PARSE_CONFLICT_POLICY=template_wins` for that one case (a config switch, logged), with no code edit after the freeze.
+Pinned by `tests/test_final_exceptions.py::test_ex10_quote_for_a_booking_without_a_count_is_accepted_when_it_is_any_exact_piece_of_the_request`.
+Fix if reopened: for a booking reading with no count, require the quote to contain a booking cue (block, reservation, option, bundle, menu).

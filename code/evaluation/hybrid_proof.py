@@ -20,13 +20,14 @@ def jl(p: Path) -> list[dict]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--from-row", type=int, required=True)
+    ap.add_argument("--to-row", type=int, default=None, help="stop before this row; later rows (replays, sample runs) are excluded")
     ap.add_argument("--out", type=Path, default=ROOT / "code" / "evaluation" / "hybrid_proof.md")
     a = ap.parse_args()
-    usage = jl(ROOT / "code" / "traces" / "llm_usage.jsonl")[a.from_row:]
+    usage = jl(ROOT / "code" / "traces" / "llm_usage.jsonl")[a.from_row:a.to_row]
     traces = jl(ROOT / "code" / "traces" / "scored.jsonl")
     rows = {r["case_id"]: r for r in csv.DictReader(open(ROOT / "output.csv", encoding="utf-8"))}
     inputs = [r["case_id"] for r in csv.DictReader(open(ROOT / "dataset" / "marketing_requests.csv", encoding="utf-8"))]
-    L = ["# Hybrid proof (final run)", "", f"Source: `code/traces/llm_usage.jsonl` rows after the first {a.from_row} ({len(usage)} rows), "
+    L = ["# Hybrid proof (final run)", "", f"Source: `code/traces/llm_usage.jsonl` rows {a.from_row + 1} to {a.from_row + len(usage)} ({len(usage)} rows: the paid no-cache run), "
          "`code/traces/scored.jsonl` (500 traces), `output.csv`.", "", "## 1. Model calls per stage", ""]
     per: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
     for u in usage:

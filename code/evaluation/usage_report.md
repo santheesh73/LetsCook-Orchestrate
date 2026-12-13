@@ -1,6 +1,6 @@
 # Usage report (final run only)
 
-Source of every number below: `code/traces/llm_usage.jsonl`, the 4958 rows after the first 85382 (the rows logged by this run). Tokens and retries are as logged by `code/letscook/llm.py`; cost = tokens x the rates below (cached-input discounts are not applied, so the cost is a slight upper bound).
+Source of every number below: `code/traces/llm_usage.jsonl`, the 4958 rows from row 85383 to row 90340 (the rows logged by this run). Tokens and retries are as logged by `code/letscook/llm.py`; cost = tokens x the rates below (cached-input discounts are not applied, so the cost is a slight upper bound).
 
 ## Run
 
@@ -8,7 +8,7 @@ Source of every number below: `code/traces/llm_usage.jsonl`, the 4958 rows after
 - Models (config `code/config.example.env`): gpt-6.1-sol.
 - Rates (borrowed: confirmed by the user): $2.00 per 1M input tokens, $10.00 per 1M output tokens.
 - Scored requests: 500; distinct case ids in this run's log rows: 500.
-- Command: `python3 code/main.py --no-cache --workers 6` (source: shell history of this run, `code/docs/INTERVIEW.md`).
+- Command: `python3 code/main.py --no-cache --workers 6` (the launch command recorded in `log.txt`).
 - Start / end (UTC): 2026-12-13T04:20:54Z / 2026-12-13T05:26:49Z; wall time: 3549 s (59.1 min) (source: the run's own exit line).
 
 ## Totals
@@ -40,7 +40,7 @@ Stages: `parse` (model-first contract), `resolve` (disagreement call), `investig
 
 ## How this run was assembled
 
-- Solve: 500 cases live with `--no-cache --workers 6` from 04:20:54Z to 05:20:03Z (3549 s); 4,949 paid calls, 0 cache hits.
-- The process then exited 3 (cost guard projected $65.87 from in-flight calls, a false positive: actual spend of this run was about $17); all 500 checkpoints had been written.
-- 05:23:32Z: resume from the 500 checkpoints, 0 model calls, 89 s, wrote output.csv (verifier: 499 PASS, 1 FAIL, case_293).
-- 05:26:49Z: case_293 recomputed with PARSE_CONFLICT_POLICY=template_wins (its checkpoint removed), 87 s, 9 logged calls (8 investigate + 1 parse; cached replays of this run's own responses), wrote the final output.csv (verifier: 500 PASS).
+- Solve: 500 cases live with `--no-cache --workers 6` from 04:20:54Z to 05:20:03Z (3549 s); 4,949 paid calls, 0 cache hits. The process then exited 3 (the cost guard projected $65.87 from in-flight calls, a false positive; actual spend of this run was about $17; EX-9); all 500 checkpoints had been written.
+- 05:23:32Z: resume from the 500 checkpoints, 0 model calls (verifier 499 PASS, 1 FAIL: case_293, EX-10). 05:26:49Z: case_293 recomputed with PARSE_CONFLICT_POLICY=template_wins, 9 logged calls (cached replays of this run own responses), verifier 500 PASS; output sha256 08ec7d14.
+- Rows after this window are not counted above: after the hand check added the ab-test citation (D-20) the 500 cases were replayed from the cache of this run with 0 paid calls (three full replays, rows 90,721 onward, all cached), plus one sample run of 37 requests with 71 paid calls, $0.2979 (rows 90,341 to 90,720). Project spend to date: $30.00 before this run + $17.01 + $0.30 = about $47.31 of the $100 credit.
+- The shipped output.csv (sha256 29d29b55...) is the byte-identical replay of the cached responses recorded by this run, produced with PARSE_CONFLICT_POLICY=template_wins (D-19); two replays in a row gave the same bytes. A replay and this run differ only in wording on rows where two cases share an identical prompt (the later live answer overwrites the earlier in the cache); allocations, unallocated amounts and metrics are identical.

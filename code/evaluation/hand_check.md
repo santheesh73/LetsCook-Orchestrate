@@ -30,7 +30,7 @@ Checks against `code/docs/CONTRACT.md`:
 - eligible scope and campaign ad: PASS
 - every cited id opened: PASS
 - every number traced: PASS
-- comparison cited in evidence refs: FAIL - ab-test_71 is opened in the ledger (code[ab_tests]; model[ab_tests]) but is not in evidence_refs_json
+- comparison cited in evidence refs: PASS
 
 ### case_121 - proposed test with cost and fits_budget
 
@@ -89,7 +89,7 @@ Checks against `code/docs/CONTRACT.md`:
 - eligible scope and campaign ad: PASS
 - every cited id opened: PASS
 - every number traced: PASS
-- comparison cited in evidence refs: FAIL - ab-test_126 is opened in the ledger (code[ab_tests]; model[ab_tests]) but is not in evidence_refs_json
+- comparison cited in evidence refs: PASS
 
 ### case_83 - spend left unallocated because a result is pending
 
@@ -147,8 +147,8 @@ Checks against `code/docs/CONTRACT.md`:
 
 | case | cutoff | authority tier | eligible scope and campaign ad | every cited id opened | every number traced | comparison cited in evidence refs |
 |---|---|---|---|---|---|---|
-| case_71 | PASS | PASS | PASS | PASS | PASS | FAIL |
+| case_71 | PASS | PASS | PASS | PASS | PASS | PASS |
 | case_121 | PASS | PASS | PASS | PASS | PASS | PASS |
-| case_126 | PASS | PASS | PASS | PASS | PASS | FAIL |
+| case_126 | PASS | PASS | PASS | PASS | PASS | PASS |
 | case_83 | PASS | PASS | PASS | PASS | PASS | PASS |
 | case_59 | PASS | PASS | PASS | PASS | PASS | PASS |

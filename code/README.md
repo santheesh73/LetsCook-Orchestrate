@@ -23,7 +23,7 @@ python3 -m pip install -r requirements.txt      # jsonschema, pytest, ruff, pill
 
 Python 3.11+. Environment variable names (values are never stored in the repo): `OPENAI_API_KEY` (required by `main.py`; the run stops before row 1 without it),
 `OPENAI_MODEL_TEXT` (gpt-6.1-sol), `OPENAI_MODEL_VISION_JUDGE` (gpt-6.2-sol), `PRICE_IN_PER_M`, `PRICE_OUT_PER_M`, `LLM_BUDGET_USD` (default 30), `COST_GUARD_USD` (default 60),
-`PARSE_CONFLICT_POLICY` (`model_resolve` default or `template_wins`), `LETSCOOK_DELIMIT` (`1` wraps tool results and drafts in `<data>` tags; default off), `LETSCOOK_CACHE_DIR`, `DATASET_ROOT`. `ffmpeg` is needed only to build vision digests for new media.
+`PARSE_CONFLICT_POLICY` (`model_resolve` default or `template_wins`; the shipped output uses `template_wins`, see D-19), `LETSCOOK_BRIEF` (`1` puts the client brief into the investigate tool `get_case`; default off), `LETSCOOK_DELIMIT` (`1` wraps tool results and drafts in `<data>` tags; default off), `LETSCOOK_CACHE_DIR`, `DATASET_ROOT`, `MAX_RETRIES`, `PROMPT_VERSION`, `SCHEMA_VERSION`, `TEMPLATE_VERSION`. Test switches that skip a model stage: `LETSCOOK_PARSE=scanner`, `LETSCOOK_INVESTIGATE=off`, `LETSCOOK_WORDING=0`. `ffmpeg` is needed only to build vision digests for new media.
 
 ## Reproduce `output.csv` (one command)
 
@@ -31,10 +31,11 @@ Run from this solution folder (the unzipped `code.zip`, or `code/` in the reposi
 must sit next to the solution folder, or set `DATASET_ROOT` to the folder that contains `dataset/`:
 
 ```bash
-OPENAI_API_KEY=<your key> python3 main.py       # writes output.csv next to dataset/ (500 rows); --sample runs the 37 worked requests
+PARSE_CONFLICT_POLICY=template_wins OPENAI_API_KEY=<your key> python3 main.py   # writes output.csv next to dataset/ (500 rows); --sample runs the 37 worked requests
 ```
 
 With the shipped `cache/` every model call is a cache hit, so the command makes no paid call and gives a byte-identical `output.csv`; any key value works for a pure replay.
+`PARSE_CONFLICT_POLICY=template_wins` settles the few requests where the model's parse and the independent scanner disagree (3 of 500) in favour of the scanner. The shipped `output.csv` was produced this way (decision D-19: in a fresh no-cache run the default `model_resolve` let the model's reading win on one menu request, EX-10). The final `output.csv` has sha256 `29d29b551051af671031f4f67c4bcf0e9c6f69a546a3a818c8226d998e954a39`; two replays in a row gave the same bytes.
 Flags: `--input --cases --limit --no-cache --shuffle --workers N --offline` (`--offline` is for tests: it replays the cache, never writes the root `output.csv`).
 Exit codes: 0 ok, 1 a row failed, 2 refused (missing key, or `--offline` aimed at the root output), 3 cost guard, 4 the run failed its own validation and nothing was written.
 
@@ -106,6 +107,17 @@ so exact replay comes from the content-addressed cache in `cache/` (shipped in `
 run makes zero paid calls and, with or without a key, gives a byte-identical `output.csv`. Every call is logged to
 `traces/llm_usage.jsonl`; `evaluation/usage_report.md` totals them per stage at the confirmed standard rates of $2.00 in / $10.00 out per 1M tokens.
 A hard cap (`LLM_BUDGET_USD`) stops further calls and `COST_GUARD_USD` stops a run whose projected cost passes it.
+
+**Final run (measured, run).** Sources: `evaluation/usage_report.md`, `evaluation/hybrid_proof.md`, `traces/llm_usage.jsonl`. The run
+`python3 code/main.py --no-cache --workers 6` on all 500 requests logged 4,958 calls (4,949 paid): parse 504, investigate 3,880, write 574;
+5,135,208 input and 674,150 output tokens (11,619 per request); $17.01 at $2.00 / $10.00 per 1M tokens ($0.034 per request); wall time
+3,549 s (59.1 min, 6 workers). Every case had a parse call and an investigate call; parse_status was agreed 495, resolved 3, model_only 2
+(99.0% agreement of the model's parse with the scanner and ADAPT). The investigate loop took 4 to 8 steps (407 cases used 8; 5 hit the cap and
+are flagged in `evaluation/flags.csv`); 704 of 5,578 cited records (12.6%) were opened only by code; no cited id is outside the opened-records
+ledger. The cost guard ended that process with exit 3 after every case had been written (EX-9), and the run was resumed from its
+checkpoints with no paid call. The shipped `output.csv` is the byte-identical replay of the responses this run recorded (D-19); a replay can
+differ from the run's own text on rows where two cases share an identical prompt, because the later live answer overwrites the earlier one in
+the cache (2 rows, wording only). Allocations, unallocated amounts and decision metrics did not change.
 Copy `config.example.env` to `.env` for local settings; never commit keys.
 
 The AI judge (`evaluation/judge.py`, `ai_eval.md`) is decomposed: one yes/no check per call with the facts supplied
@@ -134,10 +146,11 @@ never call or pay for a model.
   settled count of zero": the cohort is ad_X in the case's eligible scopes (ineligible scopes are evidence only).
   Met (every delivery confirmed, sum 0) gives exactly one proposed test on ad_X; pending or non-zero gives none and the
   rationale says why (10 cases met, 10 not met).
+- **Completed tests are cited (D-20).** A row that analyzes a completed A/B test lists that test's id in `evidence_refs_json` (as the worked plans do), not only in `comparisons_json`. Found by the final hand check on 72 rows; fixed after the freeze with the user's approval; allocations, unallocated amounts and metrics did not change.
 - **Row order.** Output never depends on the physical row order of the dataset: tables are loaded in canonical order,
   every query has a total `ORDER BY`, and every output list is sorted (metamorphic invariant `shuffle_all_tables_reversed`).
 
 ## Known limits
 
-See `docs/EXCEPTIONS.md` (EX-1 to EX-8: asks read but not choosing outputs, ADAPT covers three facets, findings advisory, case_570 placement note,
-3 rows hit the step cap, prompts do not yet delimit tool results) and `SOLUTION.md` ("Deviations and open decisions").
+See `docs/EXCEPTIONS.md` (EX-1 to EX-10: asks read but not choosing outputs, ADAPT covers three facets, findings advisory, case_570 placement note,
+5 rows hit the step cap, prompts do not yet delimit tool results, slot-inventory test cost, the cost guard projecting in-flight spend, a booking reading with no count) and `SOLUTION.md` ("Deviations and open decisions").

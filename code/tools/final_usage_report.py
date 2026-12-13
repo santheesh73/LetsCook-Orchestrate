@@ -51,6 +51,7 @@ def table(head: list[str], t: dict, fmt_key) -> list[str]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--from-row", type=int, required=True, help="rows of the usage log before this run (0-based count to skip)")
+    ap.add_argument("--to-row", type=int, default=None, help="stop before this row (0-based); later rows (replays, sample runs) are excluded")
     ap.add_argument("--wall-seconds", type=float)
     ap.add_argument("--run-start")
     ap.add_argument("--run-end")
@@ -58,7 +59,8 @@ def main() -> int:
     ap.add_argument("--note", action="append", default=[], help="a sentence about how the run was assembled (repeatable)")
     ap.add_argument("--out", type=Path, default=ROOT / "code" / "evaluation" / "usage_report.md")
     a = ap.parse_args()
-    rows = [json.loads(x) for x in (ROOT / LOG).read_text(encoding="utf-8").splitlines() if x.strip()][a.from_row:]
+    to_txt = " to row " + str(a.to_row) if a.to_row else ""
+    rows = [json.loads(x) for x in (ROOT / LOG).read_text(encoding="utf-8").splitlines() if x.strip()][a.from_row:a.to_row]
     by_model = tally(rows, lambda r: r["model"])
     by_stage = tally(rows, lambda r: (r.get("stage") or "unstaged", r["model"]))
     tin, tout = sum(d["tin"] for d in by_model.values()), sum(d["tout"] for d in by_model.values())
@@ -69,7 +71,7 @@ def main() -> int:
     cases = {r["case_id"] for r in rows if r.get("case_id")}
     n = a.requests
     L = ["# Usage report (final run only)", "",
-         f"Source of every number below: `{LOG}`, the {len(rows)} rows after the first {a.from_row} (the rows logged by this run). "
+         f"Source of every number below: `{LOG}`, the {len(rows)} rows from row {a.from_row + 1}{to_txt} (the rows logged by this run). "
          "Tokens and retries are as logged by `code/letscook/llm.py`; cost = tokens x the rates below (cached-input discounts are not applied, "
          "so the cost is a slight upper bound).", "",
          "## Run", "",

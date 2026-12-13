@@ -612,7 +612,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_01 in scope_287 $47, ad_05 in scope_288 $68; $51 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_52: PASS
-**Evidence** cited 19 records (case_52, scope_191, outcome-report_1298, outcome-report_1298, outcome-report_1300, outcome-report_1300, ...); model-opened 19, code-opened 2 of the opened records.
+**Evidence** cited 20 records (case_52, scope_191, outcome-report_1298, outcome-report_1298, outcome-report_1300, outcome-report_1300, ...); model-opened 19, code-opened 2 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 4 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_71 in scope_191 $150; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -632,7 +632,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_28 in scope_1085 $145; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_58: PASS
-**Evidence** cited 20 records (case_58, scope_241, outcome-report_1450, outcome-report_1450, outcome-report_5213, outcome-report_5213, ...); model-opened 15, code-opened 4 of the opened records.
+**Evidence** cited 21 records (case_58, scope_241, outcome-report_1450, outcome-report_1450, outcome-report_5213, outcome-report_5213, ...); model-opened 15, code-opened 4 of the opened records.
 **Reasoning** parse agreed; investigation 7 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_131 in scope_241 $120; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -668,7 +668,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 
 ### case_65: PASS
 **Evidence** cited 8 records (case_65, scope_347, outcome-report_1686, outcome-report_1688, secondary-report_909, secondary-report_910, ...); model-opened 10, code-opened 4 of the opened records.
-**Reasoning** parse model_only; investigation 8 steps, 3 findings kept, 0 finding dropped; optimality greedy certificate: ok.
+**Reasoning** parse agreed; investigation 8 steps, 3 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_58 in scope_347 $135; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_67: PASS
@@ -687,7 +687,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_92 in scope_351 $125; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_71: PASS
-**Evidence** cited 18 records (case_71, scope_1094, outcome-report_5234, outcome-report_5234, outcome-report_5235, outcome-report_5235, ...); model-opened 19, code-opened 10 of the opened records.
+**Evidence** cited 19 records (case_71, scope_1094, outcome-report_5234, outcome-report_5234, outcome-report_5235, outcome-report_5235, ...); model-opened 19, code-opened 10 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_201 in scope_1094 $150; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -722,12 +722,12 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_158 in scope_167 $120; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_78: PASS
-**Evidence** cited 16 records (case_78, scope_1104, outcome-report_5270, outcome-report_5270, outcome-report_5271, outcome-report_5271, ...); model-opened 16, code-opened 7 of the opened records.
+**Evidence** cited 17 records (case_78, scope_1104, outcome-report_5270, outcome-report_5270, outcome-report_5271, outcome-report_5271, ...); model-opened 16, code-opened 7 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_219 in scope_1104 $125; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_80: PASS
-**Evidence** cited 14 records (case_80, scope_221, outcome-report_1388, outcome-report_1388, outcome-report_1390, outcome-report_1390, ...); model-opened 14, code-opened 1 of the opened records.
+**Evidence** cited 15 records (case_80, scope_221, outcome-report_1388, outcome-report_1388, outcome-report_1390, outcome-report_1390, ...); model-opened 14, code-opened 1 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_178 in scope_221 $140; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -747,12 +747,12 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_76 in scope_356 $77; $78 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_85: PASS
-**Evidence** cited 14 records (case_85, scope_213, outcome-report_1364, outcome-report_1364, outcome-report_1366, outcome-report_1366, ...); model-opened 11, code-opened 4 of the opened records.
+**Evidence** cited 15 records (case_85, scope_213, outcome-report_1364, outcome-report_1364, outcome-report_1366, outcome-report_1366, ...); model-opened 11, code-opened 4 of the opened records.
 **Reasoning** parse agreed; investigation 6 steps, 3 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_97 in scope_213 $130; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_86: PASS
-**Evidence** cited 18 records (case_86, scope_1106, outcome-report_5250, outcome-report_5250, outcome-report_5251, outcome-report_5251, ...); model-opened 19, code-opened 10 of the opened records.
+**Evidence** cited 19 records (case_86, scope_1106, outcome-report_5250, outcome-report_5250, outcome-report_5251, outcome-report_5251, ...); model-opened 19, code-opened 10 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_208 in scope_1106 $160; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -767,7 +767,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_01 in scope_289 $81, ad_05 in scope_290 $68; $17 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_89: PASS
-**Evidence** cited 14 records (case_89, scope_154, outcome-report_1184, outcome-report_1184, outcome-report_1186, outcome-report_1186, ...); model-opened 11, code-opened 4 of the opened records.
+**Evidence** cited 15 records (case_89, scope_154, outcome-report_1184, outcome-report_1184, outcome-report_1186, outcome-report_1186, ...); model-opened 11, code-opened 4 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 4 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_33 in scope_154 $150; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -782,7 +782,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_58 in scope_313 $83, ad_61 in scope_314 $64; $27 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_93: PASS
-**Evidence** cited 16 records (case_93, scope_1108, outcome-report_5262, outcome-report_5262, outcome-report_5263, outcome-report_5263, ...); model-opened 16, code-opened 7 of the opened records.
+**Evidence** cited 17 records (case_93, scope_1108, outcome-report_5262, outcome-report_5262, outcome-report_5263, outcome-report_5263, ...); model-opened 16, code-opened 7 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_215 in scope_1108 $155; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -822,7 +822,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_117 in scope_1118 $150; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_107: PASS
-**Evidence** cited 21 records (case_107, scope_160, ad_156, outcome-report_1202, outcome-report_1202, outcome-report_1204, ...); model-opened 17, code-opened 1 of the opened records.
+**Evidence** cited 22 records (case_107, scope_160, ad_156, outcome-report_1202, outcome-report_1202, outcome-report_1204, ...); model-opened 17, code-opened 1 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_156 in scope_160 $160; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -883,7 +883,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 
 ### case_122: PASS
 **Evidence** cited 14 records (case_122, scope_325, scope_326, ad_101, outcome-report_1613, outcome-report_1615, ...); model-opened 11, code-opened 5 of the opened records.
-**Reasoning** parse resolved; investigation 8 steps, 3 findings kept, 0 finding dropped; optimality greedy certificate: ok.
+**Reasoning** parse agreed; investigation 8 steps, 3 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_102 in scope_325 $68, ad_101 in scope_326 $71; $37 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_123: PASS
@@ -897,17 +897,17 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_114 in scope_381 $72; $73 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_126: PASS
-**Evidence** cited 18 records (case_126, scope_1120, outcome-report_5230, outcome-report_5230, outcome-report_5231, outcome-report_5231, ...); model-opened 19, code-opened 10 of the opened records.
-**Reasoning** parse agreed; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
+**Evidence** cited 19 records (case_126, scope_1120, outcome-report_5230, outcome-report_5230, outcome-report_5231, outcome-report_5231, ...); model-opened 19, code-opened 10 of the opened records.
+**Reasoning** parse model_only; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_199 in scope_1120 $145; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_127: PASS
-**Evidence** cited 18 records (case_127, scope_1122, outcome-report_5226, outcome-report_5226, outcome-report_5227, outcome-report_5227, ...); model-opened 19, code-opened 10 of the opened records.
+**Evidence** cited 19 records (case_127, scope_1122, outcome-report_5226, outcome-report_5226, outcome-report_5227, outcome-report_5227, ...); model-opened 19, code-opened 10 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 6 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_197 in scope_1122 $145; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_128: PASS
-**Evidence** cited 14 records (case_128, scope_133, outcome-report_1120, outcome-report_1120, outcome-report_1122, outcome-report_1122, ...); model-opened 11, code-opened 4 of the opened records.
+**Evidence** cited 15 records (case_128, scope_133, outcome-report_1120, outcome-report_1120, outcome-report_1122, outcome-report_1122, ...); model-opened 11, code-opened 4 of the opened records.
 **Reasoning** parse agreed; investigation 6 steps, 3 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_09 in scope_133 $125; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -1037,7 +1037,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_21 in scope_1144 $135; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_161: PASS
-**Evidence** cited 21 records (case_161, scope_208, ad_92, outcome-report_1350, outcome-report_1350, outcome-report_1352, ...); model-opened 20, code-opened 1 of the opened records.
+**Evidence** cited 22 records (case_161, scope_208, ad_92, outcome-report_1350, outcome-report_1350, outcome-report_1352, ...); model-opened 20, code-opened 1 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_92 in scope_208 $125; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -1157,7 +1157,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_118 in scope_757 $75; $75 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_192: PASS
-**Evidence** cited 18 records (case_192, scope_1161, outcome-report_5236, outcome-report_5236, outcome-report_5237, outcome-report_5237, ...); model-opened 19, code-opened 7 of the opened records.
+**Evidence** cited 19 records (case_192, scope_1161, outcome-report_5236, outcome-report_5236, outcome-report_5237, outcome-report_5237, ...); model-opened 19, code-opened 7 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_201 in scope_1161 $150; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -1172,7 +1172,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_127 in scope_1390 $60, ad_128 in scope_1391 $90; $10 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_196: PASS
-**Evidence** cited 14 records (case_196, scope_198, outcome-report_1318, outcome-report_1318, outcome-report_1320, outcome-report_1320, ...); model-opened 11, code-opened 4 of the opened records.
+**Evidence** cited 15 records (case_196, scope_198, outcome-report_1318, outcome-report_1318, outcome-report_1320, outcome-report_1320, ...); model-opened 11, code-opened 4 of the opened records.
 **Reasoning** parse agreed; investigation 7 steps, 4 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_170 in scope_198 $160; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -1192,7 +1192,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_51 in scope_419 $125; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_200: PASS
-**Evidence** cited 14 records (case_200, scope_200, outcome-report_1324, outcome-report_1324, outcome-report_1326, outcome-report_1326, ...); model-opened 11, code-opened 4 of the opened records.
+**Evidence** cited 15 records (case_200, scope_200, outcome-report_1324, outcome-report_1324, outcome-report_1326, outcome-report_1326, ...); model-opened 11, code-opened 4 of the opened records.
 **Reasoning** parse agreed; investigation 6 steps, 4 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_81 in scope_200 $160; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -1257,7 +1257,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_82 in scope_781 $160; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_216: PASS
-**Evidence** cited 18 records (case_216, scope_1169, outcome-report_5222, outcome-report_5222, outcome-report_5223, outcome-report_5223, ...); model-opened 19, code-opened 10 of the opened records.
+**Evidence** cited 19 records (case_216, scope_1169, outcome-report_5222, outcome-report_5222, outcome-report_5223, outcome-report_5223, ...); model-opened 19, code-opened 10 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_195 in scope_1169 $160; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -1272,7 +1272,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_81 in scope_429 $160; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_219: PASS
-**Evidence** cited 17 records (case_219, scope_137, outcome-report_1134, outcome-report_1134, outcome-report_1136, outcome-report_1136, ...); model-opened 18, code-opened 1 of the opened records.
+**Evidence** cited 18 records (case_219, scope_137, outcome-report_1134, outcome-report_1134, outcome-report_1136, outcome-report_1136, ...); model-opened 18, code-opened 1 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 3 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_13 in scope_137 $130; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -1282,7 +1282,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_139 in scope_1396 $75, ad_140 in scope_1397 $40; $15 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_222: PASS
-**Evidence** cited 14 records (case_222, scope_171, outcome-report_1236, outcome-report_1236, outcome-report_1238, outcome-report_1238, ...); model-opened 14, code-opened 1 of the opened records.
+**Evidence** cited 15 records (case_222, scope_171, outcome-report_1236, outcome-report_1236, outcome-report_1238, outcome-report_1238, ...); model-opened 14, code-opened 1 of the opened records.
 **Reasoning** parse agreed; investigation 7 steps, 4 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_50 in scope_171 $125; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -1307,7 +1307,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_124 in scope_435 $77; $78 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_228: PASS
-**Evidence** cited 18 records (case_228, scope_1174, outcome-report_5232, outcome-report_5232, outcome-report_5233, outcome-report_5233, ...); model-opened 19, code-opened 10 of the opened records.
+**Evidence** cited 19 records (case_228, scope_1174, outcome-report_5232, outcome-report_5232, outcome-report_5233, outcome-report_5233, ...); model-opened 19, code-opened 10 of the opened records.
 **Reasoning** parse model_only; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_199 in scope_1174 $145; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -1362,7 +1362,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_135 in scope_1184 $125; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_241: PASS
-**Evidence** cited 16 records (case_241, scope_1186, outcome-report_5254, outcome-report_5254, outcome-report_5255, outcome-report_5255, ...); model-opened 16, code-opened 7 of the opened records.
+**Evidence** cited 17 records (case_241, scope_1186, outcome-report_5254, outcome-report_5254, outcome-report_5255, outcome-report_5255, ...); model-opened 16, code-opened 7 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 6 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_210 in scope_1186 $140; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -1387,7 +1387,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_33 in scope_449 $150; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_246: PASS
-**Evidence** cited 18 records (case_246, scope_1190, outcome-report_5246, outcome-report_5246, outcome-report_5247, outcome-report_5247, ...); model-opened 19, code-opened 7 of the opened records.
+**Evidence** cited 19 records (case_246, scope_1190, outcome-report_5246, outcome-report_5246, outcome-report_5247, outcome-report_5247, ...); model-opened 19, code-opened 7 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 0 findings kept, 0 finding dropped, step cap hit; optimality greedy certificate: ok.
 **Decision** ad_207 in scope_1190 $125; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -1397,7 +1397,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_132 in scope_451 $107; $13 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_249: PASS
-**Evidence** cited 18 records (case_249, scope_792, outcome-report_5218, outcome-report_5218, outcome-report_5219, outcome-report_5219, ...); model-opened 20, code-opened 19 of the opened records.
+**Evidence** cited 19 records (case_249, scope_792, outcome-report_5218, outcome-report_5218, outcome-report_5219, outcome-report_5219, ...); model-opened 20, code-opened 19 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_193 in scope_792 $130; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -1407,7 +1407,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_161 in scope_175 $130; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_251: PASS
-**Evidence** cited 14 records (case_251, scope_235, outcome-report_1430, outcome-report_1430, outcome-report_1432, outcome-report_1432, ...); model-opened 11, code-opened 4 of the opened records.
+**Evidence** cited 15 records (case_251, scope_235, outcome-report_1430, outcome-report_1430, outcome-report_1432, outcome-report_1432, ...); model-opened 11, code-opened 4 of the opened records.
 **Reasoning** parse agreed; investigation 7 steps, 3 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_183 in scope_235 $160; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -1477,7 +1477,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_46 in scope_1194 $120; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_268: PASS
-**Evidence** cited 18 records (case_268, scope_1196, outcome-report_5238, outcome-report_5238, outcome-report_5239, outcome-report_5239, ...); model-opened 19, code-opened 7 of the opened records.
+**Evidence** cited 19 records (case_268, scope_1196, outcome-report_5238, outcome-report_5238, outcome-report_5239, outcome-report_5239, ...); model-opened 19, code-opened 7 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 0 findings kept, 0 finding dropped, step cap hit; optimality greedy certificate: ok.
 **Decision** ad_203 in scope_1196 $130; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -1567,7 +1567,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_12 in scope_292 $60, ad_13 in scope_291 $60; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_294: PASS
-**Evidence** cited 14 records (case_294, scope_150, outcome-report_1172, outcome-report_1172, outcome-report_1174, outcome-report_1174, ...); model-opened 14, code-opened 1 of the opened records.
+**Evidence** cited 15 records (case_294, scope_150, outcome-report_1172, outcome-report_1172, outcome-report_1174, outcome-report_1174, ...); model-opened 14, code-opened 1 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 4 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_152 in scope_150 $145; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -1602,7 +1602,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_107 in scope_1223 $140; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_302: PASS
-**Evidence** cited 14 records (case_302, scope_229, outcome-report_1412, outcome-report_1412, outcome-report_1414, outcome-report_1414, ...); model-opened 11, code-opened 4 of the opened records.
+**Evidence** cited 15 records (case_302, scope_229, outcome-report_1412, outcome-report_1412, outcome-report_1414, outcome-report_1414, ...); model-opened 11, code-opened 4 of the opened records.
 **Reasoning** parse agreed; investigation 7 steps, 4 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_117 in scope_229 $150; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -1617,7 +1617,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_124 in scope_1227 $155; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_305: PASS
-**Evidence** cited 16 records (case_305, scope_1229, outcome-report_5258, outcome-report_5258, outcome-report_5259, outcome-report_5259, ...); model-opened 16, code-opened 7 of the opened records.
+**Evidence** cited 17 records (case_305, scope_1229, outcome-report_5258, outcome-report_5258, outcome-report_5259, outcome-report_5259, ...); model-opened 16, code-opened 7 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_213 in scope_1229 $120; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -1672,12 +1672,12 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_25 in scope_843 $140; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_317: PASS
-**Evidence** cited 14 records (case_317, scope_148, outcome-report_1166, outcome-report_1166, outcome-report_1168, outcome-report_1168, ...); model-opened 14, code-opened 1 of the opened records.
+**Evidence** cited 15 records (case_317, scope_148, outcome-report_1166, outcome-report_1166, outcome-report_1168, outcome-report_1168, ...); model-opened 14, code-opened 1 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_151 in scope_148 $145; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_318: PASS
-**Evidence** cited 14 records (case_318, scope_156, outcome-report_1190, outcome-report_1190, outcome-report_1192, outcome-report_1192, ...); model-opened 14, code-opened 1 of the opened records.
+**Evidence** cited 15 records (case_318, scope_156, outcome-report_1190, outcome-report_1190, outcome-report_1192, outcome-report_1192, ...); model-opened 14, code-opened 1 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_154 in scope_156 $155; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -1792,7 +1792,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_93 in scope_504 $125; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_347: PASS
-**Evidence** cited 14 records (case_347, scope_158, outcome-report_1196, outcome-report_1196, outcome-report_1198, outcome-report_1198, ...); model-opened 14, code-opened 1 of the opened records.
+**Evidence** cited 15 records (case_347, scope_158, outcome-report_1196, outcome-report_1196, outcome-report_1198, outcome-report_1198, ...); model-opened 14, code-opened 1 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 4 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_155 in scope_158 $155; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -1832,7 +1832,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_54 in scope_1252 $130; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_355: PASS
-**Evidence** cited 20 records (case_355, scope_248, outcome-report_1470, outcome-report_1470, outcome-report_1472, outcome-report_1472, ...); model-opened 14, code-opened 4 of the opened records.
+**Evidence** cited 21 records (case_355, scope_248, outcome-report_1470, outcome-report_1470, outcome-report_1472, outcome-report_1472, ...); model-opened 14, code-opened 4 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 4 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_187 in scope_248 $130; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -1907,7 +1907,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_113 in scope_1415 $82, ad_114 in scope_1416 $48; $15 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_376: PASS
-**Evidence** cited 18 records (case_376, scope_1263, outcome-report_5242, outcome-report_5242, outcome-report_5243, outcome-report_5243, ...); model-opened 19, code-opened 10 of the opened records.
+**Evidence** cited 19 records (case_376, scope_1263, outcome-report_5242, outcome-report_5242, outcome-report_5243, outcome-report_5243, ...); model-opened 19, code-opened 10 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 6 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_205 in scope_1263 $140; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -1922,7 +1922,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_175 in scope_215 $135; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_379: PASS
-**Evidence** cited 18 records (case_379, scope_1268, outcome-report_5248, outcome-report_5248, outcome-report_5249, outcome-report_5249, ...); model-opened 16, code-opened 13 of the opened records.
+**Evidence** cited 19 records (case_379, scope_1268, outcome-report_5248, outcome-report_5248, outcome-report_5249, outcome-report_5249, ...); model-opened 16, code-opened 13 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 6 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_207 in scope_1268 $125; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -1962,7 +1962,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_81 in scope_892 $160; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_388: PASS
-**Evidence** cited 16 records (case_388, scope_1273, outcome-report_5266, outcome-report_5266, outcome-report_5267, outcome-report_5267, ...); model-opened 16, code-opened 7 of the opened records.
+**Evidence** cited 17 records (case_388, scope_1273, outcome-report_5266, outcome-report_5266, outcome-report_5267, outcome-report_5267, ...); model-opened 16, code-opened 7 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_216 in scope_1273 $120; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -1977,7 +1977,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_118 in scope_529 $75; $75 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_391: PASS
-**Evidence** cited 18 records (case_391, scope_1275, outcome-report_5274, outcome-report_5274, outcome-report_5275, outcome-report_5275, ...); model-opened 19, code-opened 10 of the opened records.
+**Evidence** cited 19 records (case_391, scope_1275, outcome-report_5274, outcome-report_5274, outcome-report_5275, outcome-report_5275, ...); model-opened 19, code-opened 10 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 6 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_220 in scope_1275 $160; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -1992,7 +1992,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_144 in scope_129 $120; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_394: PASS
-**Evidence** cited 18 records (case_394, scope_896, outcome-report_5220, outcome-report_5220, outcome-report_5221, outcome-report_5221, ...); model-opened 20, code-opened 16 of the opened records.
+**Evidence** cited 19 records (case_394, scope_896, outcome-report_5220, outcome-report_5220, outcome-report_5221, outcome-report_5221, ...); model-opened 20, code-opened 16 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 4 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_193 in scope_896 $130; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -2007,7 +2007,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_46 in scope_898 $60, ad_47 in scope_899 $35; $25 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_397: PASS
-**Evidence** cited 18 records (case_397, scope_1277, outcome-report_5252, outcome-report_5252, outcome-report_5253, outcome-report_5253, ...); model-opened 19, code-opened 7 of the opened records.
+**Evidence** cited 19 records (case_397, scope_1277, outcome-report_5252, outcome-report_5252, outcome-report_5253, outcome-report_5253, ...); model-opened 19, code-opened 7 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_208 in scope_1277 $160; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -2017,7 +2017,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_135 in scope_900 $125; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_399: PASS
-**Evidence** cited 14 records (case_399, scope_233, outcome-report_1424, outcome-report_1424, outcome-report_1426, outcome-report_1426, ...); model-opened 14, code-opened 1 of the opened records.
+**Evidence** cited 15 records (case_399, scope_233, outcome-report_1424, outcome-report_1424, outcome-report_1426, outcome-report_1426, ...); model-opened 14, code-opened 1 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 4 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_123 in scope_233 $155; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -2057,7 +2057,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_114 in scope_536 $145; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_409: PASS
-**Evidence** cited 16 records (case_409, scope_1281, outcome-report_5260, outcome-report_5260, outcome-report_5261, outcome-report_5261, ...); model-opened 16, code-opened 7 of the opened records.
+**Evidence** cited 17 records (case_409, scope_1281, outcome-report_5260, outcome-report_5260, outcome-report_5261, outcome-report_5261, ...); model-opened 16, code-opened 7 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_213 in scope_1281 $120; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -2067,7 +2067,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_171 in scope_202 $120; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_412: PASS
-**Evidence** cited 20 records (case_412, scope_135, outcome-report_1126, outcome-report_1126, outcome-report_1128, outcome-report_1128, ...); model-opened 14, code-opened 4 of the opened records.
+**Evidence** cited 21 records (case_412, scope_135, outcome-report_1126, outcome-report_1126, outcome-report_1128, outcome-report_1128, ...); model-opened 14, code-opened 4 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 3 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_146 in scope_135 $130; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -2082,7 +2082,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_92 in scope_321 $73, ad_93 in scope_322 $70; $41 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_415: PASS
-**Evidence** cited 14 records (case_415, scope_185, outcome-report_1278, outcome-report_1278, outcome-report_1280, outcome-report_1280, ...); model-opened 11, code-opened 4 of the opened records.
+**Evidence** cited 15 records (case_415, scope_185, outcome-report_1278, outcome-report_1278, outcome-report_1280, outcome-report_1280, ...); model-opened 11, code-opened 4 of the opened records.
 **Reasoning** parse agreed; investigation 7 steps, 4 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_166 in scope_185 $145; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -2172,7 +2172,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_64 in scope_918 $140; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_435: PASS
-**Evidence** cited 18 records (case_435, scope_1289, outcome-report_5276, outcome-report_5276, outcome-report_5277, outcome-report_5277, ...); model-opened 19, code-opened 7 of the opened records.
+**Evidence** cited 19 records (case_435, scope_1289, outcome-report_5276, outcome-report_5276, outcome-report_5277, outcome-report_5277, ...); model-opened 19, code-opened 7 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 6 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_220 in scope_1289 $160; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -2182,7 +2182,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_68 in scope_920 $72; $73 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_437: PASS
-**Evidence** cited 14 records (case_437, scope_237, outcome-report_1436, outcome-report_1436, outcome-report_1438, outcome-report_1438, ...); model-opened 14, code-opened 1 of the opened records.
+**Evidence** cited 15 records (case_437, scope_237, outcome-report_1436, outcome-report_1436, outcome-report_1438, outcome-report_1438, ...); model-opened 14, code-opened 1 of the opened records.
 **Reasoning** parse agreed; investigation 7 steps, 3 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_127 in scope_237 $160; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -2232,7 +2232,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_97 in scope_1292 $130; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_449: PASS
-**Evidence** cited 21 records (case_449, scope_206, ad_173, outcome-report_1342, outcome-report_1342, outcome-report_1344, ...); model-opened 17, code-opened 1 of the opened records.
+**Evidence** cited 22 records (case_449, scope_206, ad_173, outcome-report_1342, outcome-report_1342, outcome-report_1344, ...); model-opened 17, code-opened 1 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 4 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_173 in scope_206 $125; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -2257,27 +2257,27 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_98 in scope_558 $130; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_454: PASS
-**Evidence** cited 16 records (case_454, scope_1299, outcome-report_5264, outcome-report_5264, outcome-report_5265, outcome-report_5265, ...); model-opened 16, code-opened 7 of the opened records.
+**Evidence** cited 17 records (case_454, scope_1299, outcome-report_5264, outcome-report_5264, outcome-report_5265, outcome-report_5265, ...); model-opened 16, code-opened 7 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 0 findings kept, 0 finding dropped, step cap hit; optimality greedy certificate: ok.
 **Decision** ad_215 in scope_1299 $155; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_455: PASS
-**Evidence** cited 16 records (case_455, scope_1301, outcome-report_5268, outcome-report_5268, outcome-report_5269, outcome-report_5269, ...); model-opened 16, code-opened 7 of the opened records.
+**Evidence** cited 17 records (case_455, scope_1301, outcome-report_5268, outcome-report_5268, outcome-report_5269, outcome-report_5269, ...); model-opened 16, code-opened 7 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 4 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_216 in scope_1301 $120; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_456: PASS
-**Evidence** cited 18 records (case_456, scope_1303, outcome-report_5224, outcome-report_5224, outcome-report_5225, outcome-report_5225, ...); model-opened 19, code-opened 10 of the opened records.
+**Evidence** cited 19 records (case_456, scope_1303, outcome-report_5224, outcome-report_5224, outcome-report_5225, outcome-report_5225, ...); model-opened 19, code-opened 10 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 6 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_195 in scope_1303 $160; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_457: PASS
-**Evidence** cited 22 records (case_457, scope_189, outcome-report_1290, outcome-report_1290, outcome-report_1292, outcome-report_1292, ...); model-opened 16, code-opened 4 of the opened records.
+**Evidence** cited 23 records (case_457, scope_189, outcome-report_1290, outcome-report_1290, outcome-report_1292, outcome-report_1292, ...); model-opened 16, code-opened 4 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_167 in scope_189 $150; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_458: PASS
-**Evidence** cited 14 records (case_458, scope_169, outcome-report_1230, outcome-report_1230, outcome-report_1232, outcome-report_1232, ...); model-opened 14, code-opened 1 of the opened records.
+**Evidence** cited 15 records (case_458, scope_169, outcome-report_1230, outcome-report_1230, outcome-report_1232, outcome-report_1232, ...); model-opened 14, code-opened 1 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 4 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_159 in scope_169 $125; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -2342,7 +2342,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** no spend; $135 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_471: PASS
-**Evidence** cited 14 records (case_471, scope_152, outcome-report_1178, outcome-report_1178, outcome-report_1180, outcome-report_1180, ...); model-opened 11, code-opened 4 of the opened records.
+**Evidence** cited 15 records (case_471, scope_152, outcome-report_1178, outcome-report_1178, outcome-report_1180, outcome-report_1180, ...); model-opened 11, code-opened 4 of the opened records.
 **Reasoning** parse agreed; investigation 6 steps, 4 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_153 in scope_152 $150; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -2357,7 +2357,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_38 in scope_952 $77; $78 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_474: PASS
-**Evidence** cited 14 records (case_474, scope_231, outcome-report_1418, outcome-report_1418, outcome-report_1420, outcome-report_1420, ...); model-opened 14, code-opened 1 of the opened records.
+**Evidence** cited 15 records (case_474, scope_231, outcome-report_1418, outcome-report_1418, outcome-report_1420, outcome-report_1420, ...); model-opened 14, code-opened 1 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 4 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_182 in scope_231 $155; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -2367,7 +2367,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_12 in scope_568 $116; $14 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_479: PASS
-**Evidence** cited 14 records (case_479, scope_227, outcome-report_1406, outcome-report_1406, outcome-report_1408, outcome-report_1408, ...); model-opened 11, code-opened 4 of the opened records.
+**Evidence** cited 15 records (case_479, scope_227, outcome-report_1406, outcome-report_1406, outcome-report_1408, outcome-report_1408, ...); model-opened 11, code-opened 4 of the opened records.
 **Reasoning** parse agreed; investigation 7 steps, 4 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_181 in scope_227 $150; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -2418,7 +2418,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 
 ### case_490: PASS
 **Evidence** cited 14 records (case_490, scope_317, scope_318, ad_75, outcome-report_1589, outcome-report_1591, ...); model-opened 12, code-opened 5 of the opened records.
-**Reasoning** parse agreed; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
+**Reasoning** parse resolved; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_75 in scope_317 $85, ad_76 in scope_318 $78; $41 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_491: PASS
@@ -2562,7 +2562,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_97 in scope_990 $65, ad_98 in scope_991 $35; $30 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_528: PASS
-**Evidence** cited 14 records (case_528, scope_211, outcome-report_1358, outcome-report_1358, outcome-report_1360, outcome-report_1360, ...); model-opened 11, code-opened 4 of the opened records.
+**Evidence** cited 15 records (case_528, scope_211, outcome-report_1358, outcome-report_1358, outcome-report_1360, outcome-report_1360, ...); model-opened 11, code-opened 4 of the opened records.
 **Reasoning** parse agreed; investigation 7 steps, 4 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_174 in scope_211 $130; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -2572,7 +2572,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_93 in scope_994 $62, ad_93 in scope_995 $35; $28 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_531: PASS
-**Evidence** cited 14 records (case_531, scope_219, outcome-report_1382, outcome-report_1382, outcome-report_1384, outcome-report_1384, ...); model-opened 14, code-opened 1 of the opened records.
+**Evidence** cited 15 records (case_531, scope_219, outcome-report_1382, outcome-report_1382, outcome-report_1384, outcome-report_1384, ...); model-opened 14, code-opened 1 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_177 in scope_219 $140; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -2597,7 +2597,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_63 in scope_605 $140; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_536: PASS
-**Evidence** cited 18 records (case_536, scope_1333, outcome-report_5244, outcome-report_5244, outcome-report_5245, outcome-report_5245, ...); model-opened 19, code-opened 10 of the opened records.
+**Evidence** cited 19 records (case_536, scope_1333, outcome-report_5244, outcome-report_5244, outcome-report_5245, outcome-report_5245, ...); model-opened 19, code-opened 10 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 6 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_205 in scope_1333 $140; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -2617,7 +2617,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_143 in scope_127 $120; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_541: PASS
-**Evidence** cited 17 records (case_541, scope_250, outcome-report_1478, outcome-report_1478, outcome-report_1480, outcome-report_1480, ...); model-opened 18, code-opened 1 of the opened records.
+**Evidence** cited 18 records (case_541, scope_250, outcome-report_1478, outcome-report_1478, outcome-report_1480, outcome-report_1480, ...); model-opened 18, code-opened 1 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_139 in scope_250 $130; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -2657,7 +2657,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_113 in scope_609 $145; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_550: PASS
-**Evidence** cited 14 records (case_550, scope_131, outcome-report_1114, outcome-report_1114, outcome-report_1116, outcome-report_1116, ...); model-opened 11, code-opened 4 of the opened records.
+**Evidence** cited 15 records (case_550, scope_131, outcome-report_1114, outcome-report_1114, outcome-report_1116, outcome-report_1116, ...); model-opened 11, code-opened 4 of the opened records.
 **Reasoning** parse agreed; investigation 7 steps, 4 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_145 in scope_131 $125; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -2702,7 +2702,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_51 in scope_622 $62; $63 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_561: PASS
-**Evidence** cited 14 records (case_561, scope_187, outcome-report_1284, outcome-report_1284, outcome-report_1286, outcome-report_1286, ...); model-opened 11, code-opened 4 of the opened records.
+**Evidence** cited 15 records (case_561, scope_187, outcome-report_1284, outcome-report_1284, outcome-report_1286, outcome-report_1286, ...); model-opened 11, code-opened 4 of the opened records.
 **Reasoning** parse agreed; investigation 7 steps, 4 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_67 in scope_187 $145; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -2712,7 +2712,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_54 in scope_623 $130; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_565: PASS
-**Evidence** cited 20 records (case_565, scope_239, outcome-report_1442, outcome-report_1442, outcome-report_1444, outcome-report_1444, ...); model-opened 17, code-opened 1 of the opened records.
+**Evidence** cited 21 records (case_565, scope_239, outcome-report_1442, outcome-report_1442, outcome-report_1444, outcome-report_1444, ...); model-opened 17, code-opened 1 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 6 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_184 in scope_239 $120; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -2777,7 +2777,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_108 in scope_632 $70; $70 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_579: PASS
-**Evidence** cited 16 records (case_579, scope_1342, outcome-report_5256, outcome-report_5256, outcome-report_5257, outcome-report_5257, ...); model-opened 16, code-opened 7 of the opened records.
+**Evidence** cited 17 records (case_579, scope_1342, outcome-report_5256, outcome-report_5256, outcome-report_5257, outcome-report_5257, ...); model-opened 16, code-opened 7 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_210 in scope_1342 $140; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -2817,7 +2817,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_58 in scope_1351 $135; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_588: PASS
-**Evidence** cited 16 records (case_588, scope_1353, outcome-report_5272, outcome-report_5272, outcome-report_5273, outcome-report_5273, ...); model-opened 16, code-opened 7 of the opened records.
+**Evidence** cited 17 records (case_588, scope_1353, outcome-report_5272, outcome-report_5272, outcome-report_5273, outcome-report_5273, ...); model-opened 16, code-opened 7 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 6 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_219 in scope_1353 $125; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -2852,7 +2852,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_71 in scope_1355 $150; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_596: PASS
-**Evidence** cited 18 records (case_596, scope_162, ad_41, outcome-report_1210, outcome-report_1210, outcome-report_1212, ...); model-opened 18, code-opened 1 of the opened records.
+**Evidence** cited 19 records (case_596, scope_162, ad_41, outcome-report_1210, outcome-report_1210, outcome-report_1212, ...); model-opened 18, code-opened 1 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_41 in scope_162 $160; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -2932,7 +2932,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_135 in scope_1058 $125; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_612: PASS
-**Evidence** cited 18 records (case_612, scope_1371, outcome-report_5228, outcome-report_5228, outcome-report_5229, outcome-report_5229, ...); model-opened 19, code-opened 10 of the opened records.
+**Evidence** cited 19 records (case_612, scope_1371, outcome-report_5228, outcome-report_5228, outcome-report_5229, outcome-report_5229, ...); model-opened 19, code-opened 10 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 7 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_197 in scope_1371 $145; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -2992,7 +2992,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_81 in scope_649 $160; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_627: PASS
-**Evidence** cited 18 records (case_627, scope_1377, outcome-report_5240, outcome-report_5240, outcome-report_5241, outcome-report_5241, ...); model-opened 19, code-opened 10 of the opened records.
+**Evidence** cited 19 records (case_627, scope_1377, outcome-report_5240, outcome-report_5240, outcome-report_5241, outcome-report_5241, ...); model-opened 19, code-opened 10 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_203 in scope_1377 $130; $0 unallocated; verifier: checks 2-5, 9 passed
 
@@ -3027,32 +3027,32 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Decision** ad_139 in scope_654 $130; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_638: PASS
-**Evidence** cited 21 records (case_638, scope_1453, ad_188, outcome-report_5172, outcome-report_5172, outcome-report_5174, ...); model-opened 14, code-opened 4 of the opened records.
+**Evidence** cited 22 records (case_638, scope_1453, ad_188, outcome-report_5172, outcome-report_5172, outcome-report_5174, ...); model-opened 14, code-opened 4 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 4 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_188 in scope_1453 $150; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_639: PASS
-**Evidence** cited 21 records (case_639, scope_1455, ad_188, outcome-report_5180, outcome-report_5180, outcome-report_5182, ...); model-opened 15, code-opened 4 of the opened records.
+**Evidence** cited 22 records (case_639, scope_1455, ad_188, outcome-report_5180, outcome-report_5180, outcome-report_5182, ...); model-opened 15, code-opened 4 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 3 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_188 in scope_1455 $150; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_640: PASS
-**Evidence** cited 14 records (case_640, scope_1458, outcome-report_5188, outcome-report_5188, outcome-report_5190, outcome-report_5190, ...); model-opened 14, code-opened 1 of the opened records.
+**Evidence** cited 15 records (case_640, scope_1458, outcome-report_5188, outcome-report_5188, outcome-report_5190, outcome-report_5190, ...); model-opened 14, code-opened 1 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 5 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_189 in scope_1458 $120; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_641: PASS
-**Evidence** cited 14 records (case_641, scope_1460, outcome-report_5194, outcome-report_5194, outcome-report_5196, outcome-report_5196, ...); model-opened 11, code-opened 4 of the opened records.
+**Evidence** cited 15 records (case_641, scope_1460, outcome-report_5194, outcome-report_5194, outcome-report_5196, outcome-report_5196, ...); model-opened 11, code-opened 4 of the opened records.
 **Reasoning** parse agreed; investigation 7 steps, 4 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_190 in scope_1460 $120; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_642: PASS
-**Evidence** cited 14 records (case_642, scope_1462, outcome-report_5200, outcome-report_5200, outcome-report_5202, outcome-report_5202, ...); model-opened 14, code-opened 1 of the opened records.
+**Evidence** cited 15 records (case_642, scope_1462, outcome-report_5200, outcome-report_5200, outcome-report_5202, outcome-report_5202, ...); model-opened 14, code-opened 1 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 4 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_107 in scope_1462 $140; $0 unallocated; verifier: checks 2-5, 9 passed
 
 ### case_643: PASS
-**Evidence** cited 14 records (case_643, scope_1464, outcome-report_5206, outcome-report_5206, outcome-report_5208, outcome-report_5208, ...); model-opened 14, code-opened 1 of the opened records.
+**Evidence** cited 15 records (case_643, scope_1464, outcome-report_5206, outcome-report_5206, outcome-report_5208, outcome-report_5208, ...); model-opened 14, code-opened 1 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 2 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** no spend; $140 unallocated; verifier: checks 2-5, 9 passed
 
