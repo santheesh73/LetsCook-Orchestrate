@@ -5,9 +5,9 @@ import os
 import re
 
 from . import blocks as B
+from . import flags, investigate, llm, optimality, wording
 from . import metrics as M
 from . import planner as P
-from . import wording
 from .claims import build_claims
 from .comparisons import ANALYZED_ASK, ELEMENTS, PROPOSE_ASK, analyzed, proposed
 from .creative import (
@@ -22,20 +22,18 @@ from .db import DB
 from .evidence import Evidence
 from .menu import solve_menu
 from .ordering import canonicalize
+from .parse import parse_case
 from .renderer import render, test_sentences
-from .scanner import scan
 from .tolerance import parse as parse_tolerance
 from .tolerance import sentence as tolerance_sentence
+from .tools import Tools
 from .types import Row
 from .wording import refine
 
 
-def _contribution(cell) -> float | None:
-    if cell.limit:
-        m = P.CONTRIB_RE.search(cell.limit["reason"])
-        if m:
-            return float(m.group(1))
-    return None
+def _contribution(cell, terms: dict) -> float | None:
+    """Signed per-outcome contribution of the limit in force, as parsed (and cross-checked) into the contract."""
+    return terms.get(cell.limit["limit_id"]) if cell.limit else None
 
 
 def _metric_entry(case, c, st, primary, ok, op, limit) -> dict:
@@ -102,12 +100,15 @@ def _plan_item(c, st, cap, unit, net, objective, op, limit) -> dict:
 
 class Agent:
     def __init__(self, db: DB | None = None):
-        self.db = db or DB()
-        self.ev = Evidence(self.db)
+        self.db = db or DB()  # raw handle kept for the offline evaluators that mutate a copy; decisions read via self.tools only
+        self.tools = Tools(self.db)
+        self.ev = Evidence(self.tools)
 
     def solve(self, case: dict) -> Row:
         try:
+            self.tools.begin(case)  # binds the cutoff and starts this case's opened-records ledger
             row = self._solve(case)
+            row.opened_records = list(self.tools.ledger)
             canonicalize(row)
             return row
         except Exception as exc:  # technical failure, never a business decision
@@ -116,16 +117,40 @@ class Agent:
             row.execution_status, row.decision_status = "failed", "unresolved"
             return row
 
+    def _parse(self, case: dict, all_cells: list) -> dict:
+        """PARSE stage: model-first contract, checked by the scanner and ADAPT (parse.py)."""
+        reasons = {c.limit["limit_id"]: c.limit["reason"] for c in all_cells
+                   if case["objective"] == "net_value" and c.eligible and c.limit and "$" in c.limit["reason"]}
+        with llm.context("parse", case["case_id"]):
+            return parse_case(case, self.tools, reasons)
+
+    def _investigate(self, case: dict, all_cells: list) -> dict:
+        """INVESTIGATE stage: the model opens evidence through tools; a failed loop flags the row and code opens the records."""
+        if not investigate.enabled():
+            return {}
+        try:
+            with llm.context("investigate", case["case_id"]):
+                return investigate.run(case, self.tools, self.ev, all_cells)
+        except Exception as exc:  # noqa: BLE001 - findings are advisory: flag, let code open the records, decide as before
+            flags.add(case["case_id"], "investigate", f"{type(exc).__name__}: {exc}")
+            investigate.guard(self.tools, all_cells)
+            return {"failed": type(exc).__name__}
+
     def _solve(self, case: dict) -> Row:
-        contract = scan(case)
+        all_cells = self.ev.cells(case)  # evidence first: the parse reads the limit reasons in force
+        contract = self._parse(case, all_cells)
         budget = float(case["budget_usd"])
         row = Row(case["case_id"], unallocated_budget_usd=P.num(budget))
+        row.parse = {"status": contract["parse_status"], "readings": contract.get("readings", {}), "asks": contract.get("asks_readings", {})}
+        row.investigation = self._investigate(case, all_cells)
         hard = [c for c in contract["unresolved_clauses"] if c["severity"] == "hard"]
         if contract["allocation"]["mode"] == "menu":
             res = solve_menu(case, self.ev)
             if res is not None:
-                return self._menu_row(case, row, res, budget)
-        cells = [c for c in self.ev.cells(case) if c.eligible]
+                done = self._menu_row(case, row, res, budget)
+                done.evidence_refs = list({(r["source_id"], r["detail"]): r for r in done.evidence_refs + self._context_refs(case)}.values())
+                return done
+        cells = [c for c in all_cells if c.eligible]
         mode = contract["allocation"]["mode"]
         incentive = float(case["incentive_cost_usd"] or 0)
         items, refs, cell_info, block_rows = self._scan_cells(case, contract, cells, row, budget)
@@ -137,6 +162,7 @@ class Agent:
         if tol and not tol["ok"]:  # worst case misses the limit: do not spend
             plan, row.allocations = [], []
             row.unallocated_budget_usd = P.num(budget)
+        refs += self._context_refs(case)
         row.evidence_refs = list({(r["source_id"], r["detail"]): r for r in refs}.values())
         if not hard:
             self._express(case, row, plan, items, cell_info, block_rows, mode, incentive, shared_groups, cond_note, tol)
@@ -153,7 +179,7 @@ class Agent:
         items, refs, cell_info, block_rows = [], [], [], []
         for c in cells:
             st = M.cell_stats(c)
-            unit = per_ad.get(c.ad_id, fixed_value if fixed_value is not None else _contribution(c))
+            unit = per_ad.get(c.ad_id, fixed_value if fixed_value is not None else _contribution(c, contract["limit_terms"]["contribution"]))
             pv, pu, ps = M.primary(objective, st, unit, incentive)
             ok = M.meets(st["rate"], op, limit)
             row.decision_metrics.append(_metric_entry(case, c, st, (pv, pu, ps), ok, op, limit))
@@ -199,6 +225,7 @@ class Agent:
         plan: list[tuple[dict, float]] = []
         shared_groups: list[dict] = []
         if hard:
+            row.optimality = {"checked": False, "reason": "unresolved hard clause: nothing is allocated"}
             row.decision_status = "unresolved"
             row.rationale = ("No allocation: " + hard[0]["span"] + " cannot be evaluated reliably; "
                              "the full budget is left unallocated.")
@@ -206,10 +233,14 @@ class Agent:
             best = P.quoted_block(items, budget, contract["allocation"]["max_bookings"], case["objective"],
                                   incentive, caps)
             plan = [(i, i["price"]) for i in best]
+            row.optimality = {"checked": True, "ok": True, "method": "exhaustive enumeration"}
         else:
             groups = [{"ads": set(c["ads"]), "left": float(c["value"]), "cap": float(c["value"])}
                       for c in contract["constraints"] if c["type"] == "shared_cap"]
             plan = P.greedy(items, dict(caps), budget, groups)
+            row.optimality = optimality.certify(items, plan, caps, [{"ads": g["ads"], "cap": g["cap"]} for g in groups], budget)
+            if not row.optimality["ok"]:
+                flags.add(case["case_id"], "optimality", row.optimality["why"])
             shared_groups = groups
         row.allocations = [{"ad_variant_id": i["ad"], "scope": {"scope_id": i["scope"]},
                             "allocation_usd": P.num(a)} for i, a in plan]
@@ -232,7 +263,7 @@ class Agent:
             cond_ok, cond_note, cond_ad = self._conditional(cond, cells)
             test_ad = cond_ad or test_ad
         if PROPOSE_ASK.search(case["question"]) and cond_ok:
-            self._propose(case, row, refs, test_ad)
+            self._propose(case, row, refs, test_ad, contract.get("test"))
         if COPY_CHANGE_ASK.search(case["question"]) and not PROPOSE_ASK.search(case["question"]) and cand_ads:
             crec, crefs3 = copy_recommendation(self.ev, cand_ads[0], "copy wording", case["question"])
             row.creative_recommendations += crec
@@ -254,7 +285,10 @@ class Agent:
         refs += vrefs
         if os.environ.get("LETSCOOK_WORDING", "1") == "1":
             for c_ in row.creative_recommendations:
-                c_["reason"] = reword_reason(c_.get("reason"))
+                c_["reason"] = reword_reason(c_.get("reason"), self.tools.opened_ids())
+            for cm in row.comparisons:
+                if cm.get("status") == "analyzed" and cm.get("finding"):
+                    cm["finding"] = wording.refine_text(cm["finding"], self.tools.opened_ids())
         return cond_note
 
     @staticmethod
@@ -270,9 +304,9 @@ class Agent:
                f"its settled count is {sum(counts)}, not zero")
         return False, f"No follow-up test is recommended for {cond['ad']}: {why}.", None
 
-    def _propose(self, case, row, refs, test_ad):
-        ad_rows = self.ev.db.q("SELECT * FROM ads WHERE ad_id=?", test_ad) if test_ad else []
-        prop = proposed(case, test_ad, row.allocations, float(case["budget_usd"]), ad_rows[0] if ad_rows else None)
+    def _propose(self, case, row, refs, test_ad, terms=None):
+        ad_rows = [a for a in [self.tools.ad(test_ad)] if a]
+        prop = proposed(case, test_ad, row.allocations, float(case["budget_usd"]), ad_rows[0] if ad_rows else None, terms)
         row.comparisons.append(prop)
         generic = not any(re.search(rx_, case["question"], re.I) for rx_, _ in ELEMENTS)
         if generic and ad_rows and ad_rows[0].get("media_path") and prop["varied"][0] in ("opening shot", "image"):
@@ -315,14 +349,26 @@ class Agent:
             must_n = [a["allocation_usd"] for a in row.allocations] + [c["pv"] for c in fcells if c["pv"] is not None] \
                 + ([float(row.unallocated_budget_usd)] if float(row.unallocated_budget_usd) > 0 and row.allocations else [])
             must_t = re.findall(r"\bad_\d+\b", row.rationale) + [names.get(a["scope"]["scope_id"], "") for a in row.allocations]
-            row.rationale = wording.refine_rationale(row.rationale, must_n, sorted({t for t in must_t if t}))
+            row.rationale = wording.refine_rationale(row.rationale, must_n, sorted({t for t in must_t if t}), opened=self.tools.opened_ids())
             row.rationale = " ".join([row.rationale] + test_sentences(row))  # test sentences stay code-rendered
         if not plan:
             row.decision_reason = "no_feasible_allocation:objective" if items else "no_feasible_allocation:gates"
 
+    def _context_refs(self, case: dict) -> list[dict]:
+        """Cite the request itself and every eligible scope (the markets, audiences and channels the decision checked)."""
+        refs = [{"source_id": case["case_id"], "detail":
+                 f"{case['objective'].replace('_', ' ')} request: ${P.num(float(case['budget_usd']))} budget, evidence cutoff "
+                 f"{case['as_of']}, {case['secondary_metric'].replace('_', ' ')} {case['secondary_operator']} {case['secondary_limit_pct']}%."}]
+        for sc in self.tools.scopes(case["case_id"]):
+            if sc["eligible"] == 1:
+                cap = "no cap recorded" if sc["max_spend_usd"] is None else f"Spend cap ${P.num(sc['max_spend_usd'])}"
+                refs.append({"source_id": sc["scope_id"], "detail":
+                             f"Eligible placement in {sc.get('region') or sc.get('country')}. {cap}."})
+        return refs
+
     def _names(self, case) -> dict:
         return {s['scope_id']: (s.get('region') or s.get('country') or s['scope_id'])
-                for s in self.db.q('SELECT scope_id, region, country FROM case_scopes WHERE case_id=? ORDER BY scope_id', case['case_id'])}
+                for s in self.tools.scopes(case['case_id'])}
 
     @staticmethod
     def _extra_sentences(row) -> list[str]:
@@ -346,6 +392,7 @@ class Agent:
     @staticmethod
     def _menu_row(case, row, res, budget) -> Row:
         best, allocs, metrics, refs, orders = res
+        row.optimality = {"checked": True, "ok": True, "method": "exhaustive enumeration"}
         row.allocations = [{"ad_variant_id": a, "scope": {"scope_id": s}, "allocation_usd": P.num(v)}
                            for (a, s), v in sorted(allocs.items())]
         row.unallocated_budget_usd = P.num(budget - sum(allocs.values()))
@@ -367,12 +414,12 @@ class Agent:
                 f"available by {case['as_of']}; ${row.unallocated_budget_usd} is left unallocated.")
 
 
-def reword_reason(reason: str | None) -> str | None:
+def reword_reason(reason: str | None, opened: set[str] | None = None) -> str | None:
     """LLM rewords only the statistics sentence; the digest-quoted sentence stays verbatim (the verifier checks it)."""
     if not reason:
         return reason
     for marker in (" The frame at ", " It shows ", " What the shot"):
         i = reason.find(marker)
         if i > 0:
-            return refine(reason[:i]) + reason[i:]
+            return refine(reason[:i], opened) + reason[i:]
     return reason

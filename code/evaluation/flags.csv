@@ -1,0 +1,4 @@
+case_id,stage,reason
+case_237,investigate,loop cap of 8 steps reached without finishing
+case_557,investigate,loop cap of 8 steps reached without finishing
+case_595,investigate,loop cap of 8 steps reached without finishing

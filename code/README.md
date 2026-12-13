@@ -1,7 +1,19 @@
 # Let's Cook: "Are the Campaigns Working?" (HackerRank Orchestrate, December 2026)
 
-For each request, recommend which ad variants to fund, in which scope, and how much, using only evidence available
-by `as_of`. Code decides every number; no model is needed to reproduce `output.csv`.
+For each of 500 requests, recommend which ad variants to fund, in which scope, and how much, using only evidence available by `as_of`.
+**The model investigates, code proves**: a model reads each request, opens evidence through registered tools and words the answer;
+code computes every number, applies every gate, plans the money and checks everything the model says.
+
+| Stage | File | Who decides |
+|---|---|---|
+| PARSE | `parse.py` (+ `adapter.py`, `scanner.py` as independent checkers) | model reads the request into a contract; scanner and templates re-read it; a disagreement goes to one resolve call that must quote the request |
+| LOAD | `tools.py`, `media.py` | code: the only door to data; cutoff inside every loader; opened-records ledger; corrupt media to `evaluation/unread.csv` |
+| INVESTIGATE | `investigate.py` | model opens evidence (cap 8 steps); code drops findings that cite unopened ids, downgrades unsafe pooling and peer verdicts, and opens anything the decision needs but the model skipped |
+| DECIDE | `evidence.py`, `metrics.py`, `planner.py`, `menu.py`, `optimality.py` | code only; an optimality certificate runs on every row |
+| WRITE | `wording.py`, `claims.py`, `renderer.py` | model rewords code-rendered text; code checks numbers, quotes, statuses and record ids; one retry, then the code text is kept and the row flagged |
+| CHECK | `writer.py` (run time), `evaluation/` (offline) | code: refuses to write a bad run |
+
+The model/code boundary: a model never produces a number that reaches `output.csv`. Findings never move an allocation (`docs/EXCEPTIONS.md` EX-4).
 
 ## Setup
 
@@ -9,7 +21,9 @@ by `as_of`. Code decides every number; no model is needed to reproduce `output.c
 python3 -m pip install -r requirements.txt      # jsonschema, pytest, ruff, pillow; openai only if you enable it
 ```
 
-Python 3.11+. `ffmpeg` and an OpenAI key are needed only to rebuild vision digests; reproducing `output.csv` needs neither.
+Python 3.11+. Environment variable names (values are never stored in the repo): `OPENAI_API_KEY` (required by `main.py`; the run stops before row 1 without it),
+`OPENAI_MODEL_TEXT` (gpt-6.1-sol), `OPENAI_MODEL_VISION_JUDGE` (gpt-6.2-sol), `PRICE_IN_PER_M`, `PRICE_OUT_PER_M`, `LLM_BUDGET_USD` (default 30), `COST_GUARD_USD` (default 60),
+`PARSE_CONFLICT_POLICY` (`model_resolve` default or `template_wins`), `LETSCOOK_CACHE_DIR`, `DATASET_ROOT`. `ffmpeg` is needed only to build vision digests for new media.
 
 ## Reproduce `output.csv` (one command)
 
@@ -17,11 +31,16 @@ Run from this solution folder (the unzipped `code.zip`, or `code/` in the reposi
 must sit next to the solution folder, or set `DATASET_ROOT` to the folder that contains `dataset/`:
 
 ```bash
-python3 main.py                     # writes output.csv next to dataset/ (500 rows); --sample runs the 37 worked requests
+OPENAI_API_KEY=<your key> python3 main.py       # writes output.csv next to dataset/ (500 rows); --sample runs the 37 worked requests
 ```
 
+With the shipped `cache/` every model call is a cache hit, so the command makes no paid call and gives a byte-identical `output.csv`; any key value works for a pure replay.
+Flags: `--input --cases --limit --no-cache --shuffle --workers N --offline` (`--offline` is for tests: it replays the cache, never writes the root `output.csv`).
+Exit codes: 0 ok, 1 a row failed, 2 refused (missing key, or `--offline` aimed at the root output), 3 cost guard, 4 the run failed its own validation and nothing was written.
+
 Inside the repository checkout the same command is `python3 code/main.py`. Inputs in `dataset/` are never modified.
-Scored traces (one JSON line per case) go to `traces/scored.jsonl`.
+Scored traces (one JSON line per case: parse readings, investigation findings, optimality result, opened-records ledger) go to `traces/scored.jsonl`;
+`evaluation/flags.csv` lists rows where a model call failed or a cap was hit, with the reason; `evaluation/unread.csv` lists unreadable media.
 
 ## Run the evaluator
 
@@ -30,7 +49,8 @@ python3 evaluation/main.py                            # one verdict per case_id 
 python3 evaluation/metamorphic.py                     # evidence mutation invariants -> evaluation/metamorphic.md
 python3 evaluation/mutants.py                         # verifier detection calibration -> evaluation/mutants.md
 python3 tools/compare_samples.py output_sample.csv    # after `main.py --sample`: field diff vs worked plans
-python3 -m pytest tests                               # unit + golden tests
+python3 evaluation/gate.py                            # R3 gate lines from the run's own artifacts
+python3 -m pytest tests                               # unit, golden and adversarial tests
 ```
 
 ## How it works
@@ -75,13 +95,15 @@ measures the gap to the worked plans (`evaluation/richness_gap_before.md` and `_
 
 ## Nondeterminism, cost and reproducibility
 
-`python3 main.py` is deterministic. Models never produce a number: they only (1) described the media once into
-`letscook/digests.json` and (2) reword the statistics sentence of creative reasons, and every rewording passes binding
-checks (no new numbers, IDs and quotes kept, no causal words, no status upgrade) or falls back to the code template.
+Models never produce a number. They read requests (parse), choose which evidence to open (investigate), describe media once into
+`letscook/digests.json`, and reword code-rendered text (write); every rewording passes binding checks (no new numbers, record ids
+must come from the claim ledger or the opened-records ledger, quotes kept, no causal words, no status upgrade) or falls back to the code text.
+Data never enters a system prompt, and the parse prompt delimits the request as untrusted `<request>` data; the investigate and write prompts do not yet delimit tool results and drafts (EX-7), and `tests/adversarial/` pins that.
 The models used (`OPENAI_MODEL_TEXT` = gpt-6.1-sol, `OPENAI_MODEL_VISION_JUDGE` = gpt-6.2-sol) reject temperature 0,
 so exact replay comes from the content-addressed cache in `cache/` (shipped in `code.zip`): with the cache present a
 run makes zero paid calls and, with or without a key, gives a byte-identical `output.csv`. Every call is logged to
-`traces/llm_usage.jsonl`; `evaluation/usage_report.md` totals them (about $2.1 for the whole project at the confirmed standard rates of $2.00 in / $10.00 out per 1M tokens). A hard cap (`LLM_BUDGET_USD`, default $30) stops further calls.
+`traces/llm_usage.jsonl`; `evaluation/usage_report.md` totals them per stage at the confirmed standard rates of $2.00 in / $10.00 out per 1M tokens.
+A hard cap (`LLM_BUDGET_USD`) stops further calls and `COST_GUARD_USD` stops a run whose projected cost passes it.
 Copy `config.example.env` to `.env` for local settings; never commit keys.
 
 The AI judge (`evaluation/judge.py`, `ai_eval.md`) is decomposed: one yes/no check per call with the facts supplied
@@ -115,4 +137,5 @@ never call or pay for a model.
 
 ## Known limits
 
-See `SOLUTION.md` ("Deviations and open decisions").
+See `docs/EXCEPTIONS.md` (EX-1 to EX-7: asks read but not choosing outputs, ADAPT covers three facets, findings advisory, case_570 placement note,
+3 rows hit the step cap, prompts do not yet delimit tool results) and `SOLUTION.md` ("Deviations and open decisions").

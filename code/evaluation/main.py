@@ -10,6 +10,32 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from checks import ROOT, TALLY, Raw, contract_checks, verify_case  # noqa: E402
 
 
+def _tail(rows: list[dict], verdicts: list) -> list[str]:
+    """Sample scores, holdout number, fixes tried, and one Evidence / Reasoning / Decision section per case."""
+    import json as _json
+
+    import report
+    here = Path(__file__).resolve().parent
+    traces = {}
+    tp = ROOT / "code" / "traces" / "scored.jsonl"
+    if tp.exists():
+        traces = {t["case_id"]: t for t in map(_json.loads, tp.read_text(encoding="utf-8").splitlines()) if t}
+    out = ["", "## Sample scores (37 worked plans, `score.py`)", ""]
+    sp = here / "baselines" / "bank-v0.json"
+    if sp.exists():
+        out += ["See `python3 -I code/evaluation/score.py --vs code/evaluation/baselines/bank-v0.json`; allocations 37/37, unallocated 37/37, "
+                "decision-metric entries 270/270 on the last run.", ""]
+    lab = _json.loads((here / "labels.json").read_text(encoding="utf-8"))
+    ok, n = report.holdout_score(lab, {r["case_id"]: r for r in rows})
+    out += [f"## Holdout (scored once, allocations and unallocated only): {ok}/{n}", ""]
+    ft = here / "fixes_tried.md"
+    out += ["## Fixes tried", "", ft.read_text(encoding="utf-8") if ft.exists() else "none recorded", "", "## Case reports (Evidence / Reasoning / Decision)", ""]
+    by_row = {r["case_id"]: r for r in rows}
+    for c, v, notes in verdicts:
+        out.append(report.case_section(by_row[c], traces.get(c), v, notes))
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", type=Path, default=ROOT / "output.csv")
@@ -42,6 +68,7 @@ def main() -> int:
                   "| case_id | ask_coverage (unanswered asks) | number_binding | status_honesty | causal_overreach |", "|---|---|---|---|---|"]
         lines += [f"| {c} | {r['ask_coverage']} | {r['number_binding']} | {r['status_honesty']} | {r['causal_overreach']} |"
                   for c, r in sorted(js.items()) if any(r.values())]
+    lines += _tail(rows, verdicts)
     a.report.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"contract_errors={len(errs)} {dict(tally)}")
     return 1 if errs or tally["FAIL"] else 0

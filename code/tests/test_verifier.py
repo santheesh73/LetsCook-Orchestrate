@@ -18,3 +18,29 @@ def test_verifier_catches_overspend():
     bad = dict(rec, unallocated_budget_usd="-5")
     verdict, reasons = verify_case(raw, case, bad)
     assert verdict == "FAIL" and "budget identity broken" in reasons
+
+
+def _ref_case():
+    with open(ROOT / "dataset" / "sample_marketing_requests.csv", encoding="utf-8", newline="") as f:
+        case = next(csv.DictReader(f))
+    with open(ROOT / "dataset" / "sample_output.csv", encoding="utf-8", newline="") as f:
+        rec = next(r for r in csv.DictReader(f) if r["case_id"] == case["case_id"])
+    return Raw(), case, rec
+
+
+def test_verifier_accepts_request_and_own_scope_citations_and_rejects_foreign_ones():
+    import json
+
+    from checks import _check_citations
+    raw, case, rec = _ref_case()
+    own = raw.q("case_scopes", "SELECT scope_id FROM case_scopes WHERE case_id=? AND eligible=1 ORDER BY scope_id", case["case_id"])[0]["scope_id"]
+    other = raw.q("case_scopes", "SELECT scope_id FROM case_scopes WHERE case_id<>? ORDER BY scope_id", case["case_id"])[0]["scope_id"]
+    ok = dict(rec, evidence_refs_json=json.dumps([{"source_id": case["case_id"], "detail": "x"}, {"source_id": own, "detail": "x"}]))
+    fails, notes = [], []
+    _check_citations(raw, ok, case["as_of"], fails, notes)
+    assert not fails and not notes
+    for sid in (other, "case_99999"):
+        bad = dict(rec, evidence_refs_json=json.dumps([{"source_id": sid, "detail": "x"}]))
+        fails = []
+        _check_citations(raw, bad, case["as_of"], fails, [])
+        assert fails, sid

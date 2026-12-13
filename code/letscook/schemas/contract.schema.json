@@ -1,147 +1,152 @@
 {
- "$schema": "https://json-schema.org/draft/2020-12/schema",
- "type": "object",
- "required": [
-  "parse_status",
-  "unresolved_clauses",
-  "objective",
-  "allocation",
-  "constraints"
- ],
- "properties": {
-  "parse_status": {
-   "enum": [
-    "complete",
-    "partial",
-    "fallback"
-   ]
-  },
-  "unresolved_clauses": {
-   "type": "array",
-   "items": {
-    "type": "object",
-    "required": [
-     "span",
-     "severity"
-    ],
-    "properties": {
-     "span": {
-      "type": "string"
-     },
-     "severity": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "parse_status",
+    "unresolved_clauses",
+    "objective",
+    "allocation",
+    "constraints"
+  ],
+  "properties": {
+    "parse_status": {
       "enum": [
-       "hard",
-       "optional"
+        "complete",
+        "partial",
+        "fallback",
+        "agreed",
+        "resolved",
+        "unresolved",
+        "model_only"
       ]
-     }
-    }
-   }
-  },
-  "objective": {
-   "enum": [
-    "cost_per_outcome",
-    "net_value",
-    "max_confirmed_outcomes"
-   ]
-  },
-  "allocation": {
-   "type": "object",
-   "required": [
-    "mode"
-   ],
-   "properties": {
-    "mode": {
-     "enum": [
-      "greedy",
-      "net_value",
-      "volume",
-      "quoted_block",
-      "menu"
-     ]
     },
-    "max_bookings": {
-     "type": [
-      "integer",
-      "null"
-     ]
+    "unresolved_clauses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "span",
+          "severity"
+        ],
+        "properties": {
+          "span": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "hard",
+              "optional"
+            ]
+          }
+        }
+      }
     },
-    "allow_partial": {
-     "type": "boolean"
-    }
-   }
-  },
-  "options": {
-   "type": "array"
-  },
-  "exclusions": {
-   "type": "array"
-  },
-  "max_uses_per_option": {
-   "type": [
-    "integer",
-    "null"
-   ]
-  },
-  "constraints": {
-   "type": "array",
-   "items": {
-    "type": "object",
-    "required": [
-     "type",
-     "operator",
-     "value",
-     "scope",
-     "span",
-     "source_type"
-    ],
-    "properties": {
-     "type": {
-      "type": "string"
-     },
-     "operator": {
-      "type": "string"
-     },
-     "value": {},
-     "scope": {
+    "objective": {
       "enum": [
-       "candidate",
-       "market",
-       "portfolio"
+        "cost_per_outcome",
+        "net_value",
+        "max_confirmed_outcomes"
       ]
-     },
-     "applies_when": {
+    },
+    "allocation": {
+      "type": "object",
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "greedy",
+            "net_value",
+            "volume",
+            "quoted_block",
+            "menu"
+          ]
+        },
+        "max_bookings": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "allow_partial": {
+          "type": "boolean"
+        }
+      }
+    },
+    "options": {
+      "type": "array"
+    },
+    "exclusions": {
+      "type": "array"
+    },
+    "max_uses_per_option": {
       "type": [
-       "string",
-       "null"
+        "integer",
+        "null"
       ]
-     },
-     "span": {
-      "type": "string"
-     },
-     "source_type": {
-      "enum": [
-       "template",
-       "compiler",
-       "scanner"
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "operator",
+          "value",
+          "scope",
+          "span",
+          "source_type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "operator": {
+            "type": "string"
+          },
+          "value": {},
+          "scope": {
+            "enum": [
+              "candidate",
+              "market",
+              "portfolio"
+            ]
+          },
+          "applies_when": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "span": {
+            "type": "string"
+          },
+          "source_type": {
+            "enum": [
+              "template",
+              "compiler",
+              "scanner",
+              "model"
+            ]
+          }
+        }
+      }
+    },
+    "financial_terms": {
+      "type": "object"
+    },
+    "test": {
+      "type": [
+        "object",
+        "null"
       ]
-     }
+    },
+    "asks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     }
-   }
-  },
-  "financial_terms": {
-   "type": "object"
-  },
-  "test": {
-   "type": [
-    "object",
-    "null"
-   ]
-  },
-  "asks": {
-   "type": "array",
-   "items": {
-    "type": "string"
-   }
   }
- }
 }

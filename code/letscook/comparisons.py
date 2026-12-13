@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 
 from . import calculators as C
-from . import digests
+from . import media
 from . import metrics as M
 from .evidence import Evidence
 from .planner import num
@@ -48,10 +48,7 @@ DEFAULT_FIXED = ["audience", "placement", "offer", "CTA", "spend per arm"]
 
 
 def ab_tests_for(ev: Evidence, case: dict) -> dict[str, list[dict]]:
-    rows = ev.db.q(
-        "SELECT a.* FROM ab_tests a JOIN delivery_report d ON d.delivery_id=a.delivery_id "
-        "JOIN case_scopes s ON s.scope_id=d.scope_id WHERE s.case_id=? AND a.reported_on<=? "
-        "ORDER BY a.comparison_id, a.arm_id", case["case_id"], case["as_of"])
+    rows = ev.tools.ab_tests(case["case_id"], case["as_of"])
     out: dict[str, list[dict]] = {}
     for r in rows:
         out.setdefault(r["comparison_id"], []).append(r)
@@ -62,7 +59,10 @@ def _arm_stats(ev: Evidence, case: dict, rows: list[dict]):
     spend = 0.0
     outs, num_, den, pending, refs = 0, 0, 0, [], []
     for r in rows:
-        d = ev.db.q("SELECT * FROM delivery_report WHERE delivery_id=? ORDER BY delivery_id", r["delivery_id"])[0]
+        d = ev.tools.delivery(r["delivery_id"])
+        if d is None:  # not visible by the cutoff: pending, never zero
+            pending += [f"outcomes for {r['delivery_id']}", f"{case['secondary_metric']} for {r['delivery_id']}"]
+            continue
         cnt, osrc, ost, _ = ev.resolve_outcome(d["delivery_id"], case["success_event"], case["as_of"])
         n, de, ssrc, sst = ev.resolve_secondary(d["delivery_id"], case["secondary_metric"], case["as_of"])
         spend += d["spend_usd"]
@@ -102,9 +102,10 @@ def _lang_info(ev: Evidence, arms: dict[str, list[dict]]) -> dict | None:
     """Catalog copy script per arm and the audience language setting of its scope."""
     info = {}
     for arm, rs in arms.items():
-        d = ev.db.q("SELECT d.ad_id, s.language FROM delivery_report d JOIN case_scopes s ON s.scope_id=d.scope_id "
-                    "WHERE d.delivery_id=?", rs[0]["delivery_id"])[0]
-        copy = (ev.db.q("SELECT ad_copy FROM ads WHERE ad_id=?", d["ad_id"]) or [{"ad_copy": ""}])[0]["ad_copy"]
+        d = ev.tools.delivery_language(rs[0]["delivery_id"])
+        if d is None:
+            continue
+        copy = (ev.tools.ad(d["ad_id"]) or {"ad_copy": ""})["ad_copy"]
         info[arm] = {"script": script_of(copy), "scope_lang": d["language"] or ""}
     if len({v["script"] for v in info.values()}) < 2:
         return None
@@ -198,17 +199,18 @@ def ad_element(ad: dict | None) -> tuple[str, str]:
     Labels use the worked proposals' vocabulary (opening shot, image, copy wording). Falls back to ("creative element", "")."""
     path = (ad or {}).get("media_path") or ""
     if path.endswith(".mp4"):
-        seen = digests.frame_detail(path, 0)
+        seen = media.frame_detail(path, 0)
         return "opening shot", (_clip(seen.split(". ")[0], 80) if seen else "")
     if path.endswith(".jpg"):
-        d = digests.load().get(path) or {}
+        d = media.load().get(path) or {}
         return "image", (_clip(d["objects"][0], 70) if d.get("objects") else "")
     if (ad or {}).get("ad_copy"):
         return "copy wording", _clip(ad["ad_copy"].split(". ")[0], 80)
     return "creative element", ""
 
 
-def proposed(case: dict, base_ad: str | None, allocations: list[dict], budget: float, ad_row: dict | None = None) -> dict:
+def proposed(case: dict, base_ad: str | None, allocations: list[dict], budget: float, ad_row: dict | None = None,
+             terms: dict | None = None) -> dict:
     q = case["question"]
     element = next((name for rx, name in ELEMENTS if re.search(rx, q, re.I)), None)
     seen = ""
@@ -224,7 +226,7 @@ def proposed(case: dict, base_ad: str | None, allocations: list[dict], budget: f
            "varied": [element], "held_fixed": [x for x in DEFAULT_FIXED if element.split()[0] not in x.lower()],
            "decision_rule": (f"Switch if {goal} and {sec} stays {word} {num(float(case['secondary_limit_pct']))}% "
                              f"after both arms settle; otherwise keep the current version.")}
-    price, fee = price_terms(q)
+    price, fee = (terms["price_per_arm"], terms["fee"]) if terms else price_terms(q)  # terms come from the parsed contract
     if price is not None:
         cost = C.test_cost(price, 2, fee)
         avail = C.available_for_test(budget, [a["allocation_usd"] for a in allocations])
