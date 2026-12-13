@@ -123,6 +123,12 @@ def test_case_75_fails_closed_when_no_art_is_verified_to_show_the_breakdown(agen
     assert r.allocations == [] and float(r.unallocated_budget_usd) == 130 and "no candidate creative fits" in r.rationale
 
 
+def test_case_513_no_spend_does_not_claim_that_no_ad_passed(agent):  # REQ-PF1: one ad fails the limit, the other the placement fit
+    r = agent.solve(case("case_513"))
+    assert r.allocations == [] and "No ad passed the eligibility" not in r.rationale
+    assert "does not fit the placement requirement" in r.rationale and "ad_101 fits the placement requirement" in r.rationale
+
+
 def test_golden_case_452_the_parbhani_storefront_ad_fits_in_its_own_scope(agent):  # REQ-D24
     # ad_72 (copy names Parbhani; digest shows a red storefront and a Parbhani address) passes the gates in scope_1297; ad_71 names Nashik.
     r = agent.solve(case("case_452"))
