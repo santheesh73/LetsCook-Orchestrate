@@ -33,3 +33,16 @@ The worked plans still win almost every pairing. The judge's stated reasons clus
 | causal_overreach | 0 | 0.00 |
 
 These are notes only; advisory checks can be wrong. Deterministic verifier verdicts stay primary.
+
+## Judge run on all 500 scored rows (2026-12-13, `judge.py scored 500`, model `gpt-6.2-sol`, ~$1.9)
+
+Raw: 472 of 500 rows (94.4%) clean on all four checks. Flagged: ask_coverage 15 rows, number_binding 8, status_honesty 6, causal_overreach 0 (27 distinct rows). All 27 were read by hand against the question, the row and the records:
+
+| check | flagged | real | false alarm, and why |
+|---|---|---|---|
+| ask_coverage | 15 | 1 (case_570: the wording change is a placeholder) | 10 rows: the scanner turns "Recommend a follow-up test for ad_X **only if** the settled count is zero" into a test ask; the rows correctly recommend none because the count is pending. 2 block rows (247, 470) state every block value. 642 states the worst-case rate and the tolerance. 71 says nothing is booked. |
+| number_binding | 8 | 0 | The judge's ledger has no reservation block prices ($125, $150, $160 are block prices stated in the question). |
+| status_honesty | 6 | 0 | 281 and 482 call a final settled count of zero "settled" (the report is final, count 0); 293 and 442 label menu counts as projections; 101 and 642 contradict nothing in the ledger. |
+| causal_overreach | 0 | 0 | trusted check, no finding |
+
+After adjudication, 499 of 500 rows are free of judge-detected defects. The judge's precision on this run is low (1 real of 28 flagged), as the calibration already warned for the advisory checks. Real gap found: 9 creative recommendations carry the placeholder "Test one rewritten version of this line" instead of a concrete wording (1 of them answers an explicit "suggest one wording change").
