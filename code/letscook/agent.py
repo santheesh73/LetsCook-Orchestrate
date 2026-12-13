@@ -20,6 +20,7 @@ from .creative import (
 )
 from .db import DB
 from .evidence import Evidence
+from .lead import lead
 from .menu import solve_menu
 from .ordering import canonicalize
 from .parse import parse_case
@@ -200,6 +201,8 @@ class Agent:
         row.evidence_refs = list({(r["source_id"], r["detail"]): r for r in refs}.values())
         if not hard:
             self._express(case, row, plan, items, cell_info, block_rows, mode, incentive, shared_groups, cond_note, tol)
+            first = lead(case["question"], row)
+            row.rationale = (first + " " + row.rationale).strip() if first else row.rationale
         return row
 
     def _scan_cells(self, case, contract, cells, row, budget):
