@@ -26,9 +26,17 @@
    "fails": {}
   },
   "case_06": {
-   "verdict": "PASS",
+   "verdict": "FAIL",
    "asks": 1,
-   "fails": {}
+   "fails": {
+    "number_binding": [
+     "$86",
+     "$2.84",
+     "$54",
+     "19",
+     "20%"
+    ]
+   }
   },
   "case_07": {
    "verdict": "PASS",
@@ -36,9 +44,17 @@
    "fails": {}
   },
   "case_08": {
-   "verdict": "PASS",
+   "verdict": "FAIL",
    "asks": 1,
-   "fails": {}
+   "fails": {
+    "number_binding": [
+     "$82",
+     "$3.40",
+     "$51",
+     "15",
+     "$6.42"
+    ]
+   }
   },
   "case_09": {
    "verdict": "PASS",
@@ -178,7 +194,7 @@
       "family": "decision",
       "ask": "Say what to fund or book, where, and for how much.",
       "answered": false,
-      "quote": "Nothing is booked."
+      "quote": "Nothing is booked. ad_13 in Seattle is not bookable; no approved spend cap or limit is on record at the cutoff."
      }
     ]
    }
@@ -383,18 +399,9 @@
    "fails": {}
   },
   "case_71": {
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "asks": 2,
-   "fails": {
-    "ask_coverage": [
-     {
-      "family": "decision",
-      "ask": "Say what to fund or book, where, and for how much.",
-      "answered": false,
-      "quote": "Nothing is booked; $150 stays unallocated."
-     }
-    ]
-   }
+   "fails": {}
   },
   "case_72": {
    "verdict": "PASS",
@@ -507,11 +514,9 @@
    "fails": {}
   },
   "case_101": {
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "asks": 1,
-   "fails": {
-    "status_honesty": 1
-   }
+   "fails": {}
   },
   "case_102": {
    "verdict": "PASS",
@@ -983,9 +988,13 @@
    "fails": {}
   },
   "case_219": {
-   "verdict": "PASS",
+   "verdict": "FAIL",
    "asks": 2,
-   "fails": {}
+   "fails": {
+    "number_binding": [
+     "$880.16 (arm_02 spend)"
+    ]
+   }
   },
   "case_221": {
    "verdict": "PASS",
@@ -1102,9 +1111,18 @@
    }
   },
   "case_246": {
-   "verdict": "PASS",
+   "verdict": "FAIL",
    "asks": 2,
-   "fails": {}
+   "fails": {
+    "ask_coverage": [
+     {
+      "family": "decision",
+      "ask": "Say what to fund or book, where, and for how much.",
+      "answered": false,
+      "quote": "Nothing is booked; $125 stays unallocated. No ad is bookable: each failed a check or does not fit the placement requirement."
+     }
+    ]
+   }
   },
   "case_247": {
    "verdict": "FAIL",
@@ -2820,9 +2838,18 @@
    }
   },
   "case_643": {
-   "verdict": "PASS",
+   "verdict": "FAIL",
    "asks": 2,
-   "fails": {}
+   "fails": {
+    "ask_coverage": [
+     {
+      "family": "worst_case",
+      "ask": "State the worst-case failure count and whether the cohort can still pass the limit.",
+      "answered": false,
+      "quote": "Best-case rate is 1% and worst-case rate is 3% of 100, which misses the 2% limit"
+     }
+    ]
+   }
   }
  }
 }

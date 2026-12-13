@@ -34,3 +34,10 @@ def test_specific_no_booking_sentence_is_not_repeated_by_the_runner_up_sentence(
     row = SimpleNamespace(allocations=[], unallocated_budget_usd=50, comparisons=[], creative_recommendations=[])
     text = renderer.render(CASE, row, [], cells, {}, with_tests=False)
     assert text.count("7%") == 1
+
+
+def test_comparison_lead_quotes_the_finding_once():
+    from letscook.lead import comparison_lead
+    comps = [{"status": "analyzed", "comparison_id": "ab-test_9", "finding": "arm_01 shows $10 spend; arm_02 shows $10 spend. Evidence level: descriptive."}]
+    s = comparison_lead("What did the completed test show?", comps)
+    assert "shows arm_01" not in s and s.count("arm_01") == 1 and "descriptive" in s

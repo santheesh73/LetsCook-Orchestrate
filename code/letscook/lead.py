@@ -34,7 +34,7 @@ def comparison_lead(question: str, comps: list[dict]) -> str:
         return ""
     m = re.search(r"Evidence level: ([^.]+)\.", c["finding"])
     arms = c["finding"].split(". Evidence level")[0]
-    return f"Direct answer: completed test {c['comparison_id']} shows {arms}" + (f" (evidence level: {m.group(1)})." if m else ".")
+    return f"Direct answer: completed test {c['comparison_id']} found that {arms}" + (f" (evidence level: {m.group(1)})." if m else ".")
 
 
 def lead(question: str, row) -> str:

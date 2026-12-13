@@ -1,36 +1,38 @@
 # AI eval, full run (judge model gpt-6.2-sol; raw verdicts before human adjudication)
 
-## samples: 34 PASS / 3 FAIL of 37 rows
+## samples: 32 PASS / 5 FAIL of 37 rows
 
 | check | rows flagged |
 |---|---|
 | ask_coverage | 1 |
-| number_binding | 2 |
+| number_binding | 4 |
 | status_honesty | 0 |
 | causal_overreach | 0 |
 
 Flagged rows:
 
+- case_06 · number_binding: "$86"; "$2.84"; "$54"; "19"; "20%"
+- case_08 · number_binding: "$82"; "$3.40"; "$51"; "15"; "$6.42"
 - case_15 · number_binding: "19.23%"
 - case_34 · ask_coverage: [decision] Say what to fund or book, where, and for how much.
 - case_636 · number_binding: "$50"
 
-## scored: 486 PASS / 14 FAIL of 500 rows
+## scored: 485 PASS / 15 FAIL of 500 rows
 
 | check | rows flagged |
 |---|---|
-| ask_coverage | 5 |
-| number_binding | 6 |
-| status_honesty | 4 |
+| ask_coverage | 6 |
+| number_binding | 7 |
+| status_honesty | 3 |
 | causal_overreach | 0 |
 
 Flagged rows:
 
 - case_59 · number_binding: "$135 (ad_102 block)"
-- case_71 · ask_coverage: [decision] Say what to fund or book, where, and for how much.
-- case_101 · status_honesty: flag raised
 - case_182 · number_binding: "$60"
+- case_219 · number_binding: "$880.16 (arm_02 spend)"
 - case_245 · number_binding: "$150"
+- case_246 · ask_coverage: [decision] Say what to fund or book, where, and for how much.
 - case_247 · ask_coverage: [block_values] State each complete block's projected outcomes and value, and which block wins.
 - case_293 · status_honesty: flag raised
 - case_343 · number_binding: "$160"
@@ -41,23 +43,16 @@ Flagged rows:
 - case_638 · ask_coverage: [decision] Say what to fund or book, where, and for how much.
 - case_642 · ask_coverage: [worst_case] State the worst-case failure count and whether the cohort can still pass the limit.
 - case_642 · status_honesty: flag raised
+- case_643 · ask_coverage: [worst_case] State the worst-case failure count and whether the cohort can still pass the limit.
 
 ## Pairwise vs worked plans (37 samples): ours 3, worked 32, tie 2
 
-## Human adjudication of every flagged row (read against the request and the records)
+## Human adjudication (final round, run before the last lead-wording fix)
 
-| row | check | verdict | why |
-|---|---|---|---|
-| sample case_15 | number_binding "19.23%" | false alarm | ad_64's eligibility rejection rate; the judge's ledger lists only primary and secondary values |
-| sample case_34 | ask_coverage (decision) | **real, partial** | nothing is booked (matches the worked plan), but the rationale gives a generic reason ("no ad passed the checks") instead of the request's own reason, and omits the per-100 CTA numbers and timestamp the worked plan states |
-| sample case_636 | number_binding "$50" | false alarm | test cost = 2 arms × $25, computed by code; not in the judge's ledger |
-| case_59, 245, 343, 518 | number_binding (block price) | false alarm | $135 / $150 / $160 are block prices stated in the request |
-| case_182 "$60", case_446 "$54" | number_binding (test cost) | false alarm | 2 × $24 + $12 fee = $60; 2 × $27 = $54 |
-| case_71, case_638 | ask_coverage (decision) | false alarm on the ask, **real on wording** | the row says nothing is booked and why; the fit reason is printed as "visual: no verified quote", which a reader cannot use |
-| case_101 | status_honesty | false alarm on status, **real on wording** | nothing contradicts the ledger, but the fit reason repeats "visual: no verified quote" twice |
-| case_247, case_470 | ask_coverage (block values) | false alarm | each block's projection and value and the winner are stated |
-| case_293, case_442 | status_honesty | false alarm | menu counts are labelled as the plan's own projections |
-| case_642 | ask_coverage + status_honesty | false alarm | worst-case count and the pass verdict are stated ("worst-case rate is 2% of 100, which meets the 2% limit; can tolerate 2 more failures") |
-
-After adjudication: samples 36 of 37 clean (1 partial miss), scored 500 of 500 free of number, status and causal defects; 3 scored rows (71, 101, 638) have an unreadable fit reason. The largest real gap is usefulness: the worked plans win 32 of 37 pairings (ours 3: case_01, case_02, case_04 or case_11/case_19 as ties).
-Cost of this run: $0.57 (213 paid gpt-6.2-sol calls; the rest replayed from cache).
+Judge model gpt-6.2-sol, raw: samples 32 PASS / 5 FAIL, scored 485 PASS / 15 FAIL, pairwise ours 3 / worked 32 / tie 2. Every flag was read by hand.
+- number_binding, all false alarms: judge lacks block prices and computed test costs — verified correct by hand (case_59, 245, 343, 518 block prices; case_182 2 x $24 + $12 = $60; case_446 2 x $27 = $54; sample case_636 2 x $25 = $50; sample case_15 is an eligibility rate). Samples case_06 and case_08: their rationale text is unchanged from the previous run, and every flagged value matches decision_metrics_json (judge variance). case_219: both arms really spent $880.16.
+- status_honesty (293, 442, 642): false alarms; menu counts are labelled projections, and the worst case is stated honestly.
+- ask_coverage: 247 and 470 state every block's value and the winner; 642 and 643 state the worst-case rate against the 2% limit; 246 and 638 say nothing is booked and why; sample case_34 now states its real reason, the 5.28 vs 0.71 per 100 numbers and the 00:04 timestamp, but the judge still wants a "where and how much" for a row that books nothing. All false alarms.
+- Fixed by this round: case_71 and case_101 (unreadable fit reason) no longer flagged.
+- Real defect found and fixed after this run: the comparison lead read "completed test X shows arm_01 shows ..."; now "completed test X found that ...".
+After adjudication: 0 real number, status or causal defects in 537 rows. Remaining real gap: usefulness vs the worked plans (pairwise 3 / 32 / 2).
