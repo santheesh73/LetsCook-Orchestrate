@@ -28,3 +28,15 @@ are plain user text, not `<data>` blocks; `tests/adversarial/test_injection.py::
 pins this. The fix changes every investigate and write prompt, so it invalidates the replay cache and needs one live run (about $15) that would pass the $30
 spend cap; it was written, tested and deliberately not applied. Affected rows: 0 changed decisions in the injection tests; the exposure is the model's wording
 and evidence choice only.
+
+## EX-8 Signed slot inventory for a priced test (REQ-D20)
+`ad_limits.reason` can carry a free-text test inventory (slot prices, users needed per arm, deliveries per day, review days, approved
+users). The proposed test then needs a result date and a fit check per slot. Only one scored request asks for it (the "largest feasible slot
+with a settled result by <date>" template; measured: 1 of 500 rows). A parser written for one row would be a fitted rule, so none is built:
+the row funds the right plan and proposes one test, but has no cost, available-budget, `fits_budget` or `fits_deadline` fields.
+Pinned by `tests/test_golden.py::test_known_gap_ex8_slot_inventory_case_433_pins_current_behaviour`.
+If more such rows appear, the fix is a general slot-inventory term returned by the parse stage with its limit id (like the contribution term).
+
+## EX-5 update
+`tests/test_golden.py::test_known_gap_ex5_placement_note_case_570_pins_current_behaviour` pins the current allocation (right ad, chosen by
+the tie-break) and the missing caption-only reason in the rationale.

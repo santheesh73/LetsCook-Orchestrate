@@ -204,3 +204,18 @@ def test_conditional_test_met_not_met_and_pending(agent):
     r = agent.solve(case("case_83"))
     assert not r.comparisons
     assert "No follow-up test is recommended for ad_75" in r.rationale
+
+
+def test_known_gap_ex8_slot_inventory_case_433_pins_current_behaviour(agent):  # EX-8 / REQ-D20 (1 of 500 rows)
+    r = agent.solve(case("case_433"))
+    assert alloc(r) == {("ad_24", "scope_253"): 110} and r.unallocated_budget_usd == 30  # the funded plan is right
+    proposed = [c for c in r.comparisons if c.get("status") == "proposed"]
+    assert len(proposed) == 1
+    # known gap: the signed slot inventory is free text; no cost / budget / deadline fields are produced for it yet
+    assert not {"estimated_cost_usd", "available_for_test_usd", "fits_budget", "fits_deadline"} & set(proposed[0])
+
+
+def test_known_gap_ex5_placement_note_case_570_pins_current_behaviour(agent):  # EX-5 / REQ-D24 (1 of 500 rows)
+    r = agent.solve(case("case_570"))
+    assert alloc(r) == {("ad_12", "scope_1335"): 130} and r.unallocated_budget_usd == 0  # right answer, reached by the tie-break
+    assert "caption" not in r.rationale.lower()  # the signed caption-only note is not yet stated as the reason

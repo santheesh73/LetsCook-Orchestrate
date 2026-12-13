@@ -27,7 +27,7 @@ from .renderer import render, test_sentences
 from .tolerance import parse as parse_tolerance
 from .tolerance import sentence as tolerance_sentence
 from .tools import Tools
-from .types import Row
+from .types import Row, check_handoff
 from .wording import refine
 
 
@@ -139,10 +139,13 @@ class Agent:
     def _solve(self, case: dict) -> Row:
         all_cells = self.ev.cells(case)  # evidence first: the parse reads the limit reasons in force
         contract = self._parse(case, all_cells)
+        check_handoff("contract", contract)
         budget = float(case["budget_usd"])
         row = Row(case["case_id"], unallocated_budget_usd=P.num(budget))
         row.parse = {"status": contract["parse_status"], "readings": contract.get("readings", {}), "asks": contract.get("asks_readings", {})}
         row.investigation = self._investigate(case, all_cells)
+        if row.investigation and "failed" not in row.investigation:
+            check_handoff("findings", row.investigation)
         hard = [c for c in contract["unresolved_clauses"] if c["severity"] == "hard"]
         if contract["allocation"]["mode"] == "menu":
             res = solve_menu(case, self.ev)

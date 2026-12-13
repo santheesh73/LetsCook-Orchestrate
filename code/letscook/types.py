@@ -17,6 +17,35 @@ JSON_COLUMNS = [c for c in OUTPUT_COLUMNS if c.endswith("_json")]
 STATUSES = ("confirmed", "pending", "unavailable", "partial_window", "projected")
 
 
+# Typed handoffs. The Contract (parse.py) and Findings (investigate.py) cross a stage boundary as dicts; check_handoff states and
+# enforces their shape where they cross (agent._solve), so a stage that drops a key fails loudly instead of deciding on a default.
+CONTRACT_KEYS = ("parse_status", "unresolved_clauses", "objective", "allocation", "options", "exclusions", "max_uses_per_option",
+                 "constraints", "financial_terms", "test", "asks", "limit_terms")
+FINDINGS_KEYS = ("findings", "dropped", "steps", "cap_hit", "code_opened_share")
+_HANDOFF_TYPES = {
+    "contract": {"parse_status": str, "unresolved_clauses": list, "objective": str, "allocation": dict, "constraints": list,
+                 "financial_terms": dict, "limit_terms": dict},
+    "findings": {"findings": list, "dropped": (list, int), "steps": int, "cap_hit": bool},
+}
+
+
+class Contract(dict):
+    """The parsed request (see CONTRACT_KEYS). A dict subtype so it stays JSON-serialisable in traces."""
+
+
+class Findings(dict):
+    """The investigation result (see FINDINGS_KEYS). Advisory: never moves an allocation (EX-4)."""
+
+
+def check_handoff(kind: str, obj: dict) -> None:
+    """Raise TypeError naming the first missing or mistyped key of a stage handoff."""
+    for key, typ in _HANDOFF_TYPES[kind].items():
+        if key not in obj:
+            raise TypeError(f"{kind} handoff is missing {key}")
+        if not isinstance(obj[key], typ):
+            raise TypeError(f"{kind} handoff has a wrong type for {key}: {type(obj[key]).__name__}")
+
+
 @dataclass(frozen=True)
 class Clause:
     text: str

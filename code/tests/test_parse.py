@@ -160,3 +160,52 @@ def test_madeup_case_conflicting_readings(monkeypatch):
     monkeypatch.setattr(llm, "call_json", FakeModel(bad, {"choices": [{"field": "shared_cap", "choice": "scanner", "quote": "made up quote"}]}))
     row = Agent(_invent_db()).solve(case_of())
     assert row.allocations == [] and row.unallocated_budget_usd == 100 and row.decision_status == "unresolved"
+
+
+def test_unknown_scope_rejected(monkeypatch, tools):  # REQ-A2: an ad or market the request never names is not a binding term
+    ghost = reading(shared_cap={"amount": 60.0, "ads": ["ad_9001", "ad_7777"], "effective_on": "2026-01-04",
+                                "span": "The shared cap published and effective on 2026-01-04 is $60"},
+                    markets=["Atlantis"])
+    c = run(monkeypatch, tools, FakeModel(ghost, {"choices": []}))
+    shared = [x for x in c["constraints"] if x["type"] == "shared_cap"]
+    assert all("ad_7777" not in x.get("ads", []) for x in shared)  # the ghost ad never reaches a constraint
+    assert c["readings"]["shared_cap"]["status"] != "agreed" or not shared or shared[0]["ads"] == ["ad_9001", "ad_9002"]
+    assert "Atlantis" not in str(c)
+
+
+def test_model_contract_for_every_case(monkeypatch, tools):  # REQ-A1: the model is asked to parse every request, and every result is typed
+    import csv as _csv
+
+    from letscook.db import DATASET
+    from letscook.types import check_handoff
+    fake = FakeModel(reading(), {"choices": []})
+    monkeypatch.setattr(llm, "call_json", fake)
+    monkeypatch.setenv("LETSCOOK_PARSE", "model")
+    monkeypatch.setenv("PARSE_CONFLICT_POLICY", "model_resolve")
+    cases = list(_csv.DictReader(open(DATASET / "marketing_requests.csv", encoding="utf-8")))[:60]
+    for case in cases:
+        before = fake.calls.count("parse")
+        tools.begin(case)
+        flags.reset()
+        with llm.context("parse", case["case_id"]):
+            c = parse.parse_case(case, tools)
+        assert fake.calls.count("parse") == before + 1, case["case_id"]
+        assert c["parse_status"] in {"agreed", "resolved", "unresolved", "model_only"}
+        check_handoff("contract", c)
+
+
+def test_model_only_term_naming_an_ad_absent_from_the_request_is_rejected(monkeypatch, tools):  # REQ-A2 (invented case)
+    q = "Which ad should we fund with the budget? ad_9001 is the only candidate."
+    out = reading(shared_cap={"amount": 50.0, "ads": ["ad_9001", "ad_7777"], "effective_on": "2026-01-04",
+                              "span": "Which ad should we fund with the budget?"}, min_confirmed=None)
+    c = run(monkeypatch, tools, FakeModel(out, {"choices": []}), q=q)
+    assert not [x for x in c["constraints"] if x["type"] == "shared_cap"], c["constraints"]
+    assert c["readings"]["shared_cap"]["status"] == "model_span_rejected"
+
+
+def test_market_not_in_the_case_scopes_is_dropped(monkeypatch, tools):  # REQ-A2
+    out = reading(markets=["Atlantis", "Texas"])
+    run(monkeypatch, tools, FakeModel(out, {"choices": []}))
+    from letscook import parse as _p
+    r, _spans, rej = _p.model_facets(out, CAP_Q, {}, "cost_per_outcome", known_places={"texas"})
+    assert r.get("markets") == ["Texas"] and "markets" in rej
