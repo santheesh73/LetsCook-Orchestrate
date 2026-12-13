@@ -15,6 +15,18 @@ code computes every number, applies every gate, plans the money and checks every
 | CHECK | `writer.py` (run time), `evaluation/` (offline) | code: refuses to write a bad run |
 
 The model/code boundary: a model never produces a number that reaches `output.csv`. Findings never move an allocation (`docs/EXCEPTIONS.md` EX-4).
+The one model judgement that moves money is placement fit (FIT): it runs three times and the majority wins; a split where a minority says no ad fits books nothing (D-25, `evaluation/fit_repeatability.md`: 45 of 47 decisive rows agreed across three runs).
+
+## Submission at a glance (final state)
+
+| Item | Value | Source |
+|---|---|---|
+| `output.csv` | 500 rows, sha256 `6ad47d4f43bb07e364efc1ffd2996e42bd2b45f084155167185c590aeab49f27` | two replays and a clean-room unzip give the same bytes |
+| Worked samples | allocations 37/37, unallocated 37/37, decision metrics 270/270 | `python3 main.py --sample` then `evaluation/score.py` |
+| Independent verifier | 431 PASS, 69 WARN (model-judgement or documented-gap reason codes), 0 FAIL | `evaluation/evaluation.md` |
+| AI judge (gpt-6.2-sol, all 537 rows) | after human adjudication, no real number, status or causal defect; pairwise vs worked plans: ours 3, worked 32, tie 2 | `evaluation/ai_eval_full.md` |
+| Tests | 241 passed, ruff clean | `python3 -m pytest tests` |
+| Spend | $44.56 of $100 logged (gpt-6.1-sol $40.90, gpt-6.2-sol $3.66); final no-cache run $17.01 | `traces/llm_usage.jsonl`, `evaluation/usage_report.md` |
 
 ## Setup
 
@@ -36,7 +48,7 @@ PARSE_CONFLICT_POLICY=template_wins OPENAI_API_KEY=<your key> python3 main.py   
 ```
 
 With the shipped `cache/` every model call is a cache hit, so the command makes no paid call and gives a byte-identical `output.csv`; any key value works for a pure replay.
-`PARSE_CONFLICT_POLICY=template_wins` settles the few requests where the model's parse and the independent scanner disagree (3 of 500) in favour of the scanner. The shipped `output.csv` was produced this way (decision D-19: in a fresh no-cache run the default `model_resolve` let the model's reading win on one menu request, EX-10). The final `output.csv` has sha256 `6afd0a1a1d3cf34db03669ec723a04a72febf8db5973512656f73fb082280967`; two replays in a row gave the same bytes.
+`PARSE_CONFLICT_POLICY=template_wins` settles the few requests where the model's parse and the independent scanner disagree (3 of 500) in favour of the scanner. The shipped `output.csv` was produced this way (decision D-19: in a fresh no-cache run the default `model_resolve` let the model's reading win on one menu request, EX-10). The final `output.csv` has sha256 `6ad47d4f43bb07e364efc1ffd2996e42bd2b45f084155167185c590aeab49f27`; two replays in a row and a clean-room unzip of `code.zip` gave the same bytes.
 Flags: `--input --cases --limit --no-cache --shuffle --workers N --offline` (`--offline` is for tests: it replays the cache, never writes the root `output.csv`).
 Exit codes: 0 ok, 1 a row failed, 2 refused (missing key, or `--offline` aimed at the root output), 3 cost guard, 4 the run failed its own validation and nothing was written.
 
@@ -96,7 +108,11 @@ change, and why money stays unallocated. Places come from `case_scopes`. `wordin
 shorten and smooth that text under binding checks: no new number, every key number kept (allocations, unallocated amount,
 funded figures), every ad ID and place kept, no causal words, no status upgrade. If any check fails the code-rendered text
 is used. Sentences about tests, shared caps, conditional tests, worst cases and block values are always code-rendered and
-appended after the model's text. `tools/warm_wording.py` fills the replay cache in parallel; `tools/richness_gap.py`
+appended after the model's text. Two code-rendered sentences were added in the final wording round (REQ-W10, REQ-W11; money columns
+byte-identical): rows that ask for a creative edit or a completed comparison open with a direct answer built from facts already in the row
+(`lead.py`: the edit with its timestamp or quoted line and the measured reason, or each arm's result and the evidence level), and a row that books
+nothing names each candidate's own reason instead of a generic sentence. Placement-fit reasons say what the requirement asks for and what the
+checked ad lacks (REQ-PF6). `tools/warm_wording.py` fills the replay cache in parallel; `tools/richness_gap.py`
 measures the gap to the worked plans (`evaluation/richness_gap_before.md` and `_after.md`).
 
 ## Nondeterminism, cost and reproducibility
@@ -126,8 +142,10 @@ Copy `config.example.env` to `.env` for local settings; never commit keys.
 The AI judge (`evaluation/judge.py`, `ai_eval.md`) is decomposed: one yes/no check per call with the facts supplied
 (ask coverage, number binding, status honesty, causal overreach) plus a pairwise usefulness check in both orders. The
 first holistic judge failed calibration and was replaced. Only `causal_overreach` meets the trust thresholds; the other
-checks stay advisory. Pairwise it still prefers the worked plans in 33 of 37 cases (ours 2, tie 2), so the deterministic
-verifier stays primary and judge notes are advisory. Tests and the metamorphic suite run with `LETSCOOK_WORDING=0`, so they
+checks stay advisory. The final run (`evaluation/ai_eval_run.py both`) covered all 37 samples and all 500 scored rows: raw
+32/37 and 485/500 clean; every flag was read by hand and found to be a false alarm (mostly block prices and computed test costs that the
+judge's fact list lacks), recorded in `evaluation/ai_eval_full.md`. Pairwise it still prefers the worked plans in 32 of 37 cases (ours 3,
+tie 2), so the deterministic verifier stays primary and judge notes are advisory. Tests and the metamorphic suite run with `LETSCOOK_WORDING=0`, so they
 never call or pay for a model.
 
 ## Decisions
@@ -155,5 +173,11 @@ never call or pay for a model.
 
 ## Known limits
 
-See `docs/EXCEPTIONS.md` (EX-1 to EX-10: asks read but not choosing outputs, ADAPT covers three facets, findings advisory, the placement-fit match being the model's judgement (case_75 pinned as no spend),
-5 rows hit the step cap, prompts do not yet delimit tool results, slot-inventory test cost, the cost guard projecting in-flight spend, a booking reading with no count) and `SOLUTION.md` ("Deviations and open decisions").
+See `docs/EXCEPTIONS.md` (EX-1 to EX-12) and `SOLUTION.md` ("Deviations and open decisions"). Still open:
+- Investigate findings are advisory and do not gate funding (EX-4); 5 rows hit the 8-step cap (EX-6, flagged).
+- Placement fit rests on model judgement on 63 rows (47 decisive). The three-run vote makes it repeatable but books nothing on case_61 and
+  case_581, where one run disagreed; case_75 books nothing where ad_54 is expected (EX-5, EX-11).
+- Delimited tool results in the investigate and write prompts are built but off (EX-7), because switching them on changes every prompt and the
+  replay cache.
+- The worked plans remain more useful to a reader than ours on most samples (pairwise 3 / 32 / 2).
+Fixed and shipped: the cost guard projecting in-flight spend (EX-9) and a booking reading with no count (EX-10).
