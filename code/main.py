@@ -73,6 +73,8 @@ def solve_case(case: dict, trace_dir: Path, fingerprint: str, use_checkpoint: bo
     if use_checkpoint and cp.exists():
         t = json.loads(cp.read_text(encoding="utf-8"))
         if t.get("fingerprint") == fingerprint:
+            for fl in t.get("flags", []):  # the flags this case raised when it was computed: a resumed run must keep them
+                flags.add(fl["case_id"], fl["stage"], fl["reason"])
             return Row(**{k: v for k, v in t["row"].items() if k in {f.name for f in fields(Row)}})
     if not hasattr(_LOCAL, "agent"):
         _LOCAL.agent = Agent()
@@ -80,7 +82,8 @@ def solve_case(case: dict, trace_dir: Path, fingerprint: str, use_checkpoint: bo
         row = _LOCAL.agent.solve(case)
     cp.parent.mkdir(parents=True, exist_ok=True)
     tmp = cp.with_suffix(".tmp")
-    tmp.write_text(json.dumps({"case_id": row.case_id, "fingerprint": fingerprint, "row": row.asdict()}, ensure_ascii=False), encoding="utf-8")
+    tmp.write_text(json.dumps({"case_id": row.case_id, "fingerprint": fingerprint, "row": row.asdict(),
+                               "flags": [f for f in flags.rows() if f["case_id"] == row.case_id]}, ensure_ascii=False), encoding="utf-8")
     tmp.replace(cp)
     return row
 
