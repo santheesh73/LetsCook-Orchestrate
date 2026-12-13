@@ -2,6 +2,8 @@
 import re
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = ["DESIGN.md", "docs/INTERVIEW_PREP.md", "docs/STATUS.md"]
 
@@ -11,6 +13,8 @@ def _find(name: str) -> Path | None:
 
 
 def test_doc_line_citations_point_at_real_code_lines():
+    if not all((ROOT / d).exists() for d in DOCS):
+        pytest.skip("repository layout absent (running from the unzipped code.zip)")
     bad, seen = [], 0
     for doc in DOCS:
         for n, line in enumerate((ROOT / doc).read_text(encoding="utf-8").splitlines(), 1):

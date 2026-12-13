@@ -153,7 +153,7 @@ def test_cache_dir_override_keeps_the_main_cache_untouched(monkeypatch, tmp_path
     finally:
         monkeypatch.delenv("LETSCOOK_CACHE_DIR")
         importlib.reload(llm)
-    assert llm.CACHE.name == "cache" and llm.CACHE.parent.name == "code"
+    assert llm.CACHE.name == "cache" and llm.CACHE.parent == Path(llm.__file__).resolve().parents[1]
 
 
 def test_output_limit_error_becomes_a_retryable_call_failure(tmp_path, monkeypatch):  # REQ-A18 (measured in the R4 noise run)
