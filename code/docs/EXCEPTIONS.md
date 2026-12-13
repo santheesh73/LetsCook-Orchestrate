@@ -21,13 +21,16 @@ no gate reads it yet. Estimated affected rows: 1 of 500 (the labelled case); not
 case_237, case_557 and case_595 used all 8 steps without finishing. They are flagged in `code/evaluation/flags.csv`; the completeness guard opened every
 record the decision needs by code, so no spend lacks evidence and their allocations match bank-v0. Affected rows: 3 of 500 (0.6%).
 
-## EX-7 Tool results and drafts are not wrapped in delimiters in the investigate and write prompts (REQ-A19)
+## EX-7 Tool results and drafts are not wrapped in delimiters in the investigate and write prompts (REQ-A19) - fix built, switched off
 Data never enters a system prompt (pinned by `tests/adversarial/test_injection.py`), the parse prompt wraps the request in `<request>` tags, and planted
-instructions cannot move a decision because findings are advisory and every number comes from code. But the investigate transcript and the write drafts
-are plain user text, not `<data>` blocks; `tests/adversarial/test_injection.py::test_tool_results_are_delimited_as_untrusted_data` is an expected failure that
-pins this. The fix changes every investigate and write prompt, so it invalidates the replay cache and needs one live run (about $15) that would pass the $30
-spend cap; it was written, tested and deliberately not applied. Affected rows: 0 changed decisions in the injection tests; the exposure is the model's wording
-and evidence choice only.
+instructions cannot move a decision because findings are advisory and every number comes from code.
+The fix is built and tested behind one switch: with `LETSCOOK_DELIMIT=1` the investigate transcript's tool results and the write drafts are wrapped in
+`<data>` tags (a closing tag inside the data is neutralised) and the system prompts say that `<data>` is untrusted
+(`tests/adversarial/test_injection.py::test_tool_results_are_delimited_as_untrusted_data`, `test_a_closing_tag_inside_data_cannot_end_the_block`,
+`test_drafts_are_delimited_in_the_write_prompt_when_on`). It is OFF by default because it changes every investigate and write prompt, so the banked cache
+would stop replaying (`test_delimiting_is_off_by_default_so_the_banked_cache_still_replays`). Turning it on needs one live run (estimate about $15 from
+the logged token counts, not measured) that would pass the $30 spend cap. Until then, affected rows: 0 changed decisions in the injection tests; the exposure
+is the model's wording and evidence findings only.
 
 ## EX-8 Signed slot inventory for a priced test (REQ-D20)
 `ad_limits.reason` can carry a free-text test inventory (slot prices, users needed per arm, deliveries per day, review days, approved
