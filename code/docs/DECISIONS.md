@@ -19,3 +19,16 @@ Rules with two readings are switchable by one config value; the default is the r
 | D-13 | Extra tests instead of a second model | the reviewer is also Claude and can share blind spots, so S2, S4, S5 and S6 each add at least one test built from an invented case, not from sample rows (REQ-X1 to REQ-X4) | n/a | PROMPT 1 standing rule 8 |
 
 Open owner questions from R0 (cost cap, model-first allocation changes, Session R analyze report) were not answered before "go ahead with R1 and continue it autonomously"; D-5 and D-11 record the defaults taken. D-2's rule "accept model-over-scanner changes only when the resolve call quotes a span, and list every such diff for review" is the conservative reading and is kept.
+
+## D-14 R4 noise floor (measured)
+A cold rerun of the 37 worked plans (fresh cache, all stages live) changed 0 rows in allocations, unallocated, metrics and refs, and only wording (rationale 34, creative reasons 2, comparison findings 1). Per-column accuracy was identical. Keep rule for any change: gain of at least max(3 rows, noise + 2) on a numeric column with no correct row broken; for text columns noise is 0 rows, so any number-column change is signal. Detail: code/evaluation/noise.md.
+
+## D-15 PARSE_CONFLICT_POLICY experiment: not run (change record)
+- Metric it should move: allocation rows that differ between `model_resolve` and `template_wins`.
+- Rows it could change: only the 3 of 500 where model and scanner disagreed (case_490, case_532, case_592), and all 3 already resolved to the scanner's reading.
+- Rows it could fix: 0 (the resolve call already sides with the scanner on all 3); rows it could break: up to 3.
+- Keep rule: gain of at least max(3 rows, noise + 2) = 3 rows with no correct row broken. The maximum possible gain is 0, so the rule cannot be met.
+- Decision: not run; paid cost avoided. `PARSE_CONFLICT_POLICY` stays `model_resolve` (default).
+
+## D-16 R4 holdout, scored once
+The 5 holdout rows (case_70, case_207, case_189, case_68, case_90) were scored once, on allocations and unallocated amount only: 5 of 5 match their hand-derived labels. Facts about peers, tests and creative detail are not machine-scored; the case_68 peer-comparability gap is a known text gap (labels.json), not an allocation error. They were not used to tune anything.

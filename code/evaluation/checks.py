@@ -194,6 +194,15 @@ def _check_citations(raw, rec, as_of, fails, notes):
     for ref in json.loads(rec["evidence_refs_json"]):
         sid = ref["source_id"]
         kind = sid.rsplit("_", 1)[0]
+        if kind == "case":  # the request itself: undated, must be this row's own request
+            if sid != rec["case_id"]:
+                fails.append(f"citation {sid}: not this request")
+            continue
+        if kind == "scope":  # an eligible scope of this case: undated
+            r = raw.q("case_scopes", "SELECT eligible FROM case_scopes WHERE scope_id=? AND case_id=?", sid, rec["case_id"])
+            if not r or r[0]["eligible"] != 1:
+                fails.append(f"citation {sid}: not an eligible scope of this case")
+            continue
         if kind not in ids:
             notes.append(f"citation {sid}: kind not date-checked")
             continue

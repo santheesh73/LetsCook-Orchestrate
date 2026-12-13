@@ -154,3 +154,20 @@ def test_cache_dir_override_keeps_the_main_cache_untouched(monkeypatch, tmp_path
         monkeypatch.delenv("LETSCOOK_CACHE_DIR")
         importlib.reload(llm)
     assert llm.CACHE.name == "cache" and llm.CACHE.parent.name == "code"
+
+
+def test_output_limit_error_becomes_a_retryable_call_failure(tmp_path, monkeypatch):  # REQ-A18 (measured in the R4 noise run)
+    monkeypatch.setattr(llm, "CACHE", tmp_path / "cache")
+    monkeypatch.setattr(llm, "USAGE", tmp_path / "u.jsonl")
+    monkeypatch.setenv("OPENAI_API_KEY", "proxy-injected")
+
+    class Client:
+        class chat:  # noqa: N801
+            class completions:  # noqa: N801
+                @staticmethod
+                def create(**kw):
+                    raise Boom(400, "", "Could not finish the message because max_tokens or model output limit was reached.")
+
+    monkeypatch.setattr(llm, "_make_client", lambda: Client)
+    with pytest.raises(llm.CallFailed):
+        llm.call_json("s", "u", {"type": "object"}, "m")

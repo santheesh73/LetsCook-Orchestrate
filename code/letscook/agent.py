@@ -147,7 +147,9 @@ class Agent:
         if contract["allocation"]["mode"] == "menu":
             res = solve_menu(case, self.ev)
             if res is not None:
-                return self._menu_row(case, row, res, budget)
+                done = self._menu_row(case, row, res, budget)
+                done.evidence_refs = list({(r["source_id"], r["detail"]): r for r in done.evidence_refs + self._context_refs(case)}.values())
+                return done
         cells = [c for c in all_cells if c.eligible]
         mode = contract["allocation"]["mode"]
         incentive = float(case["incentive_cost_usd"] or 0)
@@ -160,6 +162,7 @@ class Agent:
         if tol and not tol["ok"]:  # worst case misses the limit: do not spend
             plan, row.allocations = [], []
             row.unallocated_budget_usd = P.num(budget)
+        refs += self._context_refs(case)
         row.evidence_refs = list({(r["source_id"], r["detail"]): r for r in refs}.values())
         if not hard:
             self._express(case, row, plan, items, cell_info, block_rows, mode, incentive, shared_groups, cond_note, tol)
@@ -350,6 +353,18 @@ class Agent:
             row.rationale = " ".join([row.rationale] + test_sentences(row))  # test sentences stay code-rendered
         if not plan:
             row.decision_reason = "no_feasible_allocation:objective" if items else "no_feasible_allocation:gates"
+
+    def _context_refs(self, case: dict) -> list[dict]:
+        """Cite the request itself and every eligible scope (the markets, audiences and channels the decision checked)."""
+        refs = [{"source_id": case["case_id"], "detail":
+                 f"{case['objective'].replace('_', ' ')} request: ${P.num(float(case['budget_usd']))} budget, evidence cutoff "
+                 f"{case['as_of']}, {case['secondary_metric'].replace('_', ' ')} {case['secondary_operator']} {case['secondary_limit_pct']}%."}]
+        for sc in self.tools.scopes(case["case_id"]):
+            if sc["eligible"] == 1:
+                cap = "no cap recorded" if sc["max_spend_usd"] is None else f"Spend cap ${P.num(sc['max_spend_usd'])}"
+                refs.append({"source_id": sc["scope_id"], "detail":
+                             f"Eligible placement in {sc.get('region') or sc.get('country')}. {cap}."})
+        return refs
 
     def _names(self, case) -> dict:
         return {s['scope_id']: (s.get('region') or s.get('country') or s['scope_id'])

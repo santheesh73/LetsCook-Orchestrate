@@ -166,6 +166,10 @@ def _request(client, system, user, schema, model, max_out, path: Path) -> dict:
             path.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
             return out
         except Exception as exc:  # noqa: BLE001 - classified below; non-transient errors propagate at once
+            if "output limit" in str(exc).lower() or "max_tokens" in str(exc).lower():  # answer cut off: same as an empty answer, callers retry bigger
+                CACHE.mkdir(exist_ok=True)
+                path.write_text(json.dumps({"__failed__": "output limit reached"}), encoding="utf-8")
+                raise CallFailed("output limit reached") from exc
             if attempt == retries or not retryable(exc):
                 raise
             time.sleep(backoff(attempt))
