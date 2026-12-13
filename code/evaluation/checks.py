@@ -323,7 +323,15 @@ def verify_case(raw: Raw, case: dict, rec: dict) -> tuple[str, list[str]]:
         return "WARN", ["unresolved: booking options defined in the question (menu mode arrives in M2b)"] + notes
     if fails:
         return "FAIL", fails
-    return ("WARN", notes) if notes else ("PASS", ["checks 2-5, 9 passed"])
+    return ("WARN", notes) if notes else ("PASS", [_passed(rec, allocs, metrics)])
+
+
+def _passed(rec: dict, allocs: list, metrics: list) -> str:
+    """The checks that ran on this row, with its own counts (no boilerplate)."""
+    n = lambda col: len(json.loads(rec[col]))  # noqa: E731
+    return (f"checked: budget identity, eligibility and caps, re-derivation of {len(metrics)} metric entries, optimality, "
+            f"{n('evidence_refs_json')} citations, {n('comparisons_json')} comparison(s), {n('creative_recommendations_json')} creative entry(ies), "
+            f"asks, claims, placement fit; {len(allocs)} allocation(s)")
 
 
 
