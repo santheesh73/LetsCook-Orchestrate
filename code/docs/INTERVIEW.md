@@ -72,3 +72,33 @@ Honest limit: investigation findings never move an allocation (EX-4). The model 
 | INVESTIGATE | model opens records and reports findings | findings must cite ledger ids; unsafe pooling and peer verdicts downgraded; completeness guard | **no** (EX-4) | 500 read; 5 hit the cap (237, 246, 268, 426, 454) |
 | WRITE | model rewords code-rendered text | numbers, quotes, statuses and ids checked against the claim ledger; one retry, then code text | no | 574 write calls |
 | VERIFY | code (independent of `letscook/`) | contract, budget, eligibility, caps, cutoff, citations, optimality, placement fit | no | 500 |
+
+## What does the model decide? (90-second answer, final numbers)
+
+The model reads all 500 requests into a typed contract. The scanner independently agreed on 495 of them; 3 disputes (cases 293, 490, 592) were
+settled by policy in favour of the scanner, and 2 rows are model-only (no template matched, the model's reading stood after a span check). The
+model also decides placement fit on the 74 rows that carry a creative requirement: it maps the requirement to facets and judges each candidate ad
+with quotes, and code verifies every quote against `ads.sqlite`, the media type and the vision digests. That stage is the only place where model
+judgement moves money, and it does so on 47 decisive rows (it picks which ad fits). It runs three times and the majority wins; a split that
+leaves one run saying nothing fits books nothing ("placement fit not stable across runs"). Measured repeatability: 61 of 63 verified-requirement rows,
+45 of 47 decisive rows and 72 of 74 triggered rows agreed across the shipped run and two cold runs (`code/evaluation/fit_repeatability.md`); the
+two disagreeing rows (61 and 581) now book nothing. The investigate loop is advisory (EX-4): its findings are filtered against the opened-records
+ledger and the completeness guard opens what the decision needs, but the planner does not depend on its choices, which is why the allocation does not
+change when it is switched off. Every number in the output, every allocation, metric, cost and date, is computed by code from records; the model never
+produces one. Code verifies each step: span check on parse, quote check on fit, ledger check on citations, number and ID check on wording, budget
+reconciliation and an optimality certificate on every row, then an independent verifier that imports nothing from the agent.
+
+## Is this an agent or a workflow?
+It is a hybrid on purpose. The model makes the judgement calls that need reading (what the request means, whether an ad fits a placement note, which
+evidence to open), and code makes every decision that must be exact (numbers, eligibility, budget). We call it a bounded agent: model decisions at run time,
+each one checked by code, with a fail-closed path when a check fails.
+
+## What would you do with one more day?
+Run the three-run FIT vote on every model decision instead of only placement fit, switch on the delimited-prompt setting (EX-7) for a live run so ad copy
+and notes are quoted as data, and re-check the vision digests visually against the frames they describe. I would also split the seven functions that are
+still over 40 lines.
+
+## Where would a hidden test most likely fail?
+On the fit-judged rows: 63 rows rest on a model's placement-fit judgement, 47 of them decisive, and 2 of those 47 changed between runs, so a fresh
+run could differ on a few rows (case_75 is a known miss: the stage books nothing where ad_54 is expected). The other scored columns come from code and are
+reproducible byte for byte from the shipped cache.

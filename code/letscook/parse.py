@@ -98,6 +98,16 @@ def scanner_reading(case: dict, limit_reasons: dict[str, str]) -> tuple[dict, di
     return r, spans
 
 
+def _booking(out: dict, objective: str, ok) -> dict:
+    """Booking mode from the model's style; a block or menu reading must quote the sentence that states it."""
+    style = out["booking_style"]
+    if style != "divisible" and not ok("booking", out["booking_span"]):
+        style = "divisible"
+    return {"mode": {"complete_blocks": "quoted_block", "menu": "menu"}.get(style, OBJECTIVE_MODE[objective]),
+            "max_bookings": out["max_bookings"] if style != "divisible" else None,  # a cap only means something for blocks and menus
+            "allow_partial": style != "complete_blocks"}
+
+
 def model_facets(out: dict, question: str, limit_reasons: dict[str, str], objective: str,
                  known_places: set[str] | None = None) -> tuple[dict, dict, list[str]]:
     """Canonicalise the model's answer; a term whose quote is not in the source text, or that names an ad the request never
@@ -118,12 +128,7 @@ def model_facets(out: dict, question: str, limit_reasons: dict[str, str], object
             rej.append(name)
         return good
 
-    style = out["booking_style"]
-    if style != "divisible" and not ok("booking", out["booking_span"]):
-        style = "divisible"  # a block or menu reading must quote the sentence that states it
-    r: dict = {"booking": {"mode": {"complete_blocks": "quoted_block", "menu": "menu"}.get(style, OBJECTIVE_MODE[objective]),
-                           "max_bookings": out["max_bookings"] if style != "divisible" else None,  # a cap only means something for blocks and menus
-                           "allow_partial": style != "complete_blocks"},
+    r: dict = {"booking": _booking(out, objective, ok),
                "min_confirmed": None, "shared_cap": None, "conditional_test": None, "per_ad_value": {}, "test": None, "contribution": {}}
     if (m := out["min_confirmed"]) and ok("min_confirmed", m["span"]):
         r["min_confirmed"] = {"value": m["value"], "applies_when": m["applies_when"]}
@@ -140,11 +145,18 @@ def model_facets(out: dict, question: str, limit_reasons: dict[str, str], object
     r["markets"] = [x for x in asked if (x.lower() in known_places if known_places is not None else x.lower() in q.lower())]
     if len(r["markets"]) != len(asked):
         rej.append("markets")
-    for m in out["limit_terms"]:
+    r["contribution"] = _contributions(out["limit_terms"], limit_reasons, ok)
+    return r, spans, rej
+
+
+def _contributions(terms: list[dict], limit_reasons: dict[str, str], ok) -> dict[str, float]:
+    """Per-unit contributions the model read from limit reasons; each must quote its own limit reason."""
+    got: dict[str, float] = {}
+    for m in terms:
         if (m["limit_id"] in limit_reasons and contribution_of(limit_reasons[m["limit_id"]]) is not None
                 and ok("contribution", m["span"], limit_reasons[m["limit_id"]])):
-            r["contribution"][m["limit_id"]] = float(m["value"])
-    return r, spans, rej
+            got[m["limit_id"]] = float(m["value"])
+    return got
 
 
 def adapt_families(case: dict, tools: Tools) -> set[str]:
@@ -173,6 +185,7 @@ def covered(field: str, value, fams: set[str]) -> bool | None:
     return bool(fams & ADAPT_FAMILY[field]) if field in ADAPT_FAMILY else None
 
 
+BOOKING_CUE = re.compile(r"block|reserv|option|bundle|menu|book|indivisible|package|slot", re.I)  # chosen: words a booking sentence uses; a reading with no count needs one (EX-10)
 WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
 
 
@@ -199,6 +212,8 @@ def quote_supports(field: str, value, quote: str, sources: list[str]) -> bool:
         return False
     have = {f"{float(x.replace(',', '')):g}" for x in NUMS.findall(quote)}
     have |= {f"{float(n):g}" for w, n in WORDS.items() if re.search(rf"\b{w}\b", quote, re.I)} if field == "booking" else set()
+    if field == "booking" and value and value["max_bookings"] is None and not BOOKING_CUE.search(quote):
+        return False
     if field == "conditional_test" and value and value["ad"] not in quote:
         return False
     if field == "per_ad_value" and not all(a in quote for a in (value or {})):
@@ -273,8 +288,8 @@ def parse_case(case: dict, tools: Tools, limit_reasons: dict[str, str] | None = 
     return c
 
 
-def decide(case, tools, lr, scan_r, scan_spans, model_r, model_spans, rejected) -> dict:
-    fams = adapt_families(case, tools)
+def _classify(fams, scan_r: dict, model_r: dict, rejected) -> tuple[dict, dict]:
+    """Per field: agreed, model_only, model_span_rejected or disputed (model, scanner and ADAPT readings side by side)."""
     readings: dict = {}
     disputed: dict = {}
     for f in FIELDS:
@@ -289,6 +304,11 @@ def decide(case, tools, lr, scan_r, scan_spans, model_r, model_spans, rejected) 
         elif m != s:
             readings[f] = {"model": m, "scanner": s, "adapt": cov, "status": "disputed"}
             disputed[f] = readings[f]
+    return readings, disputed
+
+
+def decide(case, tools, lr, scan_r, scan_spans, model_r, model_spans, rejected) -> dict:
+    readings, disputed = _classify(adapt_families(case, tools), scan_r, model_r, rejected)
     chosen, spans, srcs, unresolved = {}, {}, {}, []
     sources = [case["question"]] + list(lr.values())
     pol = policy()

@@ -20,6 +20,7 @@ from .creative import (
 )
 from .db import DB
 from .evidence import Evidence
+from .lead import lead
 from .menu import solve_menu
 from .ordering import canonicalize
 from .parse import parse_case
@@ -200,6 +201,8 @@ class Agent:
         row.evidence_refs = list({(r["source_id"], r["detail"]): r for r in refs}.values())
         if not hard:
             self._express(case, row, plan, items, cell_info, block_rows, mode, incentive, shared_groups, cond_note, tol)
+            first = lead(case["question"], row)
+            row.rationale = (first + " " + row.rationale).strip() if first else row.rationale
         return row
 
     def _scan_cells(self, case, contract, cells, row, budget):
@@ -283,23 +286,8 @@ class Agent:
         row.unallocated_budget_usd = P.num(budget - sum(a for _, a in plan))
         return plan, shared_groups
 
-    def _enrich(self, case, contract, row, cells, plan, refs, cell_info):
-        """Comparisons, test proposal, creative recommendations; returns the conditional-test note."""
-        funded_ads = [a["ad_variant_id"] for a in row.allocations]
-        cand_ads = funded_ads + [c.ad_id for c in cells if c.ad_id not in funded_ads]
-        if ANALYZED_ASK.search(case["question"]):
-            comps, crefs = analyzed(self.ev, case)
-            row.comparisons += comps
-            refs += crefs
-        lead = max(row.allocations, key=lambda a: a["allocation_usd"])["ad_variant_id"] if row.allocations else None  # test the creative carrying the most spend
-        test_ad = lead or (cand_ads[0] if cand_ads else None)
-        cond = next((c for c in contract["constraints"] if c["type"] == "conditional_test"), None)
-        cond_ok, cond_note = True, None
-        if cond:
-            cond_ok, cond_note, cond_ad = self._conditional(cond, cells)
-            test_ad = cond_ad or test_ad
-        if PROPOSE_ASK.search(case["question"]) and cond_ok:
-            self._propose(case, row, refs, test_ad, contract.get("test"))
+    def _creative_extras(self, case, row, refs, cand_ads, plan, cell_info) -> None:
+        """Copy change, peer, brief, testable-sentence and video recommendations, appended to the row."""
         if COPY_CHANGE_ASK.search(case["question"]) and not PROPOSE_ASK.search(case["question"]) and cand_ads:
             crec, crefs3 = copy_recommendation(self.ev, cand_ads[0], "copy wording", case["question"])
             row.creative_recommendations += crec
@@ -319,12 +307,35 @@ class Agent:
         recs, vrefs = video_recommendation(self.ev, case, cand_ads)
         row.creative_recommendations += recs
         refs += vrefs
+
+    def _reword(self, row) -> None:
+        """Constrained rewording of reasons and findings, checked against the opened-records ledger."""
         if os.environ.get("LETSCOOK_WORDING", "1") == "1":
             for c_ in row.creative_recommendations:
                 c_["reason"] = reword_reason(c_.get("reason"), self.tools.opened_ids())
             for cm in row.comparisons:
                 if cm.get("status") == "analyzed" and cm.get("finding"):
                     cm["finding"] = wording.refine_text(cm["finding"], self.tools.opened_ids())
+
+    def _enrich(self, case, contract, row, cells, plan, refs, cell_info):
+        """Comparisons, test proposal, creative recommendations; returns the conditional-test note."""
+        funded_ads = [a["ad_variant_id"] for a in row.allocations]
+        cand_ads = funded_ads + [c.ad_id for c in cells if c.ad_id not in funded_ads]
+        if ANALYZED_ASK.search(case["question"]):
+            comps, crefs = analyzed(self.ev, case)
+            row.comparisons += comps
+            refs += crefs
+        lead = max(row.allocations, key=lambda a: a["allocation_usd"])["ad_variant_id"] if row.allocations else None  # test the creative carrying the most spend
+        test_ad = lead or (cand_ads[0] if cand_ads else None)
+        cond = next((c for c in contract["constraints"] if c["type"] == "conditional_test"), None)
+        cond_ok, cond_note = True, None
+        if cond:
+            cond_ok, cond_note, cond_ad = self._conditional(cond, cells)
+            test_ad = cond_ad or test_ad
+        if PROPOSE_ASK.search(case["question"]) and cond_ok:
+            self._propose(case, row, refs, test_ad, contract.get("test"))
+        self._creative_extras(case, row, refs, cand_ads, plan, cell_info)
+        self._reword(row)
         return cond_note
 
     @staticmethod

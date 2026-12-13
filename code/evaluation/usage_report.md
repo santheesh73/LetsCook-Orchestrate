@@ -49,14 +49,14 @@ Stages: `parse` (model-first contract), `resolve` (disagreement call), `investig
 
 - Stage `fit` (decision D-21): 376 paid calls to `gpt-6.1-sol` (526,679 input and 158,556 output tokens, $2.64 at $2.00 / $10.00 per 1M) while the stage was developed and tuned on the 74 rows that carry a requirement, plus 790 cache hits in later replays (1,166 logged `fit` calls in all).
 - Rows other than those 74 make no `fit` call. Write-stage calls for the 32 rows that changed are in the per-stage totals above only if they were paid; the final output.csv (sha256 `6afd0a1a...`) is a byte-identical replay of the cache (two full runs in a row).
-- Project total, every row of `code/traces/llm_usage.jsonl` (development runs, the final run, fit, wording, judge, vision digests; nothing beyond the file is estimated): **$42.21**. The final no-cache run above is $17.01 of it.
+- Project total, every row of `code/traces/llm_usage.jsonl` (development runs, the final run, fit, wording, judge, vision digests; nothing beyond the file is estimated): **$43.30** ($1.09 of it is the last improvement round: the placement-fit repeatability runs and the cold parse check). The final no-cache run above is $17.01 of it.
 
 ## Project total by model (all logged calls; source: `code/traces/llm_usage.jsonl`, rates $2.00 in / $10.00 out per 1M)
 
 | model | logged rows | paid calls (not cached) | cost USD | used for |
 |---|---|---|---|---|
-| gpt-6.1-sol | 149,394 | 12,898 | $39.80 | parse, investigate, fit, write (investigate $31.34, parse $4.25, fit $2.64, write $1.57) |
+| gpt-6.1-sol | 169,914 | 13,066 | $40.89 | parse, investigate, fit, write (investigate $31.34, parse $4.29, fit $3.68, write $1.57) |
 | gpt-6.2-sol | 7,259 | 4,682 | $2.41 | calls logged without a stage: the AI judge and the vision digests |
-| **total** | 156,653 | 17,580 | **$42.21** | |
+| **total** | 177,173 | 17,748 | **$43.30** | |
 
 The final-run table at the top of this report lists only gpt-6.1-sol because the final no-cache run made no gpt-6.2-sol calls; the judge (gpt-6.2-sol, scoring only) ran on the finished output.

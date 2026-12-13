@@ -107,9 +107,13 @@ def check_budget(est_in: int = 3000, est_out: int = 1500) -> None:
         raise BudgetExceeded(f"LLM budget ${cap:.2f} would be exceeded (spent ${spent_usd():.4f})")
 
 
+GUARD_MIN_CASES = 30  # chosen: spend includes cases still in flight; with 6 workers the inflation is at most 6/30 = 20% (the final run's guard tripped at 1 finished case)
+
+
 def cost_guard(spent: float, done: int, total: int) -> None:
-    """Stop when spend so far, projected linearly over all cases, passes COST_GUARD_USD (chosen: 60, leaves reruns inside $100)."""
-    if done <= 0:
+    """Stop when spend so far, projected linearly over all cases, passes COST_GUARD_USD (chosen: 60, leaves reruns inside $100).
+    Waits for GUARD_MIN_CASES finished cases first; LLM_BUDGET_USD still caps the real spend from the first call."""
+    if done < GUARD_MIN_CASES:
         return
     cap = float(os.environ.get("COST_GUARD_USD") or 60.0)
     if spent / done * total > cap:

@@ -153,8 +153,61 @@ def _varied(rows: list[dict]) -> list[str]:
     return parts if len(parts) > 1 else out
 
 
-def analyzed(ev: Evidence, case: dict) -> tuple[list[dict], list[dict]]:
+def _arm_text(ev: Evidence, case: dict, cid: str, arm: str, rs: list[dict]) -> tuple[str, dict, list[dict]]:
+    """One arm's sentence part, its stats, and the records it cites."""
     objective, op, lim = case["objective"], case["secondary_operator"], float(case["secondary_limit_pct"])
+    st = _arm_stats(ev, case, rs)
+    refs = [{"source_id": s, "detail": f"{cid} {arm} record."} for s in dict.fromkeys(st["refs"])]
+    if st["outcomes"] is None:
+        prim = "outcomes pending"
+    elif objective == "cost_per_outcome":
+        prim = f"${num(M.r2(st['spend'] / st['outcomes']))} per outcome" if st["outcomes"] else "no confirmed outcomes"
+    elif objective == "max_confirmed_outcomes":
+        prim = f"{st['outcomes']} confirmed outcomes"
+    else:
+        prim = f"{st['outcomes']} confirmed outcomes"
+    if st["rate"] is None:
+        sec = f"{case['secondary_metric'].replace('_', ' ')} pending"
+    else:
+        ok = M.meets(st["rate"], op, lim)
+        sec = (f"{num(M.r2(st['rate']))}% {case['secondary_metric'].replace('_', ' ')} "
+               f"({'met' if ok else 'missed'} the {num(lim)}% limit; {st['num']}/{st['den']})")
+    return f"{arm}: ${num(M.r2(st['spend']))} spend, {prim}, {sec}", st, refs
+
+
+def _attribution(ev: Evidence, case: dict, rows: list[dict], arms: dict) -> tuple[list[str], bool, str, bool]:
+    """Varied elements, whether one change is isolated, the explanatory sentence, and whether assignment was randomized."""
+    lang = _lang_info(ev, arms)
+    text = " ".join(rows[0]["assignment_method"].split()).lower()
+    randomized = "random" in text
+    varied = _varied(rows)
+    one_change = len(varied) == 1 and " and " not in varied[0] and "both" not in varied[0].lower()
+    extra = f" {' and '.join(varied).capitalize()} both changed, so the result cannot be credited to one element." if len(varied) > 1 else ""
+    if lang:
+        names = {a: ("English/Latin-script" if v["script"] == "Latin" else v["script"]) for a, v in lang.items()}
+        varied = ["ad copy language (" + " vs ".join(f"{a}: {n}" for a, n in names.items()) + ")"]
+        one_change = True
+        mismatch = [a for a, v in lang.items() if v["script"] != "Latin"
+                    and LANG_SCRIPT.get(v["scope_lang"][:2].lower()) != v["script"]]
+        if mismatch:
+            one_change = False
+            extra = (f" The {lang[mismatch[0]]['script']}-script copy was shown to an audience whose language setting is "
+                     f"{lang[mismatch[0]]['scope_lang']}, so the result cannot be credited to the translation alone.")
+        else:
+            extra = " Copy language matches the audience language setting in the scope."
+    diff = catalog_diff(ev, arms, case["as_of"])
+    if diff is None or len(diff) != 1:
+        one_change = False
+        if diff:
+            varied = [varied[0] if (lang and d == "ad copy") else d for d in diff]
+            extra += (f" The arms' ads differ in {' and '.join(diff)}, so the result cannot be credited to a single element.")
+        else:
+            extra += (" The ad catalog and playback windows show no single verifiable difference between the arms, "
+                      "so the changed element is not confirmed.")
+    return varied, one_change, extra, randomized
+
+
+def analyzed(ev: Evidence, case: dict) -> tuple[list[dict], list[dict]]:
     out, refs = [], []
     for cid, rows in ab_tests_for(ev, case).items():
         arms: dict[str, list[dict]] = {}
@@ -164,51 +217,11 @@ def analyzed(ev: Evidence, case: dict) -> tuple[list[dict], list[dict]]:
             continue
         parts, pooled = [], []
         for arm, rs in arms.items():
-            st = _arm_stats(ev, case, rs)
-            refs += [{"source_id": s, "detail": f"{cid} {arm} record."} for s in dict.fromkeys(st["refs"])]
-            if st["outcomes"] is None:
-                prim = "outcomes pending"
-            elif objective == "cost_per_outcome":
-                prim = f"${num(M.r2(st['spend'] / st['outcomes']))} per outcome" if st["outcomes"] else "no confirmed outcomes"
-            elif objective == "max_confirmed_outcomes":
-                prim = f"{st['outcomes']} confirmed outcomes"
-            else:
-                prim = f"{st['outcomes']} confirmed outcomes"
-            if st["rate"] is None:
-                sec = f"{case['secondary_metric'].replace('_', ' ')} pending"
-            else:
-                ok = M.meets(st["rate"], op, lim)
-                sec = (f"{num(M.r2(st['rate']))}% {case['secondary_metric'].replace('_', ' ')} "
-                       f"({'met' if ok else 'missed'} the {num(lim)}% limit; {st['num']}/{st['den']})")
-            parts.append(f"{arm}: ${num(M.r2(st['spend']))} spend, {prim}, {sec}")
+            part, st, arefs = _arm_text(ev, case, cid, arm, rs)
+            refs += arefs
+            parts.append(part)
             pooled.append(st)
-        lang = _lang_info(ev, arms)
-        text = " ".join(rows[0]["assignment_method"].split()).lower()
-        randomized = "random" in text
-        varied = _varied(rows)
-        one_change = len(varied) == 1 and " and " not in varied[0] and "both" not in varied[0].lower()
-        extra = f" {' and '.join(varied).capitalize()} both changed, so the result cannot be credited to one element." if len(varied) > 1 else ""
-        if lang:
-            names = {a: ("English/Latin-script" if v["script"] == "Latin" else v["script"]) for a, v in lang.items()}
-            varied = ["ad copy language (" + " vs ".join(f"{a}: {n}" for a, n in names.items()) + ")"]
-            one_change = True
-            mismatch = [a for a, v in lang.items() if v["script"] != "Latin"
-                        and LANG_SCRIPT.get(v["scope_lang"][:2].lower()) != v["script"]]
-            if mismatch:
-                one_change = False
-                extra = (f" The {lang[mismatch[0]]['script']}-script copy was shown to an audience whose language setting is "
-                         f"{lang[mismatch[0]]['scope_lang']}, so the result cannot be credited to the translation alone.")
-            else:
-                extra = " Copy language matches the audience language setting in the scope."
-        diff = catalog_diff(ev, arms, case["as_of"])
-        if diff is None or len(diff) != 1:
-            one_change = False
-            if diff:
-                varied = [varied[0] if (lang and d == "ad copy") else d for d in diff]
-                extra += (f" The arms' ads differ in {' and '.join(diff)}, so the result cannot be credited to a single element.")
-            else:
-                extra += (" The ad catalog and playback windows show no single verifiable difference between the arms, "
-                          "so the changed element is not confirmed.")
+        varied, one_change, extra, randomized = _attribution(ev, case, rows, arms)
         settled = all(not s["pending"] for s in pooled)
         level = ("isolated attribution" if randomized and settled and one_change else
                  "supported comparison" if randomized and settled else "descriptive")

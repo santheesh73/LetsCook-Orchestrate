@@ -89,9 +89,9 @@ def test_offline_never_calls_the_model(tmp_path, monkeypatch):
 
 def test_cost_guard_projects(monkeypatch):
     monkeypatch.setenv("COST_GUARD_USD", "60")
-    llm.cost_guard(spent=1.0, done=20, total=500)  # projects $25
+    llm.cost_guard(spent=1.0, done=30, total=500)  # projects about $17
     with pytest.raises(llm.CostGuard):
-        llm.cost_guard(spent=3.0, done=20, total=500)  # projects $75
+        llm.cost_guard(spent=4.0, done=30, total=500)  # projects about $67
     llm.cost_guard(spent=0.0, done=0, total=500)  # nothing run yet: no projection
 
 

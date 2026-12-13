@@ -51,18 +51,12 @@ def _place(names: dict, scope: str) -> str:
     return names.get(scope, scope)
 
 
-def render(case: dict, row, claims, cell_info: list[dict] | None = None, names: dict | None = None, with_tests: bool = True) -> str:
-    """Answer first, then only what the decision needs: funded cells, the best runner-up and why it lost,
-    what pending evidence would change, why money stays unallocated, and the test sentence. Every number comes from a claim."""
-    if not cell_info:
-        return render_legacy(case, row, claims)
-    names = names or {}
+def _funded_sentences(case: dict, fcells: list[dict], funded: dict, names: dict, cell_info: list[dict]) -> list[str]:
+    """The answer first: what is funded and that each funded cell is within the secondary limit."""
     obj = case["objective"]
     metric = case["secondary_metric"].replace("_", " ")
     op = OP_WORD.get(case["secondary_operator"], case["secondary_operator"])
     lim = f"{float(case['secondary_limit_pct']):g}%"
-    funded = {(a["ad_variant_id"], a["scope"]["scope_id"]): a["allocation_usd"] for a in row.allocations}
-    fcells = [c for c in cell_info if (c["ad"], c["scope"]) in funded]
     out: list[str] = []
     if fcells:
         parts = [f"{c['ad']} in {_place(names, c['scope'])} (${num(funded[(c['ad'], c['scope'])])})" for c in fcells[:3]]
@@ -77,7 +71,36 @@ def render(case: dict, row, claims, cell_info: list[dict] | None = None, names: 
             bits.append(f"{c['ad']} in {_place(names, c['scope'])} has {stat}{base}{rate}")
         out.append("; ".join(bits) + f"; {'both are' if len(bits) > 1 else 'it is'} within the {op} {lim} {metric} limit.")
     else:
-        out.append("Nothing is booked: no ad passed the eligibility, confirmed-outcome and secondary-limit checks at the cutoff.")
+        out.append(_nothing_sentence(case, cell_info, names))
+    return out
+
+
+SPECIFIC = ("no_cap", "limit_zero", "secondary_fail", "secondary_pending", "secondary_unavailable", "primary_pending", "primary_zero", "min_outcomes")
+
+
+def _nothing_sentence(case: dict, cell_info: list[dict], names: dict) -> str:
+    """Nothing is booked: name each candidate's own reason when every candidate has one the code can state (at most three)."""
+    generic = "Nothing is booked: no ad passed the eligibility, confirmed-outcome and secondary-limit checks at the cutoff."
+    if not cell_info or any(c["reason"] not in SPECIFIC for c in cell_info):
+        return generic
+    metric = case["secondary_metric"].replace("_", " ")
+    lim = f"{float(case['secondary_limit_pct']):g}"
+    parts = [f"{c['ad']} in {_place(names, c['scope'])} is not bookable because "
+             + REASON_TEXT[c["reason"]].format(metric=metric, rate=f"{c['rate']:g}" if c.get("rate") is not None else "",
+                                               op=OP_WORD.get(case["secondary_operator"], case["secondary_operator"]), limit=lim,
+                                               outcomes=f"{c['outcomes']:g}" if c.get("outcomes") is not None else "")
+             for c in sorted(cell_info, key=lambda c: (c["ad"], c["scope"]))[:3]]
+    more = "; the other candidates fail the same kind of check" if len(cell_info) > 3 else ""
+    return "Nothing is booked: " + "; ".join(parts) + more + "."
+
+
+def _runner_up_sentence(case: dict, cell_info: list[dict], fcells: list[dict], funded: dict, names: dict) -> list[str]:
+    """The best cell that failed the secondary limit and why it lost."""
+    obj = case["objective"]
+    metric = case["secondary_metric"].replace("_", " ")
+    op = OP_WORD.get(case["secondary_operator"], case["secondary_operator"])
+    lim = f"{float(case['secondary_limit_pct']):g}%"
+    out: list[str] = []
     best_funded = min((c["pv"] for c in fcells if c["pv"] is not None), default=None) if obj == "cost_per_outcome" else None
     fails = [c for c in cell_info if c["reason"] == "secondary_fail" and (c["ad"], c["scope"]) not in funded]
     if fails:
@@ -86,6 +109,15 @@ def render(case: dict, row, claims, cell_info: list[dict] | None = None, names: 
         cheaper = best_funded is not None and c["pv"] is not None and c["pv"] < best_funded
         out.append(f"{c['ad']} in {_place(names, c['scope'])} " + (f"is cheaper at {money(c['pv'])} per outcome, but " if cheaper else "is not funded: ")
                    + f"its {metric} is {c['rate']:g}%, outside the {op} {lim} limit.")
+    return out
+
+
+def _pending_sentence(case: dict, cell_info: list[dict], fcells: list[dict], funded: dict, names: dict) -> list[str]:
+    """The pending cell that matters most and what would change if it settles."""
+    obj = case["objective"]
+    metric = case["secondary_metric"].replace("_", " ")
+    best_funded = min((c["pv"] for c in fcells if c["pv"] is not None), default=None) if obj == "cost_per_outcome" else None
+    out: list[str] = []
     pend = [c for c in cell_info if c["reason"] in ("secondary_pending", "primary_pending") and (c["ad"], c["scope"]) not in funded]
     if pend:
         # the pending cell that matters most: one competing for a funded placement's room, then the best primary value
@@ -100,6 +132,21 @@ def render(case: dict, row, claims, cell_info: list[dict] | None = None, names: 
         else:
             what = "outcome count" if c["reason"] == "primary_pending" else metric
             out.append(f"{c['ad']} in {_place(names, c['scope'])} still has its {what} pending, so it cannot change today's booking.")
+    return out
+
+
+def render(case: dict, row, claims, cell_info: list[dict] | None = None, names: dict | None = None, with_tests: bool = True) -> str:
+    """Answer first, then only what the decision needs: funded cells, the best runner-up and why it lost,
+    what pending evidence would change, why money stays unallocated, and the test sentence. Every number comes from a claim."""
+    if not cell_info:
+        return render_legacy(case, row, claims)
+    names = names or {}
+    funded = {(a["ad_variant_id"], a["scope"]["scope_id"]): a["allocation_usd"] for a in row.allocations}
+    fcells = [c for c in cell_info if (c["ad"], c["scope"]) in funded]
+    out = _funded_sentences(case, fcells, funded, names, cell_info)
+    if fcells or out[0].startswith("Nothing is booked: no ad passed"):  # a specific no-booking sentence already names each candidate
+        out += _runner_up_sentence(case, cell_info, fcells, funded, names)
+        out += _pending_sentence(case, cell_info, fcells, funded, names)
     un = float(row.unallocated_budget_usd)
     if un > 1e-9:
         out.append(f"${num(un)} stays unallocated " + ("because every passing placement is already at its cap." if fcells else "because nothing is supported."))

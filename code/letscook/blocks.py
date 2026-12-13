@@ -44,26 +44,29 @@ def _value_text(objective: str, f: dict) -> str:
     return f"{money(v)} per projected outcome" if v is not None else "no projected outcomes"
 
 
-def render(case: dict, blocks: list[dict], chosen: list[dict], unallocated, incentive: float) -> tuple[str, str]:
-    """blocks: one dict per (ad, scope) with a quoted block: ad, scope, hist_spend, hist_outcomes, facts, reason (gate
-    code or None), score value.  Returns (rationale, decision_reason)."""
+def _block_sentence(case: dict, b: dict, incentive: float) -> str:
+    """One sentence per feasible block: projection, objective value, and why it is not bookable if so."""
+    obj = case["objective"]
+    f = b["facts"]
+    s = (f"{b['ad']} in {b['scope']}: its ${f['block_price_usd']:g} block projects {f['projected_outcomes']} outcomes "
+         f"(floor({f['block_price_usd']:g} × {b['hist_outcomes']} ÷ {b['hist_spend']:g}))")
+    if obj == "net_value":
+        lim = f" (signed limit {b['limit_id']})" if b.get("limit_id") else ""
+        s += (f", so net value{lim} is {f['projected_outcomes']} × ({money(f['unit_contribution_usd'])} − "
+              f"{money(incentive)}) − ${f['block_price_usd']:g} = {money(f['block_net_value_usd'])}")
+    elif obj == "cost_per_outcome":
+        s += f", or {_value_text(obj, f)}"
+    if b["reason"] in REASON_TEXT:
+        s += "; not bookable because " + REASON_TEXT[b["reason"]].format(
+            metric=case["secondary_metric"].replace("_", " "), rate=b.get("rate"), op=case["secondary_operator"],
+            limit=f"{float(case['secondary_limit_pct']):g}", outcomes=b["hist_outcomes"])
+    return s + "."
+
+
+def _outcome_sentences(case: dict, blocks: list[dict], chosen: list[dict]) -> tuple[list[str], str]:
+    """Which block is booked and why, or why nothing is; returns (sentences, decision status)."""
     obj = case["objective"]
     out: list[str] = []
-    for b in sorted(blocks, key=lambda b: (b["scope"], b["ad"])):
-        f = b["facts"]
-        s = (f"{b['ad']} in {b['scope']}: its ${f['block_price_usd']:g} block projects {f['projected_outcomes']} outcomes "
-             f"(floor({f['block_price_usd']:g} × {b['hist_outcomes']} ÷ {b['hist_spend']:g}))")
-        if obj == "net_value":
-            lim = f" (signed limit {b['limit_id']})" if b.get("limit_id") else ""
-            s += (f", so net value{lim} is {f['projected_outcomes']} × ({money(f['unit_contribution_usd'])} − "
-                  f"{money(incentive)}) − ${f['block_price_usd']:g} = {money(f['block_net_value_usd'])}")
-        elif obj == "cost_per_outcome":
-            s += f", or {_value_text(obj, f)}"
-        if b["reason"] in REASON_TEXT:
-            s += "; not bookable because " + REASON_TEXT[b["reason"]].format(
-                metric=case["secondary_metric"].replace("_", " "), rate=b.get("rate"), op=case["secondary_operator"],
-                limit=f"{float(case['secondary_limit_pct']):g}", outcomes=b["hist_outcomes"])
-        out.append(s + ".")
     cand = [b for b in blocks if b["reason"] is None]
     if chosen:
         names = " and ".join(f"{b['ad']} in {b['scope']} (${b['facts']['block_price_usd']:g})" for b in chosen)
@@ -90,5 +93,14 @@ def render(case: dict, blocks: list[dict], chosen: list[dict], unallocated, ince
         out.append("Nothing is booked because no block passed the eligibility, confirmed-outcome and "
                    f"{case['secondary_metric'].replace('_', ' ')} checks at the cutoff.")
         decision = "no_feasible_allocation:gates"
+    return out, decision
+
+
+def render(case: dict, blocks: list[dict], chosen: list[dict], unallocated, incentive: float) -> tuple[str, str]:
+    """blocks: one dict per (ad, scope) with a quoted block: ad, scope, hist_spend, hist_outcomes, facts, reason (gate
+    code or None), score value.  Returns (rationale, decision_reason)."""
+    out = [_block_sentence(case, b, incentive) for b in sorted(blocks, key=lambda b: (b["scope"], b["ad"]))]
+    more, decision = _outcome_sentences(case, blocks, chosen)
+    out += more
     out.append(f"${num(float(unallocated))} stays unallocated.")
     return " ".join(out), decision
