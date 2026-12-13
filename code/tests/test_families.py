@@ -179,3 +179,16 @@ def test_proposed_test_has_no_comparison_ref(agent):
     # a proposed test has comparison_id null; nothing may be cited for it
     row = agent.solve(case("case_121"))
     assert all(c["comparison_id"] is None for c in row.comparisons) and not any(r["source_id"].startswith("ab-test") for r in row.evidence_refs)
+
+
+# ---- REQ-C-SPLIT: a changed-element note that names several elements is reported as several varied elements (invented text) ----
+def test_two_changed_elements_are_listed_separately():
+    from letscook import comparisons as C
+    rows = [{"changed_element": "Arm B has a new look. The hero photo changed in both background colour and button shape."}]
+    assert C._varied(rows) == ["background colour", "button shape"]
+
+
+def test_one_changed_element_stays_one_entry():
+    from letscook import comparisons as C
+    rows = [{"changed_element": "The headline wording changed."}]
+    assert len(C._varied(rows)) == 1 and "headline wording" in C._varied(rows)[0]

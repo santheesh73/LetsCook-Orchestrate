@@ -147,7 +147,10 @@ def _fixed_list(text: str) -> list[str]:
 def _varied(rows: list[dict]) -> list[str]:
     text = rows[-1]["changed_element"]
     sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if re.search(r"\bchanged\b|\bdiffers?\b|\breplaced\b", s)]
-    return [re.sub(r"^(The |Arm B contains the change\.? )", "", s).rstrip(".") for s in sents[-1:]] or ["creative element"]
+    out = [re.sub(r"^(The |Arm B contains the change\.? )", "", s).rstrip(".") for s in sents[-1:]] or ["creative element"]
+    m = re.search(r"\bchanged in both (.+)$", out[0])  # "changed in both A and B": two elements, listed separately
+    parts = [p.strip() for p in re.split(r",\s*(?:and\s+)?|\s+and\s+", m.group(1))] if m else []
+    return parts if len(parts) > 1 else out
 
 
 def analyzed(ev: Evidence, case: dict) -> tuple[list[dict], list[dict]]:
@@ -182,9 +185,9 @@ def analyzed(ev: Evidence, case: dict) -> tuple[list[dict], list[dict]]:
         lang = _lang_info(ev, arms)
         text = " ".join(rows[0]["assignment_method"].split()).lower()
         randomized = "random" in text
-        one_change = len(_varied(rows)) == 1 and " and " not in _varied(rows)[0] and "both" not in _varied(rows)[0].lower()
         varied = _varied(rows)
-        extra = ""
+        one_change = len(varied) == 1 and " and " not in varied[0] and "both" not in varied[0].lower()
+        extra = f" {' and '.join(varied).capitalize()} both changed, so the result cannot be credited to one element." if len(varied) > 1 else ""
         if lang:
             names = {a: ("English/Latin-script" if v["script"] == "Latin" else v["script"]) for a, v in lang.items()}
             varied = ["ad copy language (" + " vs ".join(f"{a}: {n}" for a, n in names.items()) + ")"]

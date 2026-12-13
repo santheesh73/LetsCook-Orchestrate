@@ -387,6 +387,9 @@ class Agent:
         if text.startswith("No candidate creative") and generic in row.rationale:
             row.rationale = row.rationale.replace(generic, "Nothing is booked: " + text[0].lower() + text[1:].replace(", so nothing is booked", "", 1))
         else:
+            gen2 = re.compile(r"([Nn])o ad passed the eligibility, confirmed-outcome and secondary-limit checks at the cutoff\.")
+            if not row.allocations and row.fit.get("status") == "ok" and gen2.search(row.rationale):  # fit kept a passing ad out
+                row.rationale = gen2.sub(lambda m: f"{m.group(1)}o ad is bookable: each failed a check or does not fit the placement requirement.", row.rationale, 1)
             row.rationale += " " + text
 
     def _free_rationale(self, case, row, plan, items, cell_info, mode):
