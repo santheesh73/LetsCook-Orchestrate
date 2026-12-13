@@ -1,0 +1,441 @@
+{
+ "routes": {
+  "context:n/a": 611,
+  "rule:exact": 418,
+  "ask:exact": 613,
+  "definition:n/a": 471,
+  "rule:residual": 50,
+  "ask:residual": 30,
+  "rule:near": 1
+ },
+ "residual_rule_clauses": 50,
+ "cases_with_residual": 38,
+ "results": [
+  {
+   "case_id": "case_101",
+   "residual_clauses": 1,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Use the current cancellation review as well."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_103",
+   "residual_clauses": 1,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Finance wants to reserve the Northeast Ramp follow-up before the review closes."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_138",
+   "residual_clauses": 1,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Price the London video experiment from the signed production note and say whether both arms can settle by December 13."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_188",
+   "residual_clauses": 2,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "The Mumbai DailyObjects team needs a recommendation for the mobile placement before trafficking.",
+    "Count only eligible Stack Leatherette orders paid, fulfilled, and kept after returns close."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_189",
+   "residual_clauses": 2,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Check the practice-organization audit before booking.",
+    "If the latest audit is pending, defer that ad and use the settled eligible alternative if available."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_209",
+   "residual_clauses": 1,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Reserve the ad that buys attended Token Spend Management demos most efficiently after checking whether the audited bookings reached the intended buyers."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_236",
+   "residual_clauses": 1,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Use the clip itself and the video segment report to recommend what to bring into the opening of a later test."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_237",
+   "residual_clauses": 1,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "A claim counts after an eligible participant receives confirmation that their bar will be sent."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_245",
+   "residual_clauses": 2,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "DailyObjects is using its Mumbai budget to improve contribution on kept Stack Leatherette orders.",
+    "Use the signed contribution for each form of the ad and the request’s offer credit."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_282",
+   "residual_clauses": 2,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Mumbai asks which DailyObjects ad supports the stronger net contribution after offer credits and media.",
+    "Credit only paid and fulfilled eligible Stack Leatherette orders still kept after the return window."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_291",
+   "residual_clauses": 1,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Use the signed basket contribution, offer credit and media cost to choose which version to reserve, while protecting the featured bar substitution rate."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_303",
+   "residual_clauses": 1,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_308",
+   "residual_clauses": 1,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Check the failure ceiling and compare the whole bookings."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_346",
+   "residual_clauses": 1,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Reconcile the finalized order count, product mix contribution and offer credit under the current return ceiling before moving the budget."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_358",
+   "residual_clauses": 1,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Then rank on cost per verified first assigned workflow after an attributed install."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_380",
+   "residual_clauses": 1,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Use the current source audit and pick the lowest-cost eligible cut, or leave the budget open if neither qualifies."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_382",
+   "residual_clauses": 1,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Require a clean live-mode audit and a first-attempt routing audit that passes the floor."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_389",
+   "residual_clauses": 1,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Each eligible company counts once after attendance."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_426",
+   "residual_clauses": 1,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Use the actual footage and the latest signed timeline."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_429",
+   "residual_clauses": 2,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Before releasing the US Eastern Stripe budget, confirm whether either ad clears the first-attempt routing requirement.",
+    "Spend only if both safety checks pass."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_431",
+   "residual_clauses": 1,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "The general and finance guides each count only when the advertised PDF is delivered once to an eligible person."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_433",
+   "residual_clauses": 1,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Use the signed test inventory, choose the largest feasible slot with a settled result by February 25, or explain what inventory or timing change would make a trial possible."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_440",
+   "residual_clauses": 2,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Use the fixed quotes from the live account note and check the transfer failure rate.",
+    "Count one eligible household after four lines are active and required number transfers settle within seven days of the ad click."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_442",
+   "residual_clauses": 1,
+   "compiler_constraints": [
+    {
+     "type": "uninstall_rate",
+     "operator": "<=",
+     "value": 0.12,
+     "scope": "market",
+     "span": "There is also a 12% uninstall cap in every funded market.",
+     "applies_when": null,
+     "source_type": "compiler"
+    }
+   ],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_459",
+   "residual_clauses": 1,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Use the latest eligible enrollment roster and approved slot quotes."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_477",
+   "residual_clauses": 2,
+   "compiler_constraints": [
+    {
+     "type": "fixed_starbucks_pickup_bookings",
+     "operator": "eq",
+     "value": 2,
+     "scope": "market",
+     "span": "Seattle has two fixed Starbucks pickup bookings and can reserve only one.",
+     "applies_when": null,
+     "source_type": "compiler"
+    },
+    {
+     "type": "starbucks_pickup_reservations",
+     "operator": "lte",
+     "value": 1,
+     "scope": "market",
+     "span": "Seattle has two fixed Starbucks pickup bookings and can reserve only one.",
+     "applies_when": null,
+     "source_type": "compiler"
+    }
+   ],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Pick the block expected to support the most fulfilled first app orders, within the uninstall ceiling."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_50",
+   "residual_clauses": 2,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "IKEA wants a New York City test that surfaces the eligible dresser model check before people request a free kit.",
+    "Use the signed New York placement quote to price the test and decide whether both arms can report by January 31."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_518",
+   "residual_clauses": 1,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Use the published offer credit and media cost, and apply the substitution ceiling before ranking."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_520",
+   "residual_clauses": 1,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Check the booked amounts and the seven-day uninstall rate before committing."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_54",
+   "residual_clauses": 1,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Samsung can take one California Fold8 switcher booking before the return-window review."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_59",
+   "residual_clauses": 1,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Use the signed contribution terms for each ad and choose the better economic booking inside the cancellation ceiling."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_614",
+   "residual_clauses": 1,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Use the live production sign-off and the actual footage to decide which current cut can run."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_63",
+   "residual_clauses": 1,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Use the signed block quotes and keep the household transfer-failure ceiling."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_638",
+   "residual_clauses": 1,
+   "compiler_constraints": [
+    {
+     "type": "image_top_visible_percent",
+     "operator": "eq",
+     "value": 76,
+     "scope": "candidate",
+     "span": "The creative team can ship a signed placement crop before the deadline: display only the top 76% of the image, and keep the copy and CTA unchanged.",
+     "applies_when": null,
+     "source_type": "compiler"
+    }
+   ],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "The creative team can ship a signed placement crop before the deadline: display only the top 76% of the image, and keep the copy and CTA unchanged."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_639",
+   "residual_clauses": 2,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "The storefront image must run in full because production is locked until after the deadline.",
+    "No alternate artwork, crop, or text-only version is approved for this flight."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_75",
+   "residual_clauses": 1,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Say what visual cue must survive a refresh."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_76",
+   "residual_clauses": 3,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Cadbury wants the London budget to support the participating Secret Santa poster network.",
+    "Check the source audit before comparing cost per confirmed gift claim.",
+    "Count only eligible claims confirmed for dispatch."
+   ],
+   "spans_are_substrings": true
+  },
+  {
+   "case_id": "case_88",
+   "residual_clauses": 2,
+   "compiler_constraints": [],
+   "scanner_hard_unresolved": [],
+   "compiled_hard_unresolved": [
+    "Use the current signed quote, with the setup and settlement included, and give the decision if the January 31 result deadline cannot be met.",
+    "Only confirmed fulfilled requests for eligible dresser models count."
+   ],
+   "spans_are_substrings": true
+  }
+ ]
+}

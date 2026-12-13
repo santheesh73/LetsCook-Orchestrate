@@ -1,0 +1,1 @@
+routes={'context:n/a': 611, 'rule:exact': 418, 'ask:exact': 613, 'definition:n/a': 471, 'rule:residual': 50, 'ask:residual': 30, 'rule:near': 1} residual_rule_clauses=50 cases=38
