@@ -218,6 +218,17 @@ def blocks(res: dict, ad_id: str) -> bool:
     return res.get("status") == "ok" and not res["fits"].get(ad_id, {}).get("fits", False)
 
 
+def _miss(c: dict) -> str:
+    """One failed facet as plain words: what the requirement asks for and what the checked ad shows instead."""
+    need = c.get("value") or c.get("text") or c["facet"]
+    if c["facet"] in ("cta", "media_kind"):
+        return f"the requirement asks for {c['facet'].replace('_', ' ')} '{need}', but its {c['why']}"
+    if c.get("absent"):
+        return f"the requirement rules out '{need}', which its copy or creative shows"
+    where = "copy" if c["facet"] == "copy" else "copy or image" if c["facet"] == "place" else "creative"
+    return f"the requirement asks for '{need}', which its {where} does not show"
+
+
 def sentence(res: dict) -> str:
     """Code-rendered explanation: which creatives fit the requirement and, for those that do not, the checks they failed."""
     st = res.get("status")
@@ -232,7 +243,7 @@ def sentence(res: dict) -> str:
     bad = sorted(a for a, v in fits.items() if not v["fits"])
 
     def why(a: str) -> str:
-        return "; ".join(f"{c['facet']}: {c['why']}" for c in fits[a]["checks"] if not c["ok"]) or "no matching facet"
+        return "; ".join(dict.fromkeys(_miss(c) for c in fits[a]["checks"] if not c["ok"])) or "no matching facet"
 
     if not ok:
         return ("No candidate creative fits the placement requirement, so nothing is booked ("
