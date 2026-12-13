@@ -19,7 +19,7 @@ Pinned miss: case_75 (expected ad_54: CTA Learn More, art text "See spend by tea
 the "ownership breakdown" visual facet on either ad, so the row books nothing ($130 unallocated). Fail closed by design; pinned by
 `tests/test_placement_fit.py::test_case_75_fails_closed_when_no_art_is_verified_to_show_the_breakdown`.
 Residual risk: the match of a copy or visual facet is the model's judgement (code verifies the quote, not the judgement), so a re-run with
-`--no-cache` can move a borderline row; the shipped replay cache pins this run. Rows with no candidate fitting: 71, 75, 192, 246, 513, 638.
+`--no-cache` can move a borderline row; the shipped replay cache pins this run. Rows with no candidate fitting: 71, 75, 192, 246, 513, 638. Repeatability was measured afterwards and FIT is now a three-run vote (D-25): 61 of 63 verified-requirement rows agreed across three runs; the two that did not (61, 581) now book nothing.
 
 ## EX-6 Five rows hit the investigate step cap (final run)
 case_237, case_246, case_268, case_426 and case_454 used all 8 steps without finishing (`code/evaluation/flags.csv`, `evaluation/hybrid_proof.md`). The

@@ -75,7 +75,7 @@ def _recheck(c: dict, ad: dict, digest: str) -> bool:
 def blocked(case_id: str, ad_id: str) -> bool:
     """True when the recorded placement verdict keeps this ad out (check() recomputes that verdict, so a wrong one fails there)."""
     fit = (_traces().get(case_id) or {}).get("fit") or {}
-    if fit.get("status") in ("unverified", "failed"):
+    if fit.get("status") in ("unverified", "failed", "unstable"):
         return True
     return fit.get("status") == "ok" and not fit.get("fits", {}).get(ad_id, {}).get("fits", False)
 
@@ -88,6 +88,8 @@ def check(raw, case: dict, allocs: list[dict]) -> list[str]:
     fit = tr.get("fit") or {}
     status = fit.get("status", "none")
     funded = sorted({a["ad_variant_id"] for a in allocs})
+    if status == "unstable":  # the runs disagreed: a vote with no safe majority books nothing
+        return ["placement fit not stable across runs but money was booked"] if funded else []
     if CLAUSE in case["question"].lower() and status != "ok":
         return [f"placement clause present but no verified fit verdict (status {status})"]
     if status in ("unverified", "failed"):

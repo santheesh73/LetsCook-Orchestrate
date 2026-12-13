@@ -68,3 +68,11 @@ def test_a_facet_text_that_is_not_in_the_sources_fails(monkeypatch, src):
     bad = dict(chk(True), text=src)
     fits = {"ad_a": {"fits": True, "checks": [bad]}, "ad_b": {"fits": False, "checks": [chk(False)]}}
     assert any("not in the question" in f for f in run(monkeypatch, trace(fits), ["ad_a"]))
+
+
+def test_an_unstable_vote_books_nothing_and_is_not_a_missing_verdict(monkeypatch):
+    # REQ-PF5: the clause is present, the three runs disagreed, so nothing may be booked; booking money fails, booking none passes
+    assert run(monkeypatch, trace({}, "unstable"), []) == []
+    assert any("not stable" in f for f in run(monkeypatch, trace({}, "unstable"), ["ad_a"]))
+    monkeypatch.setattr(pf, "_traces", lambda: trace({}, "unstable"))
+    assert pf.blocked("c1", "ad_a") is True

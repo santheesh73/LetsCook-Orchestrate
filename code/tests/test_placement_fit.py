@@ -136,7 +136,7 @@ def test_golden_case_452_the_parbhani_storefront_ad_fits_in_its_own_scope(agent)
 
 
 def test_when_no_candidate_fits_nothing_is_booked(agent, monkeypatch):  # REQ-PF3
-    def nobody(src, ads):
+    def nobody(src, ads, i=0):
         return {"requirement_found": True, "candidates": [],
                 "facets": [{"id": "f0", "kind": "cta", "text": "Placement approval requires", "source_id": "question", "value": "No Such Button", "absent": False}]}
     monkeypatch.setattr(fit, "_ask", nobody)

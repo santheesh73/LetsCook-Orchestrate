@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import re
+from collections import Counter
 
 from . import llm, media
 
@@ -157,11 +158,42 @@ def _sources(case: dict, cells) -> dict[str, str]:
     return src
 
 
-def _ask(src: dict[str, str], ads: dict[str, dict]) -> dict:
+VOTES = 3  # chosen: an odd count gives a majority; a measured cold re-run of the 74 requirement rows differed on 2 of 74, so a single run is not stable (evaluation/fit_repeatability.md)
+
+
+def votes() -> int:
+    return max(1, int(os.environ.get("FIT_VOTE", VOTES)))
+
+
+def prompt(src: dict[str, str], ads: dict[str, dict]) -> tuple[str, str]:
+    """The system and user text of one judge call (also used to seed the vote cache)."""
     user = "Sources:\n" + "\n".join(f"[{k}] {v}" for k, v in sorted(src.items())) + "\nCandidates:\n" + "\n".join(
         f"[{a}] copy: {d['ad_copy']} | cta: {d['cta']} | media: {media_kind(d['media_path'])} ({len(paths(d['media_path']))} files) | creative: {d['digest'][:DIGEST_CHARS]}"
         for a, d in sorted(ads.items()))
-    return llm.call_json(SYSTEM + (llm.DELIM_NOTE if llm.delimit() else ""), user, SCHEMA, MODEL, version=VERSION, max_out=MAX_OUT)
+    return SYSTEM + (llm.DELIM_NOTE if llm.delimit() else ""), user
+
+
+def _ask(src: dict[str, str], ads: dict[str, dict], i: int = 0) -> dict:
+    """Judge run i of the vote; run 0 keeps the original cache key, so the shipped replay still serves it."""
+    system, user = prompt(src, ads)
+    return llm.call_json(system, user, SCHEMA, MODEL, version=VERSION, max_out=MAX_OUT, cache_extra="" if i == 0 else f"vote{i}")
+
+
+def verdict(res: dict, ad_ids: list[str]) -> frozenset:
+    """The set of ads a run lets through: every ad when no requirement applies, none when it could not be verified."""
+    if res.get("status") == "none":
+        return frozenset(ad_ids)
+    return frozenset(a for a, v in res.get("fits", {}).items() if v["fits"]) if res.get("status") == "ok" else frozenset()
+
+
+def vote(results: list[dict], ad_ids: list[str]) -> dict:
+    """Majority of the runs. No majority, or a majority that funds against a minority that says no ad fits, is unstable and books nothing."""
+    verdicts = [verdict(r, ad_ids) for r in results]
+    top, n = Counter(verdicts).most_common(1)[0]
+    shown = [sorted(v) for v in verdicts]
+    if n * 2 <= len(verdicts) or (top and any(not v for v in verdicts)):
+        return {"status": "unstable", "facets": [], "fits": {a: {"fits": False, "checks": []} for a in ad_ids}, "votes": shown}
+    return {**next(r for r, v in zip(results, verdicts) if v == top), "votes": shown}
 
 
 def assess(case: dict, tools, cells, judge=None) -> dict:
@@ -172,14 +204,16 @@ def assess(case: dict, tools, cells, judge=None) -> dict:
     ads = _candidates(tools, cells)
     if not ads:
         return {"status": "none", "facets": [], "fits": {}}
-    out = verify(src, (judge or _ask)(src, ads), ads)
+    n = votes()
+    runs = [verify(src, judge(src, ads) if judge else _ask(src, ads, i), ads) for i in range(n)]
+    out = runs[0] if n == 1 else vote(runs, sorted(ads))
     out["sources"] = sorted(src)
     return out
 
 
 def blocks(res: dict, ad_id: str) -> bool:
     """True when the placement requirement keeps this ad out of the plan (does not fit, or the requirement could not be verified)."""
-    if res.get("status") in ("unverified", "failed"):
+    if res.get("status") in ("unverified", "failed", "unstable"):
         return True
     return res.get("status") == "ok" and not res["fits"].get(ad_id, {}).get("fits", False)
 
@@ -189,6 +223,8 @@ def sentence(res: dict) -> str:
     st = res.get("status")
     if st in ("unverified", "failed"):
         return "The placement requirement could not be verified against the creative, so nothing is booked."
+    if st == "unstable":
+        return "The placement fit was not stable across runs, so nothing is booked."
     if st != "ok":
         return ""
     fits = res["fits"]

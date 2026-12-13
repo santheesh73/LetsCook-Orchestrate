@@ -18,14 +18,14 @@ Ask coverage by family (each detected ask must be answered by a matching field):
 | worst_case | 2 | 2 |
 | copy_sentence | 1 | 1 |
 
-Verdicts: PASS 431 | WARN 69 | FAIL 0
+Verdicts: PASS 432 | WARN 68 | FAIL 0
 
-Reason codes on WARN rows (a row can carry several): W-FIT 57 · W-FIT-NOSPEND 6 · W-CAP 5 · W-PARSE 3 · W-GAP 3
+Reason codes on WARN rows (a row can carry several): W-FIT 55 · W-FIT-NOSPEND 7 · W-CAP 5 · W-PARSE 3 · W-GAP 3
 
 | code | rows | meaning |
 |---|---|---|
-| W-FIT | 57 | the funded creative rests on the model's placement-fit judgement (code verified each quote) |
-| W-FIT-NOSPEND | 6 | nothing is booked because no candidate was verified to fit the placement requirement |
+| W-FIT | 55 | the funded creative rests on the model's placement-fit judgement (code verified each quote) |
+| W-FIT-NOSPEND | 7 | nothing is booked because no candidate was verified to fit the placement requirement |
 | W-CAP | 5 | the investigate loop hit its step cap (the completeness guard opened what the decision needs) |
 | W-PARSE | 3 | a parse dispute between the model and the scanner was settled by policy |
 | W-GAP | 3 | a documented gap in code/docs/EXCEPTIONS.md applies |
@@ -52,7 +52,7 @@ WARN means the row passes every code check (contract, budget, eligibility, caps,
 | case_58 | PASS | checked: budget identity, eligibility and caps, re-derivation of 2 metric entries, optimality, 21 citations, 1 comparison(s), 0 creative entry(ies), asks, claims, placement fit; 1 allocation(s) |
 | case_59 | PASS | checked: budget identity, eligibility and caps, re-derivation of 2 metric entries, optimality, 10 citations, 0 comparison(s), 0 creative entry(ies), asks, claims, placement fit; 1 allocation(s) |
 | case_60 | PASS | checked: budget identity, eligibility and caps, re-derivation of 2 metric entries, optimality, 9 citations, 0 comparison(s), 0 creative entry(ies), asks, claims, placement fit; 1 allocation(s) |
-| case_61 | WARN | W-FIT: model judged 2 candidate ad(s) against the requirement, 1 fit; checked: budget identity, eligibility and caps, re-derivation of 2 metric entries, optimality, 8 citations, 0 comparison(s), 0 creative entry(ies), asks, claims, placement fit; 1 allocation(s) |
+| case_61 | WARN | W-FIT-NOSPEND: model judged 2 candidate ad(s) against the requirement, 0 fit; no spend; checked: budget identity, eligibility and caps, re-derivation of 2 metric entries, optimality, 8 citations, 0 comparison(s), 0 creative entry(ies), asks, claims, placement fit; 0 allocation(s) |
 | case_62 | PASS | checked: budget identity, eligibility and caps, re-derivation of 2 metric entries, optimality, 11 citations, 0 comparison(s), 0 creative entry(ies), asks, claims, placement fit; 1 allocation(s) |
 | case_63 | PASS | checked: budget identity, eligibility and caps, re-derivation of 2 metric entries, optimality, 10 citations, 0 comparison(s), 0 creative entry(ies), asks, claims, placement fit; 1 allocation(s) |
 | case_64 | WARN | W-FIT: model judged 2 candidate ad(s) against the requirement, 1 fit; checked: budget identity, eligibility and caps, re-derivation of 2 metric entries, optimality, 8 citations, 0 comparison(s), 0 creative entry(ies), asks, claims, placement fit; 1 allocation(s) |
@@ -480,7 +480,7 @@ WARN means the row passes every code check (contract, budget, eligibility, caps,
 | case_578 | PASS | checked: budget identity, eligibility and caps, re-derivation of 2 metric entries, optimality, 10 citations, 1 comparison(s), 0 creative entry(ies), asks, claims, placement fit; 1 allocation(s) |
 | case_579 | WARN | W-FIT: model judged 2 candidate ad(s) against the requirement, 1 fit; checked: budget identity, eligibility and caps, re-derivation of 2 metric entries, optimality, 17 citations, 2 comparison(s), 0 creative entry(ies), asks, claims, placement fit; 1 allocation(s) |
 | case_580 | PASS | checked: budget identity, eligibility and caps, re-derivation of 2 metric entries, optimality, 8 citations, 0 comparison(s), 0 creative entry(ies), asks, claims, placement fit; 1 allocation(s) |
-| case_581 | WARN | W-FIT: model judged 2 candidate ad(s) against the requirement, 1 fit; checked: budget identity, eligibility and caps, re-derivation of 2 metric entries, optimality, 8 citations, 0 comparison(s), 0 creative entry(ies), asks, claims, placement fit; 1 allocation(s) |
+| case_581 | PASS | checked: budget identity, eligibility and caps, re-derivation of 2 metric entries, optimality, 8 citations, 0 comparison(s), 0 creative entry(ies), asks, claims, placement fit; 0 allocation(s) |
 | case_582 | PASS | checked: budget identity, eligibility and caps, re-derivation of 2 metric entries, optimality, 9 citations, 0 comparison(s), 0 creative entry(ies), asks, claims, placement fit; 1 allocation(s) |
 | case_584 | PASS | checked: budget identity, eligibility and caps, re-derivation of 3 metric entries, optimality, 14 citations, 0 comparison(s), 0 creative entry(ies), asks, claims, placement fit; 2 allocation(s) |
 | case_585 | PASS | checked: budget identity, eligibility and caps, re-derivation of 3 metric entries, optimality, 14 citations, 0 comparison(s), 0 creative entry(ies), asks, claims, placement fit; 2 allocation(s) |
@@ -671,7 +671,7 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 ### case_61: WARN
 **Evidence** cited 8 records (case_61, scope_1087, outcome-report_4136, outcome-report_4138, secondary-report_2035, secondary-report_2036, ...); model-opened 10, code-opened 4 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 3 findings kept, 0 finding dropped; optimality greedy certificate: ok.
-**Decision** ad_64 in scope_1087 $140; $0 unallocated; verifier: W-FIT: model judged 2 candidate ad(s) against the requirement, 1 fit; checked: budget identity, eligibility and caps, re-derivation of 2 metric entries, optimality, 8 citations, 0 comparison(s), 0 cre
+**Decision** no spend; $140 unallocated; verifier: W-FIT-NOSPEND: model judged 2 candidate ad(s) against the requirement, 0 fit; no spend; checked: budget identity, eligibility and caps, re-derivation of 2 metric entries, optimality, 8 citations, 0 co
 
 ### case_62: PASS
 **Evidence** cited 11 records (case_62, scope_674, scope_675, outcome-report_2833, outcome-report_2835, secondary-report_1414, ...); model-opened 14, code-opened 1 of the opened records.
@@ -2808,10 +2808,10 @@ Fixes tried, including ones replaced or not run (no git commit was reverted; the
 **Reasoning** parse agreed; investigation 8 steps, 1 findings kept, 0 finding dropped; optimality greedy certificate: ok.
 **Decision** ad_82 in scope_634 $160; $0 unallocated; verifier: checked: budget identity, eligibility and caps, re-derivation of 2 metric entries, optimality, 8 citations, 0 comparison(s), 0 creative entry(ies), asks, claims, placement fit; 1 allocation(s)
 
-### case_581: WARN
+### case_581: PASS
 **Evidence** cited 8 records (case_581, scope_1344, outcome-report_4883, outcome-report_4885, secondary-report_2341, secondary-report_2342, ...); model-opened 10, code-opened 4 of the opened records.
 **Reasoning** parse agreed; investigation 8 steps, 4 findings kept, 0 finding dropped; optimality greedy certificate: ok.
-**Decision** ad_67 in scope_1344 $145; $0 unallocated; verifier: W-FIT: model judged 2 candidate ad(s) against the requirement, 1 fit; checked: budget identity, eligibility and caps, re-derivation of 2 metric entries, optimality, 8 citations, 0 comparison(s), 0 cre
+**Decision** no spend; $145 unallocated; verifier: checked: budget identity, eligibility and caps, re-derivation of 2 metric entries, optimality, 8 citations, 0 comparison(s), 0 creative entry(ies), asks, claims, placement fit; 0 allocation(s)
 
 ### case_582: PASS
 **Evidence** cited 9 records (case_582, scope_1347, scope_1348, outcome-report_4889, outcome-report_4891, secondary-report_2344, ...); model-opened 14, code-opened 1 of the opened records.

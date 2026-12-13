@@ -2,7 +2,7 @@
 
 Each REQ has an owning stage and a test. `(new, S#)` means the test is written first in that R2 step and shown failing before the implementation. Session B (builder) never reviews its own work: reviews run in Session R. Sources: PS = `problem_statement.md`, OJ = `dataset/output_json.md`, SUB = `SUBMISSION.md`, PROMPT 1 = the reconstruction prompt, labels = `code/evaluation/labels.json`.
 
-74 requirements. [known gap] marks a requirement the bank-v0 code does not meet yet (found while labelling).
+75 requirements. [known gap] marks a requirement the bank-v0 code does not meet yet (found while labelling).
 
 | REQ | Rule | Source | Stage | Test | Check type |
 |---|---|---|---|---|---|
@@ -80,3 +80,4 @@ Each REQ has an owning stage and a test. `(new, S#)` means the test is written f
 | REQ-PF4 | The evaluator recomputes every recorded fit check without importing letscook/ | evaluation/placement_fit.py | 6 CHECK | tests/test_placement_evaluator.py | made-up case |
 | REQ-W1 | A recommendation to rewrite a line carries one concrete replacement line built only from the ad's own words; any failed check keeps the placeholder | invented ads | 5 WRITE | tests/test_line_proposal.py | made-up case |
 | REQ-V9 | The evaluator marks a row that rests on model judgement or a documented gap as WARN with a reason code (W-FIT, W-FIT-NOSPEND, W-CAP, W-PARSE, W-GAP) from the run trace and `evaluation/known_gaps.json`; it never hides a FAIL | evaluation/review_codes.py | 6 CHECK | tests/test_review_codes.py | made-up case |
+| REQ-PF5 | The placement-fit verdict is the majority of FIT_VOTE (3) judge runs; no majority, or a majority that funds against a minority that says no ad fits, books nothing ("placement fit not stable across runs"); the votes are cached | invented ads, stub judges | 3 FIT | tests/test_fit_vote.py, tests/test_placement_evaluator.py | made-up case |
