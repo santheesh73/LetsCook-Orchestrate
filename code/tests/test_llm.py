@@ -146,14 +146,20 @@ def test_unparseable_output_is_negative_cached(tmp_path, monkeypatch):
 
 def test_cache_dir_override_keeps_the_main_cache_untouched(monkeypatch, tmp_path):  # REQ-A17 noise runs
     import importlib
+    import os
+    prev = os.environ.get("LETSCOOK_CACHE_DIR")  # the suite's own fixture dir (conftest): restored afterwards
     monkeypatch.setenv("LETSCOOK_CACHE_DIR", str(tmp_path / "noise"))
     importlib.reload(llm)
     try:
         assert llm.CACHE == tmp_path / "noise"
-    finally:
         monkeypatch.delenv("LETSCOOK_CACHE_DIR")
         importlib.reload(llm)
-    assert llm.CACHE.name == "cache" and llm.CACHE.parent == Path(llm.__file__).resolve().parents[1]
+        default = llm.CACHE
+    finally:
+        if prev is not None:
+            os.environ["LETSCOOK_CACHE_DIR"] = prev
+        importlib.reload(llm)
+    assert default.name == "cache" and default.parent == Path(llm.__file__).resolve().parents[1]
 
 
 def test_output_limit_error_becomes_a_retryable_call_failure(tmp_path, monkeypatch):  # REQ-A18 (measured in the R4 noise run)
