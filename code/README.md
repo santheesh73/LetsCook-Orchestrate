@@ -26,7 +26,11 @@ The one model judgement that moves money is placement fit (FIT): it runs three t
 | Independent verifier | 431 PASS, 69 WARN (model-judgement or documented-gap reason codes), 0 FAIL | `evaluation/evaluation.md` |
 | AI judge (gpt-6.2-sol, all 537 rows) | after human adjudication, no real number, status or causal defect; pairwise vs worked plans: ours 3, worked 32, tie 2 | `evaluation/ai_eval_full.md` |
 | Tests | 241 passed, ruff clean | `python3 -m pytest tests` |
-| Spend | $44.56 of $100 logged (gpt-6.1-sol $40.90, gpt-6.2-sol $3.66); final no-cache run $17.01 | `traces/llm_usage.jsonl`, `evaluation/usage_report.md` |
+| Spend | $44.56 of $100 logged (gpt-6.1-sol $40.90, gpt-6.2-sol $3.66); final no-cache run $17.01 | `evaluation/usage_report.md` (from `traces/llm_usage.jsonl`) |
+
+## What is in `code.zip`
+
+`main.py` (entry point), `letscook/` (the agent: one stage per module, prompts inline next to the call that uses them, `digests.json` media descriptions), `evaluation/` (independent verifier, AI judge, `evaluation.md`, `usage_report.md`), `tests/` (unit, golden and adversarial), `tools/`, `docs/`, `requirements.txt`, and the scored traces `traces/scored.jsonl` and `traces/sample.jsonl`. The tests replay 81 recorded model responses in `tests/fixtures/model_responses/` (336 KB), so `python3 -m pytest tests` runs from the unzipped folder with no key (240 passed, 1 skipped: the repository-layout check). Left out as SUBMISSION.md asks: the dataset, the model-response cache, per-run checkpoints and the raw call log.
 
 ## Setup
 
@@ -47,8 +51,8 @@ must sit next to the solution folder, or set `DATASET_ROOT` to the folder that c
 PARSE_CONFLICT_POLICY=template_wins OPENAI_API_KEY=<your key> python3 main.py   # writes output.csv next to dataset/ (500 rows); --sample runs the 37 worked requests
 ```
 
-With the shipped `cache/` every model call is a cache hit, so the command makes no paid call and gives a byte-identical `output.csv`; any key value works for a pure replay.
-`PARSE_CONFLICT_POLICY=template_wins` settles the few requests where the model's parse and the independent scanner disagree (3 of 500) in favour of the scanner. The shipped `output.csv` was produced this way (decision D-19: in a fresh no-cache run the default `model_resolve` let the model's reading win on one menu request, EX-10). The final `output.csv` has sha256 `6ad47d4f43bb07e364efc1ffd2996e42bd2b45f084155167185c590aeab49f27`; two replays in a row and a clean-room unzip of `code.zip` gave the same bytes.
+`code.zip` follows SUBMISSION.md and ships no cache, so a run from the zip makes real model calls: about $0.034 per request at $2.00 / $10.00 per 1M tokens (about $17 for all 500; `--limit 5` costs a few cents). The first run fills `cache/`; a second run then replays it with no paid call and the same bytes. Because the models reject temperature 0, a fresh run can word some rationales differently from the shipped `output.csv`; numbers, allocations and statuses are computed by code and do not depend on the model's wording.
+`PARSE_CONFLICT_POLICY=template_wins` settles the few requests where the model's parse and the independent scanner disagree (3 of 500) in favour of the scanner. The shipped `output.csv` was produced this way (decision D-19: in a fresh no-cache run the default `model_resolve` let the model's reading win on one menu request, EX-10). The final `output.csv` has sha256 `6ad47d4f43bb07e364efc1ffd2996e42bd2b45f084155167185c590aeab49f27`; two replays in a row from the development cache gave the same bytes (the cache itself is not shipped).
 Flags: `--input --cases --limit --no-cache --shuffle --workers N --offline` (`--offline` is for tests: it replays the cache, never writes the root `output.csv`).
 Exit codes: 0 ok, 1 a row failed, 2 refused (missing key, or `--offline` aimed at the root output), 3 cost guard, 4 the run failed its own validation and nothing was written.
 
@@ -122,9 +126,9 @@ Models never produce a number. They read requests (parse), choose which evidence
 must come from the claim ledger or the opened-records ledger, quotes kept, no causal words, no status upgrade) or falls back to the code text.
 Data never enters a system prompt, and the parse prompt delimits the request as untrusted `<request>` data; the investigate and write prompts can delimit tool results and drafts too (`LETSCOOK_DELIMIT=1`, built and tested, off by default because it changes every prompt and so the banked cache; EX-7).
 The models used (`OPENAI_MODEL_TEXT` = gpt-6.1-sol, `OPENAI_MODEL_VISION_JUDGE` = gpt-6.2-sol) reject temperature 0,
-so exact replay comes from the content-addressed cache in `cache/` (shipped in `code.zip`): with the cache present a
-run makes zero paid calls and, with or without a key, gives a byte-identical `output.csv`. Every call is logged to
-`traces/llm_usage.jsonl`; `evaluation/usage_report.md` totals them per stage at the confirmed standard rates of $2.00 in / $10.00 out per 1M tokens.
+so exact replay comes from the content-addressed cache in `cache/`, which a run creates (it is not shipped in `code.zip`): with the cache present a
+run makes zero paid calls and gives a byte-identical `output.csv`. Every call is logged to
+`traces/llm_usage.jsonl` (created by a run; the development log is summarised in the report, not shipped); `evaluation/usage_report.md` totals them per stage at the confirmed standard rates of $2.00 in / $10.00 out per 1M tokens.
 A hard cap (`LLM_BUDGET_USD`) stops further calls and `COST_GUARD_USD` stops a run whose projected cost passes it.
 
 **Final run (measured, run).** Sources: `evaluation/usage_report.md`, `evaluation/hybrid_proof.md`, `traces/llm_usage.jsonl`. The run
